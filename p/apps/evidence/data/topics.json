@@ -1,5 +1,185 @@
 [
   {
+    "id": "research-dry-month-alcohol-challenge-slip-recovery-research-dryjanuary",
+    "category": "お酒の常識",
+    "kind": "素朴な疑問",
+    "themeColor": "#D97706",
+    "sourceLabel": "de Visser RO et al., \"Voluntary temporary abstinence from alcohol during 'Dry January' and subsequent alcohol use\" (Health Psychology, 2016)",
+    "sourceUrl": "https://doi.org/10.1037/hea0000297",
+    "studyType": "観察研究",
+    "articleUrl": "https://research.seadice.win/dry-month-alcohol-challenge-slip-recovery-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "禁酒月間、達成できなかったら意味ない？",
+        "body": "1か月お酒をやめる英国の「Dry January」。途中で飲んでしまったら、全部むだになるのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "参加した857人を半年追いかけた",
+        "body": "英国でDry Januaryに参加した大人857人（男性249人・女性608人）に、始める前・1か月後・6か月後のアンケートに答えてもらった研究があるよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "達成できなかった人も、半年後に飲む量が減っていた",
+        "body": "参加した人は達成したかどうかに関係なく、6か月後に飲む量が減り、お酒の誘いを断れる自信が高まっていた。この変化は達成した人のほうが出やすかった。反動で飲む量が増えた人はごくわずかだったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "参加した人だけを追った調査",
+        "body": "くじで組を分けた試験ではなく、参加した人だけを追った観察研究。飲む量はアンケートでの自己申告で、約7割が女性。参加したことが減った原因とまでは言えないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/alcohol/#research-dry-month-alcohol-challenge-slip-recovery-research-dryjanuary"
+  },
+  {
+    "id": "research-exercise-habit-preparation-start-cue-how-research-instigation-habit",
+    "category": "習慣形成",
+    "kind": "素朴な疑問",
+    "themeColor": "#22D3EE",
+    "sourceLabel": "Phillips LA, Gardner B, \"Habitual exercise instigation (vs. execution) predicts healthy adults' exercise frequency\" (Health Psychology, 2016)",
+    "sourceUrl": "https://doi.org/10.1037/hea0000249",
+    "studyType": "観察研究",
+    "articleUrl": "https://research.seadice.win/exercise-habit-preparation-start-cue-how-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "運動の「何」を習慣にすればいい？",
+        "body": "運動を習慣にしたいとき、メニューを体に覚えさせればいいのかな。それとも別の部分が大事なのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "「始める」と「こなす」を分けて調べた",
+        "body": "健康な大人123人に、運動を始める部分の習慣と、始めた後の動きが自動的に進む習慣の強さを答えてもらい、1か月間の運動を毎日記録してもらった研究があるよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "回数を予測したのは「始める習慣」だけ",
+        "body": "運動の回数を、ほかと重ならずに予測したのは「始める習慣」の強さだけだった。毎回同じメニューをこなすことや、動きの自動化は回数を予測しなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "調査で、実験ではない",
+        "body": "アンケートと日記の調査で、123人という小さめの研究。始める習慣を育てれば運動が増えるかは、別の試験で確かめる必要があるよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "research-exercise-habit-preparation-start-cue-how-research-preparation-habit-trial",
+        "type": "あわせて読む",
+        "why": "「始める習慣」が大事という調査を、1年の試験で確かめた"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/habits/#research-exercise-habit-preparation-start-cue-how-research-instigation-habit"
+  },
+  {
+    "id": "research-exercise-habit-preparation-start-cue-how-research-preparation-habit-trial",
+    "category": "習慣形成",
+    "kind": "よくある説",
+    "themeColor": "#22D3EE",
+    "sourceLabel": "Phillips LA, More KR, Lamoureux NR, et al., \"A full-factorial test of motivational and volitional intervention strategies for promoting exercise habit formation and exercise maintenance among new users of an online exercise class platform\" (Applied Psychology: Health and Well-Being, 2025)",
+    "sourceUrl": "https://doi.org/10.1111/aphw.12597",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://research.seadice.win/exercise-habit-preparation-start-cue-how-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "運動はやる気しだい？",
+        "body": "運動を続けるには、まずやる気を高めることが大事だと思いがちだよね。でも1年間追った試験では、少し意外な結果が出たらしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "751人に3つの練習を組み合わせた",
+        "body": "オンライン運動クラスの新しい利用者751人を、「やる気を高める」「準備を習慣にする」「始めることを習慣にする」練習の組み合わせに割り振り、1年間追ったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "効果が見られたのは「準備の習慣」だけ",
+        "body": "効果が見られたのは、バッグを詰めるような準備の計画を立てて頭の中で練習した組だけで、オンラインクラスに出る回数が増えた。やる気を高める練習と、始めることを習慣にする練習には効果が見られなかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "効果はとても小さい",
+        "body": "効果の大きさはどれもとても小さく、途中で答えなくなった人も多かった。参加者は91%が女性で、学歴の高い人が中心。ほかの人にも当てはまるかはまだわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "research-exercise-habit-preparation-start-cue-how-research-instigation-habit",
+        "type": "あわせて読む",
+        "why": "運動の回数を予測したのは「始める習慣」だったという調査"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/habits/#research-exercise-habit-preparation-start-cue-how-research-preparation-habit-trial"
+  },
+  {
+    "id": "hirameki-intelligence-divergent-thinking-meta",
+    "category": "ひらめき",
+    "kind": "素朴な疑問",
+    "themeColor": "#FBBF24",
+    "sourceLabel": "Gerwig et al., \"The Relationship between Intelligence and Divergent Thinking—A Meta-Analytic Update\" (Journal of Intelligence, 2021)",
+    "sourceUrl": "https://doi.org/10.3390/jintelligence9020023",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "頭がいい人ほど、アイデアも豊か？",
+        "body": "知能テストの点が高い人は、アイデアを出すのも得意なのかな。それとも、まったく別の力なのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "112の研究・3万4千人分をまとめた",
+        "body": "2021年のメタ分析は、知能テストの点と、1つのお題からアイデアをたくさん出す課題の関係を調べた112の研究、849の相関、合わせて34,610人分をまとめたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "知能が高い人ほどアイデアも出た。関係はr=0.25",
+        "body": "知能とアイデアを出す力には、r=0.25のプラスの関係があった（0.1で小さい・0.3で中くらい）。「独創的に答えて」と指示したテスト形式で独創性を採点すると、0.31〜0.37まで上がった。知能の種類による違いはなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "関係の強さで、原因はわからない",
+        "body": "まとめたのは相関で、知能が上がればアイデアが増えるかはわからない。関係の強さは調べ方で変わり、年齢の高い集まりほど強く、女性の割合が高い集まりほど弱かったよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/insight/#hirameki-intelligence-divergent-thinking-meta"
+  },
+  {
+    "id": "japan-stress-stomach-ulcer",
+    "category": "日本でよく聞く説",
+    "kind": "よくある説",
+    "themeColor": "#FB7185",
+    "sourceLabel": "Levenstein et al., \"Psychological stress increases risk for peptic ulcer, regardless of Helicobacter pylori infection or use of nonsteroidal anti-inflammatory drugs\" (Clinical Gastroenterology and Hepatology, 2015)",
+    "sourceUrl": "https://doi.org/10.1016/j.cgh.2014.07.052",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ストレスで胃に穴があく？",
+        "body": "「ストレスで胃に穴があく」ってよく聞くよね。でも胃潰瘍にはピロリ菌や痛み止めの薬も関わる。ストレスは本当に関係あるのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "デンマークの3,379人を11〜12年追った",
+        "body": "1982〜83年に、胃潰瘍になったことのないデンマークの大人3,379人のストレスを0〜10点で測った。その後11〜12年で胃潰瘍になったかを、内視鏡やレントゲンの記録で確かめたよ。"
+      },
+      {
+        "stage": "ほんとのところ",
+        "title": "ストレスが多い組は、胃潰瘍が約2倍だった",
+        "body": "ストレスがいちばん多い3分の1の人は3.5%、いちばん少ない3分の1は1.6%が胃潰瘍になった（条件をそろえて約2.2倍）。ピロリ菌がいる人でもいない人でも、同じような差だったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "1つの国の観察研究で、患者は76人",
+        "body": "デンマークの1つの集団を追った観察研究で、胃潰瘍になったのは76人。たばこ・痛み止め・運動不足などをそろえると、ストレス1点あたりの差は約1.19倍から約1.11倍に縮んだ。一部は生活習慣を通した影響らしい。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/japan/#japan-stress-stomach-ulcer"
+  },
+  {
     "id": "japan-chubby-live-longer-bmi",
     "category": "日本でよく聞く説",
     "kind": "よくある説",
