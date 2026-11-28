@@ -1,5 +1,171 @@
 [
   {
+    "id": "japan-chubby-live-longer-bmi",
+    "category": "日本でよく聞く説",
+    "kind": "よくある説",
+    "themeColor": "#FB7185",
+    "sourceLabel": "Global BMI Mortality Collaboration, \"Body-mass index and all-cause mortality: individual-participant-data meta-analysis of 239 prospective studies in four continents\" (The Lancet, 2016)",
+    "sourceUrl": "https://doi.org/10.1016/S0140-6736(16)30175-1",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "「小太りのほうが長生き」って本当？",
+        "body": "「やせているより、ちょっと太めのほうが長生きする」って聞くことあるよね。たくさんの人を長く追いかけたデータで確かめた研究があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "4大陸の約1,060万人を追いかけた",
+        "body": "アジア・ヨーロッパ・北米・オーストラリアなどの239の研究を合わせた。病気のせいでやせた人がまざらないよう、たばこを吸わず持病もない約395万人に絞り、最初の5年の死亡は数えなかったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "いちばん長生きだったのはBMI20〜25の人",
+        "body": "BMI25〜27.5の人は死亡が約7%多く、27.5〜30で約2割、30〜35で約45%多かった。やせ側の18.5〜20も約13%多い。身長160cmなら、BMI25は64kgだよ。東アジアでも同じ形だった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "体重が寿命を決めたとまでは言えない",
+        "body": "人を観察した研究で、体重そのものが原因かは確かめていない。たばこを吸わず持病のない人に絞った結果で、太りすぎの差は70〜89歳では35〜49歳より小さかった。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/japan/#japan-chubby-live-longer-bmi"
+  },
+  {
+    "id": "posture-high-heels-pain-injury-review",
+    "category": "姿勢と痛み",
+    "kind": "素朴な疑問",
+    "themeColor": "#64748B",
+    "sourceLabel": "Barnish MS, Barnish J, \"High-heeled shoes and musculoskeletal injuries: a narrative systematic review\" (BMJ Open, 2016)",
+    "sourceUrl": "https://doi.org/10.1136/bmjopen-2015-010053",
+    "studyType": "レビュー",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "ハイヒールって、体に悪いの？",
+        "body": "「ヒールは足や腰によくない」ってよく聞くよね。でも、実際にはく人を調べた研究ではどうなっているんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "18本の研究を集めて整理した",
+        "body": "7つの言語の論文を探し、もともと骨や関節の病気がない人を調べた18本を集めた。外反母趾、体の痛み、関節の病気、けがとのつながりを1本ずつ見たよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "外反母趾・痛み・けがは、はく人に多かった",
+        "body": "外反母趾は4本中3本、筋肉や関節の痛みは5本中3本、はいた本人のけがは8本中7本で、ハイヒールとのつながりが見られた。変形性関節症は2本とも差がなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "どれくらい悪いかの大きさは出ていない",
+        "body": "研究を数字でまとめず、本数を数えて整理したレビュー。「何cmからヒールか」の基準も研究ごとにばらばらで、ヨーロッパ以外の言語の論文は入っていないんだ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/posture-pain/#posture-high-heels-pain-injury-review"
+  },
+  {
+    "id": "research-period-pain-focus-recovery-research-cycle-cognition-myth",
+    "category": "集中力",
+    "kind": "よくある説",
+    "themeColor": "#34D399",
+    "sourceLabel": "Jang D, Zhang J, Elfenbein HA, \"Menstrual cycle effects on cognitive performance: A meta-analysis\" (PLoS One, 2025)",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0318576",
+    "studyType": "メタ分析",
+    "articleUrl": "https://research.seadice.win/period-pain-focus-recovery-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "生理の前後は頭が回らない？",
+        "body": "「生理の時期は集中力や判断力が落ちる」って、昔からよく言われるよね。実際のところ、研究ではどうなっているんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "102本の論文をまとめて比べた",
+        "body": "月経周期と頭の働きを調べた102本、3,943人、730の比較をまとめたメタ分析。注意、創造性、判断などの働き、知能、体の動き、空間の力、言葉の力を時期ごとに比べたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "どの力も、周期による確かな差はなかった",
+        "body": "速さでも正確さでも、時期による確かな差は見られなかった。空間の力で2つ差が出たけど、たくさん調べた中の結果で、時期をきちんと確かめた研究では出なかったんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "時期の決め方がばらばら",
+        "body": "周期の時期の決め方が研究ごとに違っていた。著者らは、もっと人数を増やし、ホルモンで時期を確かめた研究が必要だとしているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#research-period-pain-focus-recovery-research-cycle-cognition-myth"
+  },
+  {
+    "id": "research-sugar-free-sweets-sugar-alcohol-diarrhea-recovery-research-xylitol-erythritol",
+    "category": "食べ物の常識",
+    "kind": "素朴な疑問",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Storey D et al., \"Gastrointestinal tolerance of erythritol and xylitol ingested in a liquid\" (European Journal of Clinical Nutrition, 2007)",
+    "sourceUrl": "https://doi.org/10.1038/sj.ejcn.1602532",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://research.seadice.win/sugar-free-sweets-sugar-alcohol-diarrhea-recovery-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "シュガーレスでお腹がゆるくなるのはなぜ？",
+        "body": "糖質オフのお菓子を食べすぎてお腹がゴロゴロ。原因は甘みの「糖アルコール」らしい。でも種類によって、お腹への出やすさは同じなのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "2種類を量を変えて飲み比べ",
+        "body": "英国の大学生64人（18〜24歳）が、キシリトールかエリスリトールを20g・35g・50g、または砂糖45gを水に溶かして1回で飲んだ。1週間ずつあけ、中身は本人も研究者も知らない形だよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "キシリトールのほうが出やすかった",
+        "body": "キシリトールは35gで水っぽい便の回数が増え、50gでは吐き気やお腹の張りも増えた。エリスリトールは20gと35gでは症状が増えず、50gで吐き気とゴロゴロが増えただけだった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "お菓子で食べたらどうなる？",
+        "body": "水に溶かして一度に飲んだ実験で、対象は若い大人だけ。お菓子として少しずつ食べた場合や、子ども・お腹の弱い人で同じ結果になるかは、この研究だけではわからないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-myths/#research-sugar-free-sweets-sugar-alcohol-diarrhea-recovery-research-xylitol-erythritol"
+  },
+  {
+    "id": "research-lock-door-checking-memory-distrust-recovery-research-checking",
+    "category": "記憶のしくみ",
+    "kind": "よくある説",
+    "themeColor": "#8B5CF6",
+    "sourceLabel": "Abbasi Jondani J et al., \"Memory confidence and memory accuracy deterioration following repeated checking: A systematic review and meta-analysis\" (Journal of Behavior Therapy and Experimental Psychiatry, 2023)",
+    "sourceUrl": "https://doi.org/10.1016/j.jbtep.2023.101855",
+    "studyType": "メタ分析",
+    "articleUrl": "https://research.seadice.win/lock-door-checking-memory-distrust-recovery-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "何度も確認すれば安心できる？",
+        "body": "鍵を閉めたか不安で、戻って確かめる。何回も見れば、そのうち「確かに閉めた」と自信が持てそうだよね。でも実験の結果は、だいぶ違ったらしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "29件の研究をまとめて調べた",
+        "body": "同じ物をくり返し確認してもらう実験を集めたメタ分析。29件の研究、67の実験、のべ2,180人分で、確認のあとの「記憶への自信」と「記憶の正しさ」を比べたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "下がるのは記憶より「自信」",
+        "body": "くり返し確認すると、記憶への自信は大きく下がった（g=0.87、0.8で大きい）。記憶の正しさの低下は小さかった（g=0.21、0.2で小さい）。確認の回数が多いほど下がったのは、自信のほうだけだったんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "強迫症の人にも当てはまる？",
+        "body": "強迫症ではない人を対象にした実験が中心で、発表されやすい結果にかたよる形跡もあった。強迫症の人の確認にどこまで同じことが言えるかは、まだわからないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/memory/#research-lock-door-checking-memory-distrust-recovery-research-checking"
+  },
+  {
     "id": "japan-mosquito-blood-type-o",
     "category": "日本でよく聞く説",
     "kind": "よくある説",
