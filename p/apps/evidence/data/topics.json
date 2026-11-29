@@ -1,5 +1,185 @@
 [
   {
+    "id": "research-sitting-break-walk-focus-research-walk-breaks-fatigue",
+    "category": "集中力",
+    "kind": "よくある説",
+    "themeColor": "#34D399",
+    "sourceLabel": "Wennberg et al., \"Acute effects of breaking up prolonged sitting on fatigue and cognition: a pilot study\" (BMJ Open, 2016)",
+    "sourceUrl": "https://doi.org/10.1136/bmjopen-2015-009630",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://research.seadice.win/sitting-break-walk-focus-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "座りっぱなしだと頭がぼんやりする？",
+        "body": "長く座っていると頭がぼんやりするから、こまめに立って歩こう、ってよく聞くよね。歩く休憩で何が変わるのか、確かめた実験があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ人が2通りの日を体験",
+        "body": "オーストラリアのメルボルンで、45〜75歳の体重が多めの19人が、5時間座り続ける日と、30分ごとに3分ゆっくり歩く日の両方を、くじで決めた順番で試したよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "疲れは減った、頭のテストは差がなかった",
+        "body": "歩く休憩を入れた日は、4時間後も7時間後も疲れの感じ方が小さかった。でも、判断の働きや記憶のテストの成績には差が出なかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "19人の予備的な実験",
+        "body": "論文自身が、人数が少ない予備的な研究で、頭の働きの差を見つけるには力不足だったかもしれないと書いている。実験室で1日だけの話で、長く続けたときの効果もわからないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#research-sitting-break-walk-focus-research-walk-breaks-fatigue"
+  },
+  {
+    "id": "research-summary-notes-forgot-recovery-research-notes-vs-testing",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Rummer et al., \"Is testing a more effective learning strategy than note-taking?\" (Journal of Experimental Psychology: Applied, 2017)",
+    "sourceUrl": "https://doi.org/10.1037/xap0000134",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://research.seadice.win/summary-notes-forgot-recovery-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "きれいにまとめれば、覚えられる？",
+        "body": "ノートをていねいにまとめれば、テストでも思い出せるはず。そう信じて色ペンを握る人は多いよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "読む・ノート・テストを比べた",
+        "body": "研究チームが、参加者を「くり返し読む」「くり返しノートを取る」「くり返しテストする」に分けて、5分後・1週間後・2週間後に成績を比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "直後はノート、2週間後はテストが上",
+        "body": "5分後はノートを取った組が一番。でも2週間後は、テストした組がノートも読み返しも上回った。2つ目の実験でも、ノートの後に読み返すより、テストしたほうが2週間後によく覚えていたよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "文章を覚える実験での話",
+        "body": "実験の中で文章を覚えてもらった結果で、ふだんの授業や計算問題でも同じかは、この研究では調べていない。ノートを取ること自体がむだという結果でもないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#research-summary-notes-forgot-recovery-research-notes-vs-testing"
+  },
+  {
+    "id": "dokugaku-tidy-desk-clutter-focus-decorated-classroom",
+    "category": "集中力",
+    "kind": "素朴な疑問",
+    "themeColor": "#34D399",
+    "sourceLabel": "Fisher et al., \"Visual environment, attention allocation, and learning in young children: when too much of a good thing may be bad\" (Psychological Science, 2014)",
+    "sourceUrl": "https://doi.org/10.1177/0956797614533801",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/tidy-desk-clutter-focus/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "にぎやかな教室は学びに良い？",
+        "body": "教室の壁には、ポスターや作品がたくさん貼ってあることが多いよね。楽しそうだけど、授業の集中にはどう影響するんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "壁を飾った部屋と、外した部屋",
+        "body": "アメリカの研究で、幼稚園児が実験用の教室で理科の授業を6回受けた。壁を飾りでいっぱいにした場合と、飾りを外した場合で比べたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "飾りが多いと、覚えた量が少なかった",
+        "body": "飾りの多い部屋では、子どもは周りに気を取られ、授業から気がそれる時間が長く、授業の内容を覚えた量も少なかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "幼稚園児の実験用の教室での話",
+        "body": "対象は、注意を保つ力がまだ育ちきっていない幼稚園児で、場所は実験用の教室。大人の勉強机や、ふだん過ごす教室で同じになるかは、この研究では調べていないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-tidy-desk-clutter-focus-messy-desk-creativity",
+        "type": "あわせて読む",
+        "why": "同じ「散らかった環境」の話。こちらは子どもの集中と学び、相手は大人のアイデア"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#dokugaku-tidy-desk-clutter-focus-decorated-classroom"
+  },
+  {
+    "id": "sleepfood-protein-intake-sleep-meta",
+    "category": "睡眠と食欲",
+    "kind": "よくある説",
+    "themeColor": "#9333EA",
+    "sourceLabel": "Wirth, Hillesheim & Brennan, \"Protein intake and its effect on sleep outcomes: a systematic review and meta-analysis of randomized controlled trials\" (Nutrition Reviews, 2023)",
+    "sourceUrl": "https://doi.org/10.1093/nutrit/nuac061",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "タンパク質を多くとると、よく眠れる？",
+        "body": "プロテインや肉・魚をしっかりとると、眠りの質が良くなるって聞いたことあるよね。くじで分けた試験をまとめて確かめた研究があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "大人の試験12件をまとめた",
+        "body": "研究チームが、タンパク質を多めにとった組とそうでない組を比べた試験12件（10本の論文）を集めた。眠りの質・寝つき・眠れた割合・睡眠時間を比べたよ。"
+      },
+      {
+        "stage": "ほんとのところ",
+        "title": "眠りに、はっきりした差はなかった",
+        "body": "まとめると、4つのどれにもはっきりした差は見られなかった。偏りの心配が大きい研究を外すと、眠りの質だけ100点満点で約4点良くなったけど、ごく小さな差だったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "試験の数が少なく、確かさはとても低い",
+        "body": "論文自身が、証拠の確かさは「とても低い」と評価している。集まった試験は少なく、睡眠を調べるために作られた試験を増やす必要があると書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/sleep-appetite/#sleepfood-protein-intake-sleep-meta"
+  },
+  {
+    "id": "stress-crying-cortisol-cold-pressor-women",
+    "category": "呼吸とストレス",
+    "kind": "よくある説",
+    "themeColor": "#38BDF8",
+    "sourceLabel": "Sharman, Dingle, Vingerhoets & Vanman, \"Using crying to cope: Physiological responses to stress following tears of sadness\" (Emotion, 2020)",
+    "sourceUrl": "https://doi.org/10.1037/emo0000633",
+    "studyType": "ランダム化比較試験",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "泣くと、ストレスに強くなる？",
+        "body": "思いきり泣くとストレス解消になる、ってよく聞くよね。泣いたあと、体のストレスの反応まで変わるのか、確かめた実験があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "悲しい動画のあとに氷水",
+        "body": "女子大学生197人を、くじで悲しい動画か、ふつうの動画に分けた。17分見たあと、氷水に手をつける課題をしてもらい、だ液のコルチゾール（ストレスで増えるホルモン）や心拍、呼吸を測ったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "泣いても、我慢できた時間は同じだった",
+        "body": "泣いた71人、泣かなかった61人、ふつうの動画の65人で、氷水に耐えた時間もコルチゾールの変化も差がなかった。ただ、泣いた人は動画の間も呼吸の速さが変わらず、ほかの組は速くなっていたよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "女子大学生の、実験室での涙",
+        "body": "対象は女子大学生だけで、泣くかどうかは自分で決まったもの。泣ける動画と氷水という実験室の話で、実生活のつらいことの涙で同じかは、この研究では確かめていないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "kokoro-crying-mood",
+        "type": "あわせて読む",
+        "why": "泣いたあとの気分を追った研究。こちらは体のストレス反応を測った"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/breathing-stress/#stress-crying-cortisol-cold-pressor-women"
+  },
+  {
     "id": "stress-hug-partner-cortisol-women",
     "category": "呼吸とストレス",
     "kind": "よくある説",
@@ -6500,7 +6680,14 @@
         "body": "使った物や採点方法は元の実験と違う、考え方を確かめる追試。参加者は若い人が中心で、机の前にいたのも短い時間だけ。何年も同じ机で働く場合のことはわからないんだ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/insight/#dokugaku-tidy-desk-clutter-focus-messy-desk-creativity"
+    "webUrl": "https://seadice.win/evidence/insight/#dokugaku-tidy-desk-clutter-focus-messy-desk-creativity",
+    "links": [
+      {
+        "id": "dokugaku-tidy-desk-clutter-focus-decorated-classroom",
+        "type": "あわせて読む",
+        "why": "同じ「散らかった環境」の話。こちらは大人のアイデア、相手は子どもの集中と学び"
+      }
+    ]
   },
   {
     "id": "kokoro-work-pressure-cold-face-cold-mask-stress",
@@ -51984,7 +52171,14 @@
         "body": "泣くかどうかをくじで決めたわけではなく、泣いた人と泣かなかった人を比べた研究で、合わせて60人。映画の悲しさと、実生活のつらいことの涙が同じかは、まだわからない。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/mental-health/#kokoro-crying-mood"
+    "webUrl": "https://seadice.win/evidence/mental-health/#kokoro-crying-mood",
+    "links": [
+      {
+        "id": "stress-crying-cortisol-cold-pressor-women",
+        "type": "あわせて読む",
+        "why": "泣いたあとの体のストレス反応を測った実験。こちらは気分を追った"
+      }
+    ]
   },
   {
     "id": "kokoro-expressive-writing-depression",
