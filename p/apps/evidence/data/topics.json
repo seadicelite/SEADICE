@@ -1,5 +1,178 @@
 [
   {
+    "id": "stress-hug-partner-cortisol-women",
+    "category": "呼吸とストレス",
+    "kind": "よくある説",
+    "themeColor": "#38BDF8",
+    "sourceLabel": "Berretz et al., \"Romantic partner embraces reduce cortisol release after acute stress induction in women but not in men\" (PLoS ONE, 2022)",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0266887",
+    "studyType": "ランダム化比較試験",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ハグするとストレスが減る？",
+        "body": "大切な人とハグすると落ち着く、ってよく聞くよね。体の中のストレスの反応まで変わるのか、実験で確かめた研究があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "恋人どうし76人で実験",
+        "body": "ドイツの大学で、恋人どうしで参加した76人（平均22歳）を2つの組に分けた。片方の組だけ、氷水に手をつけるストレス課題の前に、2人でハグをしてもらったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "ハグした女性は、ストレスホルモンの上がり方が小さかった",
+        "body": "ハグした女性は、ハグしなかった女性よりコルチゾール（ストレスで増えるホルモン）の上がり方が小さかった。男性では差がなかった。血圧や気分の差は、男女とも見られなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "若い恋人どうし、1回の実験",
+        "body": "若い恋人どうし76人の、実験室での1回の結果。なぜ男性で差がなかったのかは、まだわからない。友だちや家族とのハグ、ふだんの生活のストレスで同じになるかも確かめられていないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "love-hug-stress-cold",
+        "type": "あわせて読む",
+        "why": "ハグの回数とかぜの調査。こちらは実験でストレスホルモンを測った"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/breathing-stress/#stress-hug-partner-cortisol-women"
+  },
+  {
+    "id": "net-health-misinformation-social-media-review",
+    "category": "ゲームとネット",
+    "kind": "素朴な疑問",
+    "themeColor": "#6366F1",
+    "sourceLabel": "Suarez-Lledo & Alvarez-Galvez, \"Prevalence of Health Misinformation on Social Media: Systematic Review\" (Journal of Medical Internet Research, 2021)",
+    "sourceUrl": "https://doi.org/10.2196/17187",
+    "studyType": "レビュー",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "SNSの健康情報、どれくらいがデマ？",
+        "body": "SNSには、体や病気の話がたくさん流れてくるよね。そのうち、どれくらいが間違いや根拠のない話なんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "69本の研究を整理した",
+        "body": "2021年の系統的レビューが、SNSの健康の誤情報を調べた69本の研究を集めて、話題ごと・SNSごとにどれくらい誤情報があったかを整理したんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "ワクチンの話は43%が誤情報",
+        "body": "誤情報の割合は、ワクチンの話で43%、病気の話で40%、食事の話で36%、治療の話で30%。たばこや薬物の話がいちばん多く、研究によっては87%に達した。SNSの中ではTwitterで多かったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "2019年までの英語の研究だけ",
+        "body": "集めたのは2019年3月までに英語で出た研究で、すべてのSNSを調べたわけでもない。誤情報の決め方や調べ方は研究ごとに違い、比べにくいと著者も書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/games/#net-health-misinformation-social-media-review"
+  },
+  {
+    "id": "dokugaku-ai-grading-vs-self-grading-accuracy-repeat",
+    "category": "AIとのつきあい方",
+    "kind": "よくある説",
+    "themeColor": "#7DD3FC",
+    "sourceLabel": "Brevik et al., \"Large language models as grading assistants in public health education: a method-comparison study of essay-style exam assessment\" (Frontiers in Education, 2026)",
+    "sourceUrl": "https://doi.org/10.3389/feduc.2026.1904452",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "AIの採点はブレなくて公平？",
+        "body": "人は採点するたびに気分で点が変わるけど、AIなら毎回同じ基準で採点してくれる。そう思って、答案の採点をAIに任せる人も増えているよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "大学院の記述式試験をAIに採点させた",
+        "body": "ノルウェーの研究チームが、修士課程の5時間の記述式試験の答案を4つのAIにA〜Fで採点させて、試験官の評価とくらべたよ。いちばん近かったAIには、同じ採点を5日間くり返させたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "ぴったり一致は半分。日によってぶれた",
+        "body": "いちばん近かったChatGPTでも、評価がぴったり合ったのは50.0%（1段階以内なら90.6%）。5日間くり返すと評価がぶれた。AIは人ほど端の評価を使わず、Bを多くつけたらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "1つの試験、答案32枚だけ",
+        "body": "調べたのは1つの大学の1つの試験、答案32枚で、比べた試験官も2人。AIには採点の例を見せていない。AIの採点を調べた研究で、学ぶ人への影響は見ていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/ai/#dokugaku-ai-grading-vs-self-grading-accuracy-repeat",
+    "articleUrl": "https://dokugaku.seadice.win/ai-grading-vs-self-grading-accuracy/",
+    "articleSite": "独学の科学"
+  },
+  {
+    "id": "kokoro-screen-eye-strain-blur-why-blink",
+    "category": "からだの常識",
+    "kind": "素朴な疑問",
+    "themeColor": "#38BDF8",
+    "sourceLabel": "Argilés M, Cardona G, Pérez-Cabré E, Rodríguez M, \"Blink Rate and Incomplete Blinks in Six Different Controlled Hard-Copy and Electronic Reading Conditions\" (Investigative Ophthalmology & Visual Science, 2015)",
+    "sourceUrl": "https://doi.org/10.1167/iovs.15-16967",
+    "studyType": "実験",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "画面を見ると目が乾くのはなぜ？",
+        "body": "パソコンで長く読んでいると、目がしょぼしょぼしてくるよね。画面のせいなのか、読むこと自体のせいなのか、気にならない？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "50人のまばたきを録画",
+        "body": "18〜74歳の50人の顔を録画して、2m先の風景写真を見るときと、紙・タブレット・パソコンで6分間文章を読むときのまばたきを比べた実験なんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "読むとまばたきが減る、紙でも",
+        "body": "風景を見ているときより、紙でも画面でも、読んでいるときはまばたきが減っていた。一方、閉じきらないまばたきが増えたのは、画面で読むときだけだったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "これが目の疲れの原因？",
+        "body": "6分間の実験室での読書で、目に不調のない人が対象。閉じきらないまばたきが一日の画面作業の疲れにどれだけ関わるかは、まだはっきりしていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/body-myths/#kokoro-screen-eye-strain-blur-why-blink",
+    "articleUrl": "https://mentalai.seadice.win/screen-eye-strain-blur-why/",
+    "articleSite": "AI時代のメンタルヘルス"
+  },
+  {
+    "id": "kokoro-laughing-together-loneliness-group-laughter",
+    "category": "笑いと健康",
+    "kind": "研究紹介",
+    "themeColor": "#FBBF24",
+    "sourceLabel": "Dunbar RIM, Frangou A, Grainger F, Pearce E, \"Laughter influences social bonding but not prosocial generosity to friends and strangers\" (PLoS ONE, 2021)",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0256229",
+    "studyType": "実験",
+    "cards": [
+      {
+        "stage": "研究紹介",
+        "title": "同じ動画でも、みんなで見ると笑う",
+        "body": "英国の大学の実験で、約20分のお笑い動画を1人で見る人と4人で見る人を比べたんだ。笑いは4人で見たときに約4倍起きやすかったらしい。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "笑ったあとは痛みに強くなった",
+        "body": "お笑い動画で笑ったあとは、痛みに耐えられる時間が延びていた。研究者たちは、気分をよくする脳の物質の働きのしるしだと考えているよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "気前のよさは変わらなかった",
+        "body": "笑ったからといって、ほかの人にお金を多く分けるようになるとは言えなかった。研究者たちは、つながりと気前のよさは別のしくみで動いているのかもしれないと考えているよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "仲よくなるかは人による",
+        "body": "初対面の人どうしの実験では、女性はグループへの近さが増したけど、男性では変化が小さかった。参加者は学生だけで人数も少なめなんだ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/laughter/#kokoro-laughing-together-loneliness-group-laughter",
+    "articleUrl": "https://mentalai.seadice.win/laughing-together-loneliness/",
+    "articleSite": "AI時代のメンタルヘルス"
+  },
+  {
     "id": "research-ginkgo-biloba-supplement-memory-research-meta",
     "category": "食事と脳",
     "kind": "よくある説",
@@ -14897,6 +15070,11 @@
         "id": "love-handholding-emotional-pain",
         "type": "あわせて読む",
         "why": "手を握る実験と、毎日のハグを数えた研究。どちらも触れることと心身の研究"
+      },
+      {
+        "id": "stress-hug-partner-cortisol-women",
+        "type": "あわせて読む",
+        "why": "ハグの前後でストレスホルモンを測った実験。差が出たのは女性だけ"
       }
     ],
     "webUrl": "https://seadice.win/evidence/love/#love-hug-stress-cold"
