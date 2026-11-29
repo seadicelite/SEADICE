@@ -2142,9 +2142,12 @@
   <url><loc>https://seadice.win/evidence/breakups/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/loneliness/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/replication/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/language-learning/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/nature/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/speaking/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/mindfulness/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/pets/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/exercise-mood/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/happiness/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/caffeine/</loc><lastmod>2026-11-29</lastmod></url>
@@ -2155,7 +2158,6 @@
   <url><loc>https://seadice.win/evidence/food-brain/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/alcohol/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/scent-memory/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://seadice.win/evidence/language-learning/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/face-impression/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/color-psychology/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/exercise-memory/</loc><lastmod>2026-11-29</lastmod></url>
@@ -2167,7 +2169,6 @@
   <url><loc>https://seadice.win/evidence/japan/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/posture-pain/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/music-focus/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://seadice.win/evidence/pets/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/money/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/light-circadian/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/decision-bias/</loc><lastmod>2026-11-29</lastmod></url>
@@ -2175,7 +2176,6 @@
   <url><loc>https://seadice.win/evidence/aging-parents/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/personality/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/smartphone-sns/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/weather-mood/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/posture-confidence/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/digital-detox/</loc><lastmod>2026-11-29</lastmod></url>
@@ -2276,9 +2276,9 @@
   <url><loc>https://seadice.win/evidence/crime-prevention/bohan-cctv-meta/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://seadice.win/evidence/crime-prevention/bohan-neighborhood-watch/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://seadice.win/evidence/aging-parents/oya-brain-training-active-10y/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/kosodate-spanking-meta/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/kosodate-shared-book-reading/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/kosodate-sleep-training-5y/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/kosodate-spanking-meta/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/kosodate-shared-book-reading/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/kosodate-sleep-training-5y/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/laughter/laughter-cortisol-meta/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/mindfulness/mindfulness-adverse-events/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://seadice.win/evidence/happiness/happy-lottery-wealth/</loc><lastmod>2026-11-29</lastmod></url>
@@ -2300,11 +2300,11 @@
   <url><loc>https://seadice.win/evidence/games/game-violent-aggression-longitudinal/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/games/game-children-intelligence/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/games/game-smart-device-myopia/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://seadice.win/evidence/language-learning/lang-critical-period-age/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://seadice.win/evidence/language-learning/lang-captioned-video/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://seadice.win/evidence/language-learning/lang-extensive-reading/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://seadice.win/evidence/language-learning/lang-listening-incidental-vocab/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://seadice.win/evidence/language-learning/lang-language-apps/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://seadice.win/evidence/language-learning/lang-critical-period-age/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/language-learning/lang-captioned-video/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/language-learning/lang-extensive-reading/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/language-learning/lang-listening-incidental-vocab/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/language-learning/lang-language-apps/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/procrastination/procrastination-pomodoro-breaks/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://seadice.win/evidence/insight/insight-background-music/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/sleep-environment/sleep-eye-mask-memory/</loc><lastmod>2026-11-28</lastmod></url>
@@ -2314,12 +2314,12 @@
   <url><loc>https://seadice.win/evidence/body-myths/tobacco-stress-relief/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/money/moneylife-cashless-overspending/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://seadice.win/evidence/money/moneylife-cash-transfer-work/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/kids-english-early-start/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/kids-homework-achievement/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://seadice.win/evidence/parenting/kids-parent-homework-help/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/kids-english-early-start/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/kids-homework-achievement/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://seadice.win/evidence/parenting/kids-parent-homework-help/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/replication/replication-dunning-kruger-artifact/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/sleep/sleep-90-minute-cycle/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://seadice.win/evidence/pets/pet-fish-memory-three-seconds/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://seadice.win/evidence/pets/pet-fish-memory-three-seconds/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://seadice.win/evidence/policy/</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://seadice.win/evidence/corrections/</loc><lastmod>2026-10-22</lastmod></url>
 </urlset>

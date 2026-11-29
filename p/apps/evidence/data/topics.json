@@ -1,5 +1,178 @@
 [
   {
+    "id": "dokugaku-why-foreign-language-sounds-fast-information-rate",
+    "category": "言葉と外国語",
+    "kind": "素朴な疑問",
+    "themeColor": "#14B8A6",
+    "sourceLabel": "Coupé et al., \"Different languages, similar encoding efficiency: Comparable information rates across the human communicative niche\" (Science Advances, 2019)",
+    "sourceUrl": "https://doi.org/10.1126/sciadv.aaw2594",
+    "studyType": "観察研究",
+    "articleUrl": "https://dokugaku.seadice.win/why-foreign-language-sounds-fast/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "速い言語と遅い言語はある？",
+        "body": "言語によって、早口に聞こえたり、ゆっくりに聞こえたりするよね。言語ごとに伝わる速さは違うんだろうか。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "17言語・170人の音読を測った",
+        "body": "日本語や英語を含む17言語の話し手170人に、同じ内容の短い文章を15本、ふだんの速さで読んでもらって比べた研究がある。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "伝わる情報の速さはほぼ同じ",
+        "body": "1秒に話す音節の数は人によって約4.3〜9.1と2倍ほど違った。でも音節が速い言語ほど1音節の情報が少なく、1秒に伝わる情報は平均約39ビットにそろっていたらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "ふだんの会話は別かも",
+        "body": "測ったのは決まった文章の音読で、ふだんの会話ではない。話し手は主に大学の学生や職員で、17言語は世界に約7000ある言語のごく一部だよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/language-learning/#dokugaku-why-foreign-language-sounds-fast-information-rate"
+  },
+  {
+    "id": "research-speed-reading-comprehension-research-skimming",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Strukelj & Niehorster, \"One page of text: Eye movements during regular and thorough reading, skimming, and spell checking\" (Journal of Eye Movement Research, 2018)",
+    "sourceUrl": "https://doi.org/10.16910/jemr.11.1.1",
+    "studyType": "実験",
+    "articleUrl": "https://research.seadice.win/speed-reading-comprehension-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ざっと読めば時間の節約になる？",
+        "body": "全部読む時間がないとき、拾い読みで済ませることってあるよね。速く読めて中身もつかめるなら最高だけど、実際はどうなんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ1ページを読み方を変えて",
+        "body": "スウェーデンの研究者が、60人に同じ1ページの文章を「ふつうに」「じっくり」「ざっと」などの指示で読んでもらい、目の動きと理解のテストを比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "速くなるぶん、理解は下がる",
+        "body": "ざっと読むと、飛ばす言葉が増えて時間は短くなったけど、理解のテストの点は下がったらしい。じっくり読むと時間は長くなり、読み返しも増えて、点は上がったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "本1冊だとどうなる？",
+        "body": "1ページの文章を画面で読んで、5問の選択式で測った実験なんだ。長い本を読むときや、日本語の文章でも同じかはまだわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-reading-too-slow-cannot-finish-speed-reading",
+        "type": "あわせて読む",
+        "why": "速く読むと理解はどうなるかを、目の動きの実験でも確かめている"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#research-speed-reading-comprehension-research-skimming"
+  },
+  {
+    "id": "dokugaku-why-adults-hard-to-memorize-term-pairs-associative-deficit",
+    "category": "記憶のしくみ",
+    "kind": "素朴な疑問",
+    "themeColor": "#8B5CF6",
+    "sourceLabel": "Old & Naveh-Benjamin, \"Differential effects of age on item and associative measures of memory: A meta-analysis\" (Psychology and Aging, 2008)",
+    "sourceUrl": "https://doi.org/10.1037/0882-7974.23.1.104",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/why-adults-hard-to-memorize-term-pairs/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "年をとると何でも忘れる？",
+        "body": "大人になって勉強し直すと、用語は見覚えがあるのに意味が出てこない。記憶が全部まとめて衰えているのかな、と思うよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "90の研究、約6,400人",
+        "body": "若い人3,197人と高齢の人3,192人を比べた90の研究をまとめたメタ分析がある。1つ1つの項目の記憶と、「何と何が組だったか」の記憶を分けて調べた。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "弱まりやすいのは「組み合わせ」",
+        "body": "年齢の差は、項目の記憶より組み合わせの記憶で大きかった。情報の出どころ、順番、場所、単語の組など、いろいろな組み合わせで同じ傾向だったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "いつも差が出るわけではない",
+        "body": "差がはっきりしたのは「覚えて」と言われて覚えた場合で、覚えるつもりなく見た場合は組み合わせだけ特に弱いとは言えなかった。比べたのは若い人と高齢の人で、中年の人は調べていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/memory/#dokugaku-why-adults-hard-to-memorize-term-pairs-associative-deficit"
+  },
+  {
+    "id": "pet-cat-outdoor-access-parasite-meta",
+    "category": "ペットの科学",
+    "kind": "素朴な疑問",
+    "themeColor": "#F59E0B",
+    "sourceLabel": "Chalkowski et al., \"Who let the cats out? A global meta-analysis on risk of parasitic infection in indoor versus outdoor domestic cats (Felis catus)\" (Biology Letters, 2019)",
+    "sourceUrl": "https://doi.org/10.1098/rsbl.2018.0840",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "猫を外に出しても大丈夫？",
+        "body": "外を自由に歩ける猫もいれば、家の中だけで暮らす猫もいるよね。寄生虫や病気のもらいやすさは、どれくらい違うんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "21の研究をまとめた",
+        "body": "世界の21の研究をまとめたメタ分析があるんだ。トキソプラズマや猫回虫など19種類の寄生虫やウイルスについて、外に出る飼い猫と家の中だけの飼い猫で感染の割合を比べたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "外に出る猫は、感染が約2.8倍",
+        "body": "外に出られる猫は、家の中だけの猫より感染している見込み（オッズ）が2.77倍だった。21の研究のうち、家の中の猫のほうが高めに出たのは3つだけで、その差もはっきりしなかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "病気ごとの違いは不明",
+        "body": "集めたのは感染の割合を比べた研究で、外に出すこと自体が原因だと確かめた実験ではない。研究ごとの結果のばらつきは大きく、うつり方による違いも数が少なくてはっきりしなかったよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/pets/#pet-cat-outdoor-access-parasite-meta"
+  },
+  {
+    "id": "kosodate-picky-eating-toddler-prevalence-meta",
+    "category": "子育ての科学",
+    "kind": "素朴な疑問",
+    "themeColor": "#FCA5A5",
+    "sourceLabel": "Cole et al., \"Correlates of picky eating and food neophobia in young children: a systematic review and meta-analysis\" (Nutrition Reviews, 2017)",
+    "sourceUrl": "https://doi.org/10.1093/nutrit/nux024",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "小さい子の好き嫌い、うちだけ？",
+        "body": "野菜をいやがる、同じものばかり食べたがる。小さい子の好き嫌いって気になるよね。どのくらいの子に見られるものなんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "32の研究をまとめた",
+        "body": "2歳半（30か月）までの子の好き嫌いや、初めての食べ物をいやがる傾向を調べた32の研究をまとめたレビューがあるんだ。関係しそうな要因89個を整理し、好き嫌いが多い子の割合も計算したよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "好き嫌いが多い子は約2割",
+        "body": "好き嫌いが多い子の割合は22%、つまり5人に1人くらいだった。月齢が上がるほど、好き嫌いの得点は少しずつ高くなっていたらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "何が原因かは別の話",
+        "body": "見つかったのは一緒に見られる要因で、何が好き嫌いを生むかを確かめたものではない。英語の論文だけを集めた2歳半までの子の結果で、地域や国による違いはほとんど調べられていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/parenting/#kosodate-picky-eating-toddler-prevalence-meta"
+  },
+  {
     "id": "exercise-strength-training-anxiety-meta",
     "category": "運動と気分",
     "kind": "よくある説",
@@ -23591,6 +23764,11 @@
         "id": "dokugaku-why-reread-same-line-while-reading-regressions-comprehension",
         "type": "あわせて読む",
         "why": "速読の研究をまとめたレビューと、読み返しを止めると理解が落ちた1つの実験"
+      },
+      {
+        "id": "research-speed-reading-comprehension-research-skimming",
+        "type": "あわせて読む",
+        "why": "拾い読みで時間は短くなるが理解は下がった、という目の動きの実験"
       }
     ]
   },
