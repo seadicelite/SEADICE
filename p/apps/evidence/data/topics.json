@@ -1,5 +1,192 @@
 [
   {
+    "id": "exercise-strength-training-anxiety-meta",
+    "category": "運動と気分",
+    "kind": "よくある説",
+    "themeColor": "#4ADE80",
+    "sourceLabel": "Gordon et al., \"The Effects of Resistance Exercise Training on Anxiety: A Meta-Analysis and Meta-Regression Analysis of Randomized Controlled Trials\" (Sports Medicine, 2017)",
+    "sourceUrl": "https://doi.org/10.1007/s40279-017-0769-0",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "筋トレで、不安な気持ちは減る？",
+        "body": "走るような運動が不安をやわらげる話はよく聞くよね。じゃあ、ダンベルやマシンで筋肉を鍛える筋トレはどうなんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "16本のくじ引き試験をまとめた",
+        "body": "筋トレをする組と、運動しない組をくじで分けた試験を、16本の論文から集めた。合わせて922人（平均43歳、7割が女性）で、不安の強さは決まった質問票で測っているよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "筋トレした組は、不安が減った",
+        "body": "筋トレした組は、不安の症状が減っていた（効果の大きさ0.31、0.2で小さい・0.5で中くらい）。健康な人では0.50、体や心の病気がある人では0.19。男女・年齢・回数・強さでの違いは見られなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "ほかの方法とは比べていない",
+        "body": "比べた相手は運動しない組だけ。不安に効くとされるほかの方法とくらべた試験が必要だと、著者たちは書いている。2017年2月までに出た試験のまとめだよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "exercise-strength-training-depression",
+        "type": "あわせて読む",
+        "why": "同じ著者らが、筋トレと落ち込みの症状をまとめた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/exercise-mood/#exercise-strength-training-anxiety-meta"
+  },
+  {
+    "id": "happy-optimism-longevity-meta",
+    "category": "幸福の科学",
+    "kind": "よくある説",
+    "themeColor": "#EAB308",
+    "sourceLabel": "Rozanski et al., \"Association of Optimism With Cardiovascular Events and All-Cause Mortality: A Systematic Review and Meta-analysis\" (JAMA Network Open, 2019)",
+    "sourceUrl": "https://doi.org/10.1001/jamanetworkopen.2019.12200",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "前向きな人は長生きする？",
+        "body": "「楽観的な人は長生き」ってよく聞くよね。ものごとを良いほうに考えるかどうかで、本当に寿命や心臓の病気に差が出るのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "15本、約23万人をまとめた",
+        "body": "楽観的かどうかを測ってから、心臓や脳の病気と死亡を追いかけた15本の研究、合わせて22万9,391人分をまとめたよ。追いかけた期間は平均13.8年なんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "楽観的な人は、死亡が14%少なかった",
+        "body": "楽観的な人は、心筋梗塞や脳卒中などが起きる割合が35%低く（リスク比0.65）、死亡は14%低かった（0.86）。落ち込みなどほかの要因を考えに入れた分析でも、同じような結果だったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "追いかけただけの研究",
+        "body": "どれも追いかけただけの研究で、前向きな考え方が原因だとは言えない。研究ごとの結果のばらつきも大きかった。楽観的になる練習で寿命が変わるかは、これから試す必要があると著者たちは書いているよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "happiness-longevity-million-women",
+        "type": "あわせて読む",
+        "why": "幸福感と寿命を見た研究では、体調をそろえると差が消えた"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/happiness/#happy-optimism-longevity-meta"
+  },
+  {
+    "id": "dokugaku-why-library-study-room-feels-productive-effort-contagion",
+    "category": "心理学の再現性",
+    "kind": "よくある説",
+    "themeColor": "#E879F9",
+    "sourceLabel": "Mazza et al., \"Is Mental Effort Exertion Contagious? A Replication Study\" (Journal of Cognition, 2025)",
+    "sourceUrl": "https://doi.org/10.5334/joc.456",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/why-library-study-room-feels-productive/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "周りが頑張ると、自分も？",
+        "body": "自習室で隣の人が必死に勉強していると、つられて自分も頑張れる。頑張りは人から人へうつる、ってよく言うよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "2016年の実験をやり直した",
+        "body": "隣どうしで画面の課題をして、片方だけ難しくすると、もう片方も頑張るようになるという2016年の研究があった。それを大学生176人でそのままやり直し、課題を難しくした版でも120人で試したんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "頑張りはうつらなかった",
+        "body": "難しい課題の人は予想どおり頑張り方を変えたのに、隣の人はつられなかった。元の研究のデータも、より頑健な方法で分析し直すと効果が消えたらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "相手の手元しか見えなかった",
+        "body": "参加者は肩を並べて座り、相手の手元しか見えなかった。表情などが見えにくかったことを、著者たちも理由の候補に挙げている。大学生の画面の課題での結果だよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/replication/#dokugaku-why-library-study-room-feels-productive-effort-contagion"
+  },
+  {
+    "id": "dokugaku-work-experience-after-action-review-how-to-debrief",
+    "category": "学習法",
+    "kind": "素朴な疑問",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Tannenbaum & Cerasoli, \"Do team and individual debriefs enhance performance? A meta-analysis\" (Human Factors, 2013)",
+    "sourceUrl": "https://doi.org/10.1177/0018720812448394",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/work-experience-after-action-review-how-to/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "終わったあとの「振り返り」って効く？",
+        "body": "仕事や練習が終わったら、何がよくて何がだめだったかを話し合う「デブリーフィング」。米軍で何十年も使われ、医療や航空でも広がってきたやり方なんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "46のサンプルをまとめた",
+        "body": "チームや個人の振り返りを調べた、公表・未公表の研究から46のサンプル（2,136人）を集めて、振り返りをした組としなかった組の成績をくらべたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "振り返りをした方が、成績が約25%よかった",
+        "body": "振り返りをした組は、しなかった組より成績が平均で約25%よかった（効果の大きさ0.67、0.5で中くらい・0.8で大きい）。チームでも個人でも、訓練でも実際の現場でも、医療でもそれ以外でも同じくらいだったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "どんな振り返りでもいい？",
+        "body": "著者たちは「きちんと行えば」という条件をつけている。目的と測るものがそろっているほど効きやすく、進行役や決まった型も影響しそうだけど、そこはまだはっきりしない。2013年までの研究のまとめだよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-exam-wrapper-reflection-sheet-pharmacy-null",
+        "type": "あわせて読む",
+        "why": "振り返りシートを1つの授業で使った研究では、点の差ははっきりしなかった"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-work-experience-after-action-review-how-to-debrief"
+  },
+  {
+    "id": "dokugaku-switch-from-work-to-study-unfinished-tasks-note-zeigarnik",
+    "category": "仕事と働き方",
+    "kind": "素朴な疑問",
+    "themeColor": "#A78BFA",
+    "sourceLabel": "Wendsche, Weigelt & Syrek, \"Unfinished work tasks and work-related thoughts during off-job time: meta-analysis of the Zeigarnik effect in a work-recovery context\" (Anxiety, Stress, & Coping, 2026)",
+    "sourceUrl": "https://doi.org/10.1080/10615806.2026.2616302",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/switch-from-work-to-study-unfinished-tasks-note/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "家でも仕事のことを考えてしまうのはなぜ？",
+        "body": "仕事を終えたのに、夜になっても明日の会議やメールのことが頭に浮かぶ。終わらせられなかった仕事と関係があるのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "やり残しと、仕事の後の考えごと",
+        "body": "人どうしをくらべた17件（2,473人）と、同じ人の日ごとの変化を見た14件（1万2,129人）の研究をまとめたメタ分析だよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "やり残しが多いほど、仕事のことを考えていた",
+        "body": "やり残しの多い人ほど、仕事の後に仕事のことを考えていた（相関0.38、0.3で中くらい）。同じ人でも、やり残しが多い日ほどそうだった（0.25）。くよくよ考え続ける「反すう」との関係がいちばん強かったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "原因かは、まだわからない",
+        "body": "集めたのは関係を見た研究で、やり残しが原因だと確かめたものではない。関係の強さは、参加者の女性の割合で変わっていた。防ぐ方法につなげるには、理論の整理がもっと要ると著者たちは書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/work/#dokugaku-switch-from-work-to-study-unfinished-tasks-note-zeigarnik"
+  },
+  {
     "id": "research-chocolate-overeating-stop-how-research-brisk-walk",
     "category": "食べ物の常識",
     "kind": "研究紹介",
@@ -10472,7 +10659,14 @@
         "body": "シートを使うかどうかは学生が自分で決めていたので、もともと熱心な人が使った可能性もある。一人で資格試験を勉強する社会人に同じことが言えるかも、まだわからないんだ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-exam-wrapper-reflection-sheet-pharmacy-null"
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-exam-wrapper-reflection-sheet-pharmacy-null",
+    "links": [
+      {
+        "id": "dokugaku-work-experience-after-action-review-how-to-debrief",
+        "type": "あわせて読む",
+        "why": "振り返りの研究46サンプルのまとめでは、成績が約25%よかった"
+      }
+    ]
   },
   {
     "id": "exercise-morning-walk-workday-memory",
@@ -30092,6 +30286,11 @@
         "id": "laughter-frequency-mortality-yamagata",
         "type": "あわせて読む",
         "why": "気持ちと寿命の関係は、体調の影響をどこまで除くかで見え方が変わる"
+      },
+      {
+        "id": "happy-optimism-longevity-meta",
+        "type": "あわせて読む",
+        "why": "楽観性と寿命のまとめでは、ほかの要因を考えに入れても差が残った"
       }
     ],
     "webUrl": "https://seadice.win/evidence/happiness/#happiness-longevity-million-women"
@@ -34928,6 +35127,11 @@
         "id": "exercise-mental-health-umbrella",
         "type": "あわせて読む",
         "why": "運動全体のまとめと、筋トレだけに絞ったまとめ"
+      },
+      {
+        "id": "exercise-strength-training-anxiety-meta",
+        "type": "あわせて読む",
+        "why": "同じ著者らが、筋トレと不安の症状をまとめた研究"
       }
     ],
     "webUrl": "https://seadice.win/evidence/exercise-mood/#exercise-strength-training-depression"
