@@ -1,5 +1,185 @@
 [
   {
+    "id": "research-chocolate-overeating-stop-how-research-brisk-walk",
+    "category": "食べ物の常識",
+    "kind": "研究紹介",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Oh & Taylor, \"Brisk walking reduces ad libitum snacking in regular chocolate eaters during a workplace simulation\" (Appetite, 2012)",
+    "sourceUrl": "https://doi.org/10.1016/j.appet.2011.11.006",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://research.seadice.win/chocolate-overeating-stop-how-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "チョコが止まらないとき、どうする？",
+        "body": "仕事の合間に、机のチョコをつい次々と食べちゃうこと、あるよね。がまん以外に、食べる量を減らせる方法はあるのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "15分歩くか、休むか",
+        "body": "英国の研究で、普段からチョコを食べる78人を、15分の早歩きをする組と静かに休む組にくじで分けたんだ。そのあとパソコンの課題をする間、チョコを自由に食べてもらったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "食べた量が約半分に",
+        "body": "歩いた組が食べたチョコは平均15.6gで、休んだ組の28.8gの約半分だった。差の大きさは効果量0.61（0.5で中くらい・0.8で大きい）。課題の難しさを変えても、食べる量は変わらなかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "実験の場で1回だけ",
+        "body": "参加者は平均25歳で、2日間チョコをがまんしてから参加した。実験の場で1回だけ調べた結果で、ふだんの職場で毎日続けたときも同じかは調べていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-myths/#research-chocolate-overeating-stop-how-research-brisk-walk"
+  },
+  {
+    "id": "research-water-before-meals-eat-less-how-research-age-difference",
+    "category": "食べ物の常識",
+    "kind": "よくある説",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Van Walleghen EL et al., \"Pre-meal water consumption reduces meal energy intake in older but not younger subjects\" (Obesity, 2007)",
+    "sourceUrl": "https://doi.org/10.1038/oby.2007.506",
+    "studyType": "実験",
+    "articleUrl": "https://research.seadice.win/water-before-meals-eat-less-how-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "食事の前に水を飲むと食べすぎない？",
+        "body": "「ご飯の前に水を飲むと、食べる量が減る」ってよく聞くよね。お腹がふくれるから、というのが理由らしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "若い人と高齢の人で比べた",
+        "body": "アメリカの研究で、21〜35歳の29人と60〜80歳の21人に、昼食の30分前に水（女性375mL・男性500mL）を飲んでもらい、水なしの日と食べた量を比べた。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "効いたのは高齢の人だけ",
+        "body": "60〜80歳では、食べた量が682kcalから624kcalに減った（約1割）。でも21〜35歳では892kcalと913kcalで差がなかった。お腹がふくれた感じは、どちらの年代でも水で強まったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "なぜ若い人には効かない？",
+        "body": "昼食1回ずつの実験で、太っていない健康な人が対象。高齢の人の減り方は主に男性によるもの。体重が変わるかは、長く続ける試験で確かめる必要があると著者も書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-myths/#research-water-before-meals-eat-less-how-research-age-difference"
+  },
+  {
+    "id": "research-spicy-food-sweat-runny-nose-why-research-reflex",
+    "category": "食べ物の常識",
+    "kind": "素朴な疑問",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Raphael G et al., \"Gustatory rhinitis: a syndrome of food-induced rhinorrhea\" (Journal of Allergy and Clinical Immunology, 1989)",
+    "sourceUrl": "https://doi.org/10.1016/0091-6749(89)90484-3",
+    "studyType": "実験",
+    "articleUrl": "https://research.seadice.win/spicy-food-sweat-runny-nose-why-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "辛いもので鼻水が出るのはなぜ？",
+        "body": "激辛ラーメンを食べると、風邪でもないのに鼻水がたらたら。あれって何が起きているんだろう？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "12人に食べ比べてもらった",
+        "body": "米国の国立研究所で、12人に鼻水が出る食べもの（辛いものなど）と出ない食べものを食べてもらい、10分後に鼻の中を洗った液を調べたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "鼻水は全員に出て、薬で止まった",
+        "body": "鼻水が出る食べものでは12人全員に鼻水が出て、鼻の液のたんぱく質は79から258mg/Lに増えた。先に鼻へアトロピンという薬を使うと、鼻水はほぼ出なかった。神経の信号を受け取る所をふさぐ薬なんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "12人だけの古い実験",
+        "body": "調べたのは12人だけで、1989年の研究。どのくらいの辛さから鼻水が出るのか、人によってなぜ差があるのかは、この研究では調べていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-myths/#research-spicy-food-sweat-runny-nose-why-research-reflex"
+  },
+  {
+    "id": "caffeine-decaf-caffeine-content-measured",
+    "category": "カフェイン",
+    "kind": "素朴な疑問",
+    "themeColor": "#FB923C",
+    "sourceLabel": "McCusker RR, Fuehrlein B, Goldberger BA, Holland DM, \"Caffeine content of decaffeinated coffee\" (Journal of Analytical Toxicology, 2006)",
+    "sourceUrl": "https://doi.org/10.1093/jat/30.8.611",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "デカフェって、カフェインはゼロ？",
+        "body": "夜や体調を気にして、デカフェを選ぶ人は多いよね。「カフェインを抜いた」って書いてあるけど、本当に入っていないのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "お店のデカフェを集めて測った",
+        "body": "米国フロリダ大学の研究者が、いろいろなお店からデカフェのコーヒー10杯を買って、カフェインの量を測ったんだ。同じ店で同じデカフェを6回ずつ買って、ばらつきも見たよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "デカフェにもカフェインが入っていた",
+        "body": "別々の店の10杯は、約470mLの1杯あたり0〜13.9mgだった。同じ店で買ったエスプレッソのデカフェも1杯3.0〜15.8mgとばらついていて、「ゼロ」とは限らなかったんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "2006年の米国のお店の話",
+        "body": "飲み物を測った研究で、人の体や眠りへの影響は調べていない。集めたのは米国の店の十数杯だけで、今の日本のデカフェにそのまま当てはまるかはわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "caffeine-decaf-expectancy",
+        "type": "あわせて読む",
+        "why": "デカフェでも「飲んだ」と思うと頭が冴えるかを見た実験。こちらは中身を測った"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/caffeine/#caffeine-decaf-caffeine-content-measured"
+  },
+  {
+    "id": "aging-exercise-bone-density-postmenopausal-cochrane",
+    "category": "運動と老化",
+    "kind": "よくある説",
+    "themeColor": "#B45309",
+    "sourceLabel": "Howe TE et al., \"Exercise for preventing and treating osteoporosis in postmenopausal women\" (Cochrane Database of Systematic Reviews, 2011)",
+    "sourceUrl": "https://doi.org/10.1002/14651858.CD000333.pub2",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "運動すると、骨は強くなる？",
+        "body": "「骨は体を動かして負担をかけると強くなる」ってよく聞くよね。年をとって骨がもろくなるのが心配な人には気になる話。本当なのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "43件の試験、4,320人をまとめた",
+        "body": "英国の研究者がコクランで、閉経後の女性を運動する組としない組に分けたランダム化比較試験43件・4,320人分をまとめたんだ。骨の密度（骨密度）と骨折の数を比べたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "骨密度は運動した組が上回った",
+        "body": "背骨の骨密度は、いろいろな運動を組み合わせた組で、変化が約3.2%分よかった。太ももの付け根は、脚の筋トレで約1%分よかった。著者は「小さいが、意味があるかもしれない差」と書いているよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "骨折が減るかは答えが出ていない",
+        "body": "骨折は一部の試験で数えられただけで、運動で減ったとは言えなかった。試験の報告の質も低め。対象は閉経後の女性だけで、男性や若い人のことはわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "food-calcium-milk-fracture",
+        "type": "あわせて読む",
+        "why": "骨のための食べ物の話。カルシウムで骨折が減るかをまとめた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/exercise-aging/#aging-exercise-bone-density-postmenopausal-cochrane"
+  },
+  {
     "id": "research-sitting-break-walk-focus-research-walk-breaks-fatigue",
     "category": "集中力",
     "kind": "よくある説",
@@ -10176,7 +10356,14 @@
         "body": "食事から増やす試験は2件（262人）だけで、牛乳の結果は主に追跡調査から。対象は50歳以上なので、子どもや若い人の骨づくりについてはこの研究ではわからないよ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/food-myths/#food-calcium-milk-fracture"
+    "webUrl": "https://seadice.win/evidence/food-myths/#food-calcium-milk-fracture",
+    "links": [
+      {
+        "id": "aging-exercise-bone-density-postmenopausal-cochrane",
+        "type": "あわせて読む",
+        "why": "運動で骨密度や骨折が変わるかを、43件の試験でまとめた研究"
+      }
+    ]
   },
   {
     "id": "dokugaku-phone-grayscale-mode-study-focus-grayscale",
@@ -26927,6 +27114,11 @@
         "id": "caffeine-tolerance-alertness",
         "type": "あわせて読む",
         "why": "コーヒーで目が覚める感じの正体を、離脱の面から見た研究"
+      },
+      {
+        "id": "caffeine-decaf-caffeine-content-measured",
+        "type": "あわせて読む",
+        "why": "お店のデカフェに、実際どれくらいカフェインが入っているかを測った研究"
       }
     ],
     "webUrl": "https://seadice.win/evidence/caffeine/#caffeine-decaf-expectancy"
