@@ -1,5 +1,185 @@
 [
   {
+    "id": "dokugaku-study-session-before-during-after-check-card-planning-myth",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Sitzmann & Ely, \"A meta-analysis of self-regulated learning in work-related training and educational attainment: What we know and where we need to go\" (Psychological Bulletin, 2011)",
+    "sourceUrl": "https://doi.org/10.1037/a0022777",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/study-session-before-during-after-check-card/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "計画上手ほど、よく学べる？",
+        "body": "勉強ができる人は、きっちり計画を立てて進み具合を見張っている。だから計画さえ立てれば伸びる…って思いがちだよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "430本の研究をまとめた",
+        "body": "大人の仕事の研修と学校での学びについて、430本・のべ9万380人の研究をまとめたメタ分析がある。学び方の16の要素のうち、どれが学びの成果と結びつくかを比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "成果と結びついたのは目標と努力",
+        "body": "強かったのは、目標の高さ・粘り強さ・努力・「できそう」という感覚の4つ。もとの能力と事前の知識を差し引いても、4つで成果のばらつきの17%を説明した。計画・見張り・人に聞く・気持ちの調整は、はっきりした関係がなかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "計画は無駄ってこと？",
+        "body": "まとめたのは要素と成果の結びつきで、計画をやめたら成績が変わるかを試したわけではない。論文も、学び方が時間とともに変わる様子や、研修の外での学びはまだ調べ足りないとしているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-study-session-before-during-after-check-card-planning-myth"
+  },
+  {
+    "id": "dokugaku-new-alphabet-handwriting-practice-sheet-arabic-letters",
+    "category": "学習法",
+    "kind": "素朴な疑問",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Wiley & Rapp, \"The effects of handwriting experience on literacy learning\" (Psychological Science, 2021)",
+    "sourceUrl": "https://doi.org/10.1177/0956797621993111",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/new-alphabet-handwriting-practice-sheet/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "新しい文字、書かなきゃダメ？",
+        "body": "ハングルやアラビア文字を覚えるとき、画面で眺めるだけじゃダメなのかな。キーボードで打つのと、ペンで書くので違いはある？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "見る・打つ・書くで比べた",
+        "body": "アラビア文字を知らない大人42人が、20の文字を「見て判断する」「キーボードで打つ」「ペンで書き写す」の3通りに分かれて学んだ実験がある。最後まで受けたのは36人（各12人）。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "書いた組は、何も見ずに91%書けた",
+        "body": "練習後に何も見ずに文字を書くテストでは、書いた組91%、打った組79%、見た組65%。書いた組は文字を聞き分けたり名前を言ったりする力も早く伸び、練習していない単語の読み書きにも差が出たらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "少人数で、数日後までの話",
+        "body": "各組12人と少なく、テストは練習を終えた2〜5日後まで。打った組との差は、文字を書くテストでははっきりしなかった。子どもや、何か月も先まで残るかは調べていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-new-alphabet-handwriting-practice-sheet-arabic-letters"
+  },
+  {
+    "id": "dokugaku-sing-to-memorize-english-phrases-hungarian",
+    "category": "学習法",
+    "kind": "素朴な疑問",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Ludke et al., \"Singing can facilitate foreign language learning\" (Memory & Cognition, 2014)",
+    "sourceUrl": "https://doi.org/10.3758/s13421-013-0342-5",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://dokugaku.seadice.win/sing-to-memorize-english-phrases/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "外国語のフレーズは歌うと覚えられる？",
+        "body": "知らない言語の決まり文句、話して練習するのと歌って練習するのでは、覚え方が変わるのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "ハンガリー語を15分練習",
+        "body": "大人60人をくじで3つに分けて、ハンガリー語の短いフレーズを「話す」「リズムをつけて話す」「歌う」のどれかで、聞いてまねる練習を15分した実験があるよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "歌った組がいちばん言えた",
+        "body": "歌った組はテスト全体の成績がいちばん良く、とくにフレーズを思い出して声に出す2つのテストで差がはっきりした。年齢・性別・気分・音楽の能力や経験では説明できなかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "長く覚えていられるか、使えるか",
+        "body": "60人が15分練習したあとの成績で、確かめたのはフレーズをそのまま覚える力。何週間も覚えているか、会話で使えるようになるかはわからない。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-sing-to-memorize-english-phrases-hungarian"
+  },
+  {
+    "id": "brain-flynn-effect-iq-gains-century",
+    "category": "脳の神話",
+    "kind": "素朴な疑問",
+    "themeColor": "#818CF8",
+    "sourceLabel": "Pietschnig & Voracek, \"One Century of Global IQ Gains: A Formal Meta-Analysis of the Flynn Effect (1909-2013)\" (Perspectives on Psychological Science, 2015)",
+    "sourceUrl": "https://doi.org/10.1177/1745691615577701",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "昔の人より、今の人のほうが頭がいい？",
+        "body": "知能テストの点は時代とともに上がってきた、って聞いたことがあるかも。「フリン効果」と呼ばれる話だよ。逆に「最近は下がってる」という話もあって、どっちなんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "100年分・約400万人をまとめた",
+        "body": "1909〜2013年の31か国、271の集団・のべ約400万人の知能テストの結果を、初めて数字でまとめたメタ分析がある。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "100年で点は上がり、伸びは鈍ってきた",
+        "body": "全体の点（IQ）は1年に約0.28点、10年で約3点上がっていた。新しい問題を解く力は年0.41点と大きく、知識の点は0.21点と小さめ。子どもより大人で伸びが大きく、最近の数十年は伸びが小さくなっていた。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "賢くなった、とまで言える？",
+        "body": "見ているのはテストの点の移り変わりで、なぜ上がったのかは論文も確かな答えを出していない。集めたのは2013年までのデータで、その後どうなったかは入っていないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "brain-iq-fixed-education",
+        "type": "あわせて読む",
+        "why": "時代でIQが上がった研究と、教育を受けるとIQが上がる研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/brain-myths/#brain-flynn-effect-iq-gains-century"
+  },
+  {
+    "id": "personality-gender-differences-26-cultures",
+    "category": "性格と性格診断",
+    "kind": "素朴な疑問",
+    "themeColor": "#D946EF",
+    "sourceLabel": "Costa, Terracciano & McCrae, \"Gender differences in personality traits across cultures: robust and surprising findings\" (Journal of Personality and Social Psychology, 2001)",
+    "sourceUrl": "https://doi.org/10.1037/0022-3514.81.2.322",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "男女で、性格って違うの？",
+        "body": "「女性のほうが心配性」「男性のほうが押しが強い」みたいな話、よく聞くよね。国や文化が違っても同じなのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "26の文化・2万3031人",
+        "body": "26の文化の2万3031人が答えた性格テスト（NEO-PI-R）のデータを、まとめて分析し直した研究がある。大学生くらいの人と大人の両方を調べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "差はあるが、個人差よりずっと小さい",
+        "body": "女性は不安になりやすさ・人当たり・温かさ・感情への開かれが高く、男性は主張の強さ・考えへの開かれが高かった。どの文化でもほぼ同じ向きだけど、差は同じ性別の中の個人差よりずっと小さい。差がいちばん大きかったのは、欧米の文化だった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "自分で答えた性格の話",
+        "body": "どれも本人が答えたテストの結果。差が生まれつきか育ちかは、この研究ではわからない。欧米で差が大きい理由も、論文は考えられる説明を挙げるにとどまっているよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "brain-male-female-mosaic",
+        "type": "あわせて読む",
+        "why": "性格の男女差を調べた研究と、脳の作りの男女差を調べた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/personality/#personality-gender-differences-26-cultures"
+  },
+  {
     "id": "dokugaku-groggy-after-nap-sleep-inertia-reset-felt-better",
     "category": "睡眠",
     "kind": "素朴な疑問",
@@ -27729,6 +27909,11 @@
         "id": "brain-use-it-or-lose-it",
         "type": "あわせて読む",
         "why": "学歴と頭の働きの話。こちらは頭を使う活動が老化の速さを変えるかを見た"
+      },
+      {
+        "id": "brain-flynn-effect-iq-gains-century",
+        "type": "あわせて読む",
+        "why": "時代でIQが上がった研究と、教育を受けるとIQが上がる研究"
       }
     ],
     "webUrl": "https://seadice.win/evidence/brain-myths/#brain-iq-fixed-education"
@@ -39151,6 +39336,11 @@
         "id": "love-women-talkative",
         "type": "あわせて読む",
         "why": "男女の違いをめぐるもう一つの説。脳も男女で大きく重なっていた"
+      },
+      {
+        "id": "personality-gender-differences-26-cultures",
+        "type": "あわせて読む",
+        "why": "性格の男女差を調べた研究と、脳の作りの男女差を調べた研究"
       }
     ]
   },
