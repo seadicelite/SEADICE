@@ -1,5 +1,199 @@
 [
   {
+    "id": "dokugaku-groggy-after-nap-sleep-inertia-reset-felt-better",
+    "category": "睡眠",
+    "kind": "素朴な疑問",
+    "themeColor": "#00FFD1",
+    "sourceLabel": "Hilditch et al., \"A 30-Minute, but Not a 10-Minute Nighttime Nap is Associated with Sleep Inertia\" (Sleep, 2016)",
+    "sourceUrl": "https://doi.org/10.5665/sleep.5550",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://dokugaku.seadice.win/groggy-after-nap-sleep-inertia-reset/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "仮眠のあと、すっきりした？",
+        "body": "少し寝ると「回復した」って感じるよね。でも寝起きの頭は、本当に元どおりに動いているのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "夜勤をまねた実験",
+        "body": "21〜35歳の31人を、徹夜・10分の仮眠・30分の仮眠の3つにくじで分けた実験があるよ。仮眠は明け方4時に終わり、起きた後に画面の合図にすばやく反応する検査をくり返したんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "30分だと、むしろ落ちた",
+        "body": "30分の仮眠では起きた直後の成績が仮眠前より落ちて、47分後もまだ戻らなかった。10分では落ちなかった。なのに、どの条件でも本人は「仮眠前より調子がいい」と答えていたらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "昼寝でも同じ？",
+        "body": "夜通し起きていた夜中の実験で、人数も31人と少なめ。昼の仮眠や、勉強の覚えやすさでも同じことが起きるかは、この研究だけではわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "sleep-nap",
+        "type": "あわせて読む",
+        "why": "昼の10分の昼寝がよかった研究と、夜中の30分の仮眠で頭が鈍った研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/sleep/#dokugaku-groggy-after-nap-sleep-inertia-reset-felt-better"
+  },
+  {
+    "id": "dokugaku-certification-knowledge-fading-unused-reset-monthly-6min",
+    "category": "学習法",
+    "kind": "研究紹介",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Oermann et al., \"Effects of monthly practice on nursing students' CPR psychomotor skill performance\" (Resuscitation, 2011)",
+    "sourceUrl": "https://doi.org/10.1016/j.resuscitation.2010.11.022",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://dokugaku.seadice.win/certification-knowledge-fading-unused-reset/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "使わない技は、どう保つ？",
+        "body": "講習で身につけた技も、使わないと落ちていくよね。じゃあ、どのくらい練習すれば保てるんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "看護学生606人で実験",
+        "body": "心肺蘇生の講習を受けた看護学生606人を、くじで2つに分けた研究があるよ。片方は月1回6分だけ練習用の人形で練習、もう片方は練習なし。3か月ごとに一部の人を選んで技能を確かめたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "月6分で1年保てた",
+        "body": "練習なしの群は、人工呼吸の量が1年を通して推奨の最低値に届かず、9〜12か月の間に胸を押す深さも落ちた。月6分練習した群は、1年間技能を保つか、伸ばしたらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "筆記の知識でも同じ？",
+        "body": "これは体で覚える技能の実験で、声で助言してくれる人形を使っている。資格の筆記の知識を月1回の練習で保てるかは、この研究ではわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-apply-relearning-at-work-transfer-skill-decay",
+        "type": "あわせて読む",
+        "why": "使わない技能が落ちていく様子と、月6分の練習で保てた試験"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-certification-knowledge-fading-unused-reset-monthly-6min"
+  },
+  {
+    "id": "dokugaku-adult-motor-skill-mixed-practice-how-to-sleep-motor",
+    "category": "記憶のしくみ",
+    "kind": "よくある説",
+    "themeColor": "#8B5CF6",
+    "sourceLabel": "Pan & Rickard, \"Sleep and motor learning: Is there room for consolidation?\" (Psychological Bulletin, 2015)",
+    "sourceUrl": "https://doi.org/10.1037/bul0000009",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/adult-motor-skill-mixed-practice-how-to/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "寝ると技能が上達する？",
+        "body": "ピアノやタイピングの練習をして寝ると、起きたら上手くなっている。そんな話、聞いたことあるよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "1,296人分の研究をまとめた",
+        "body": "指で決まった順番をキーで打つような課題で、寝た後と起きていた後の伸びを比べた研究を、34本・88グループ・1,296人分まとめた分析があるんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "影響を除くと、上達の証拠はなかった",
+        "body": "寝た後に成績が大きく上がって見えるのは確かで、起きていた後より伸びも大きかった。でも成績の計算のしかた、練習中にたまる疲れ、テストの時刻、練習の長さの影響を除くと、睡眠で上達する証拠はなかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "安定させる役目はある？",
+        "body": "寝た後の方が成績がよい傾向はあり、睡眠が記憶を安定させる可能性は残る。でも研究の作り方で結果がそろわなかった。調べたのは指で順番を打つような課題で、楽器やスポーツの長い練習ではないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/memory/#dokugaku-adult-motor-skill-mixed-practice-how-to-sleep-motor"
+  },
+  {
+    "id": "posture-occupational-standing-low-back-meta",
+    "category": "姿勢と痛み",
+    "kind": "素朴な疑問",
+    "themeColor": "#64748B",
+    "sourceLabel": "Coenen et al., \"Associations of occupational standing with musculoskeletal symptoms: a systematic review with meta-analysis\" (British Journal of Sports Medicine, 2018)",
+    "sourceUrl": "https://doi.org/10.1136/bjsports-2016-096795",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "立ち仕事だと、腰が痛くなる？",
+        "body": "座りすぎは体に悪いと聞くけど、一日じゅう立って働く仕事も腰がつらそうだよね。実際はどうなんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "49の研究、8万8千人分",
+        "body": "仕事で立っている時間と、腰・脚・腕の痛みや不調との関係を調べた49の研究（88,158人）をまとめた分析があるよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "1日4時間超の立ち仕事で、腰の不調が約1.3倍",
+        "body": "1日4時間を超えて立って働く人は、腰の不調がある見込み（オッズ）が約1.3倍だった。脚は多くの研究で不調が多かったけどまとめて計算できず、腕とは関係が見られなかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "立つから痛くなる、とまでは言えない",
+        "body": "49の研究のうち45はある時点だけを調べた調査で、長く追った研究は5つだけ。立つ時間を機械で測った質の高い研究も少なく、著者もこの結論は暫定的だとしているよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "posture-standing-desk-back-pain",
+        "type": "あわせて読む",
+        "why": "立って使える机の試験と、長く立って働く人の腰の不調をまとめた分析"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/posture-pain/#posture-occupational-standing-low-back-meta"
+  },
+  {
+    "id": "music-postoperative-pain-anxiety-meta",
+    "category": "音楽と集中力",
+    "kind": "素朴な疑問",
+    "themeColor": "#C084FC",
+    "sourceLabel": "Hole et al., \"Music as an aid for postoperative recovery in adults: a systematic review and meta-analysis\" (The Lancet, 2015)",
+    "sourceUrl": "https://doi.org/10.1016/S0140-6736(15)60169-6",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "音楽を聴くと、痛みがやわらぐ？",
+        "body": "好きな曲を聴くと気がまぎれる感じはするよね。じゃあ手術のあとの痛みみたいな、本物の痛みでも違いは出るのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "手術を受けた大人の73の試験",
+        "body": "手術の前・最中・後に音楽を聴いた人と、ふだんのケアなどの人をくじで分けた73の試験をまとめた分析がある。1つの試験の人数は20〜458人だったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "音楽を聴いた人は、痛みも不安も少なかった",
+        "body": "手術のあとの痛み（効果量0.77、0.8で大きい目安）と不安（0.68）が少なく、痛み止めの使用もやや少なかった。曲の選び方やタイミングで差はほぼなく、全身麻酔中でも違いが出た。入院日数は変わらなかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "手術以外の痛みでも同じ？",
+        "body": "調べたのは手術を受けた大人で、脳や頭・首の手術は除いている。音楽の種類や長さは試験ごとにばらばら。ふだんの頭痛や腰痛で同じ差が出るかは、この分析ではわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "nature-window-view-recovery",
+        "type": "あわせて読む",
+        "why": "どちらも手術のあとの回復を、身のまわりの環境から調べた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/music-focus/#music-postoperative-pain-anxiety-meta"
+  },
+  {
     "id": "dokugaku-why-foreign-language-sounds-fast-information-rate",
     "category": "言葉と外国語",
     "kind": "素朴な疑問",
@@ -23341,6 +23535,11 @@
         "id": "research-forgotten-words-relearning-savings-research-relearn",
         "type": "あわせて読む",
         "why": "落ちた分は消えたわけではなく、学び直すと早く戻ることがある"
+      },
+      {
+        "id": "dokugaku-certification-knowledge-fading-unused-reset-monthly-6min",
+        "type": "あわせて読む",
+        "why": "使わない技能が落ちていく様子と、月6分の練習で保てた試験"
       }
     ],
     "webUrl": "https://seadice.win/evidence/memory/#dokugaku-apply-relearning-at-work-transfer-skill-decay"
@@ -40936,6 +41135,11 @@
         "id": "caffeine-nap-combo",
         "type": "あわせて読む",
         "why": "短い仮眠の効果と、カフェインを組み合わせた場合の差"
+      },
+      {
+        "id": "dokugaku-groggy-after-nap-sleep-inertia-reset-felt-better",
+        "type": "あわせて読む",
+        "why": "昼の10分の昼寝がよかった研究と、夜中の30分の仮眠で頭が鈍った研究"
       }
     ]
   },
@@ -46480,6 +46684,11 @@
         "id": "kokoro-screen-fatigue-nature-view-window-meta",
         "type": "あわせて読む",
         "why": "窓の景色の研究28件をまとめたものと、その出発点になった1984年の手術後の研究"
+      },
+      {
+        "id": "music-postoperative-pain-anxiety-meta",
+        "type": "あわせて読む",
+        "why": "どちらも手術のあとの回復を、身のまわりの環境から調べた研究"
       }
     ]
   },
@@ -53119,6 +53328,11 @@
         "id": "posture-sedentary-low-back-pain",
         "type": "あわせて読む",
         "why": "座りすぎと腰痛の関係を、観察研究からまとめたメタ分析"
+      },
+      {
+        "id": "posture-occupational-standing-low-back-meta",
+        "type": "あわせて読む",
+        "why": "立って使える机の試験と、長く立って働く人の腰の不調をまとめた分析"
       }
     ],
     "webUrl": "https://seadice.win/evidence/posture-pain/#posture-standing-desk-back-pain"
