@@ -1,5 +1,185 @@
 [
   {
+    "id": "research-ginkgo-biloba-supplement-memory-research-meta",
+    "category": "食事と脳",
+    "kind": "よくある説",
+    "themeColor": "#F59E0B",
+    "sourceLabel": "Laws et al., \"Is Ginkgo biloba a cognitive enhancer in healthy individuals? A meta-analysis\" (Human Psychopharmacology, 2012)",
+    "sourceUrl": "https://doi.org/10.1002/hup.2259",
+    "studyType": "メタ分析",
+    "articleUrl": "https://research.seadice.win/ginkgo-biloba-supplement-memory-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "イチョウ葉で記憶力アップ？",
+        "body": "物忘れ対策のサプリでよく見るイチョウ葉エキス。飲むと記憶力が上がるって聞いたことがあるよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "健康な人の試験をまとめた",
+        "body": "健康な人にイチョウ葉エキスか偽薬を飲んでもらった試験を集めたメタ分析だよ。記憶は13件・1,132人分、注意は8件・910人分、判断の力は7件・534人分のデータ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "記憶への効果はほぼゼロだった",
+        "body": "記憶への効果の大きさはd=−0.04で、偽薬とほぼ同じ（0.2で小さい効果の目安）。注意や判断の力でも差はなかった。年齢・1日の量・飲んだ期間を変えても結果は同じだったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "対象は健康な人だけ",
+        "body": "まとめたのは健康な人の試験で、記憶の試験も13件と多くはない。物忘れの病気がある人に効くかどうかは、この分析ではわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "food-ginkgo-dementia-prevention-rct",
+        "type": "あわせて読む",
+        "why": "健康な人の記憶と、高齢者の認知症予防。同じイチョウ葉を別の問いで調べた"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-brain/#research-ginkgo-biloba-supplement-memory-research-meta"
+  },
+  {
+    "id": "dokugaku-disfluent-font-hard-to-read-memory-sans-forgetica",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Huff et al., \"Distinctive Sans Forgetica font does not benefit memory accuracy in the DRM paradigm\" (Cognitive Research: Principles and Implications, 2022)",
+    "sourceUrl": "https://doi.org/10.1186/s41235-022-00448-9",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/disfluent-font-hard-to-read-memory/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "読みにくい字のほうが覚えられる？",
+        "body": "わざと読みにくいフォントで読むと、頭が働いて記憶に残るって聞いたことあるよね。記憶のために作られた、線が欠けたフォントまであるらしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "300人近くで試した",
+        "body": "アメリカの1つの大学の学生が、関連する単語のリストを、記憶用フォントか、ふつうのフォント（Arial）で覚えた。実験は4つで、合わせて300人近く。思い出して書くテストと、見たかどうかを答えるテストをした。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "覚えた量は同じだった",
+        "body": "正しく思い出せた量も、見ていない単語を「見た」と思い込む誤りも、フォントで差はなかった。ほかの研究グループの実験でも、効果なしや、かえって覚えにくくなった結果が出ているよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "単語リストでの実験",
+        "body": "覚えたのは単語のリストで、対象は1つの大学の学生。テストがあると知らずに読んだときだけ効果が出た研究や、つづりや読む力が高い人でだけ効果が出た研究もあり、条件しだいの可能性は残っているよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "research-reading-not-sinking-in-mind-wandering-recovery-research-font-null",
+        "type": "あわせて読む",
+        "why": "読みにくい書体を、記憶ではなく集中と理解で確かめた実験"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-disfluent-font-hard-to-read-memory-sans-forgetica"
+  },
+  {
+    "id": "kokoro-fire-video-screen-fatigue-fire-sound",
+    "category": "自然と健康",
+    "kind": "よくある説",
+    "themeColor": "#16A34A",
+    "sourceLabel": "Lynn, \"Hearth and Campfire Influences on Arterial Blood Pressure: Defraying the Costs of the Social Brain through Fireside Relaxation\" (Evolutionary Psychology, 2014)",
+    "sourceUrl": "https://doi.org/10.1177/147470491401200509",
+    "studyType": "実験",
+    "articleUrl": "https://mentalai.seadice.win/fire-video-screen-fatigue/",
+    "articleSite": "AI時代のメンタルヘルス",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "焚き火の炎を見ると落ち着く？",
+        "body": "炎のゆらぎで癒される、ってよく言うよね。焚き火の動画を流す人も多い。ほんとうに体は落ち着くのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "音つき・音なし・静止画で比べた",
+        "body": "米国アラバマ大学で集めた60人（うち53人が女性）が、音つきの炎、音を消した炎、焚き火の静止画を逆さにした画像を、順番を入れ替えて15分ずつ見て、前後の血圧を測ったんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "下がったのは音つきの炎だけ",
+        "body": "音つきの炎では上の血圧が平均5.9下がった。音を消した炎と逆さの画像では、逆に約3上がっていた。炎の動きだけでは足りないみたい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "見る前の血圧に差があった",
+        "body": "音つきの回は、見る前の血圧がもともと高かった。測ったのは血圧だけで、気分や疲れは測っていない。研究者1人のチームで、見る時間が5分の前の実験では差がはっきりしなかったよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/nature/#kokoro-fire-video-screen-fatigue-fire-sound"
+  },
+  {
+    "id": "caffeine-shift-work-errors-cochrane",
+    "category": "カフェイン",
+    "kind": "素朴な疑問",
+    "themeColor": "#FB923C",
+    "sourceLabel": "Ker K et al., \"Caffeine for the prevention of injuries and errors in shift workers\" (Cochrane Database of Systematic Reviews, 2010)",
+    "sourceUrl": "https://doi.org/10.1002/14651858.CD008508",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "夜勤のコーヒー、ほんとに効いてる？",
+        "body": "夜中の仕事で眠くなったらコーヒー、という人は多いよね。眠い時間帯の頭の働きやミスに、カフェインは効くのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "夜勤や時差ぼけの試験13件をまとめた",
+        "body": "夜勤や時差ぼけの状態でカフェインか偽薬をとってもらい、ミスの数や頭の働きのテストを比べたくじ引きの試験を、コクランのチームが13件集めたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "注意力が上がり、ミスが減った",
+        "body": "偽薬より注意力のテストがよく、差の大きさは0.55（0.5で中くらいの目安）。ミスの数を測った2件では、どちらもミスが減った。言葉を扱う力には差がなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "けがを防げるかは未確認",
+        "body": "けがの数を測った試験は1件もない。多くは若い人が実験室で夜勤をまねした試験で、年上の人や実際の職場で同じかはわからない。試験の進め方に偏りの心配も指摘されているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/caffeine/#caffeine-shift-work-errors-cochrane"
+  },
+  {
+    "id": "exercise-wellbeing-meta-healthy",
+    "category": "運動と気分",
+    "kind": "よくある説",
+    "themeColor": "#4ADE80",
+    "sourceLabel": "Buecker S et al., \"Physical activity and subjective well-being in healthy individuals: a meta-analytic review\" (Health Psychology Review, 2021)",
+    "sourceUrl": "https://doi.org/10.1080/17437199.2020.1760728",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "運動すると幸せになる？",
+        "body": "体を動かすと幸せな気分になる、ってよく聞くよね。じゃあ実際、どれくらい違うんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "子どもから高齢者まで、健康な人の研究をまとめた",
+        "body": "健康な人を対象に、運動と幸福感（いい気分・生活の満足感など）を調べた研究を集めたメタ分析だよ。運動の種類も年齢もいろいろ、試験も調査も含めたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "運動した人は幸福感が高かった",
+        "body": "差の大きさはd=0.36（0.2で小さい・0.5で中くらいの目安）。くじで分けた試験でも、調査でも同じ向き。もとの体力や運動のやり方による違いは見られなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "増えたのは「いい気分」",
+        "body": "強く関わったのは「楽しい」などのいい気分で、生活の満足感とのつながりは弱く、いやな気分の少なさとは関係がなかった。研究どうしのばらつきが大きく、なぜそうなるかの仕組みもまだわかっていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/exercise-mood/#exercise-wellbeing-meta-healthy"
+  },
+  {
     "id": "research-dry-month-alcohol-challenge-slip-recovery-research-dryjanuary",
     "category": "お酒の常識",
     "kind": "素朴な疑問",
@@ -17455,7 +17635,14 @@
         "body": "ドイツ語を母語とする学生が、1本の文章を読んだ1回の実験なんだ。文章や読む人が違えば結果が変わる可能性は、著者たちも残しているよ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/focus/#research-reading-not-sinking-in-mind-wandering-recovery-research-font-null"
+    "webUrl": "https://seadice.win/evidence/focus/#research-reading-not-sinking-in-mind-wandering-recovery-research-font-null",
+    "links": [
+      {
+        "id": "dokugaku-disfluent-font-hard-to-read-memory-sans-forgetica",
+        "type": "あわせて読む",
+        "why": "読みにくい書体を、集中ではなく記憶で確かめた実験"
+      }
+    ]
   },
   {
     "id": "weather-spring-outdoors-mood",
@@ -26169,6 +26356,11 @@
         "id": "food-omega3-supplement-cognitive-decline-cochrane",
         "type": "あわせて読む",
         "why": "同じくサプリで物忘れを防げるかを、くじ引き実験で確かめた研究"
+      },
+      {
+        "id": "research-ginkgo-biloba-supplement-memory-research-meta",
+        "type": "あわせて読む",
+        "why": "同じイチョウ葉で、健康な人の記憶への効果をまとめたメタ分析"
       }
     ],
     "webUrl": "https://seadice.win/evidence/food-brain/#food-ginkgo-dementia-prevention-rct"
