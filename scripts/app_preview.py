@@ -50,8 +50,8 @@ def duration(path):
     return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]))
 
 
-def caption(path, W, H, colors, lines):
-    """録画の上に重ねる見出しの帯（下の端）。帯の外は透明で、録画がそのまま見える"""
+def caption(path, W, H, colors, lines, at_top=False):
+    """録画の上に重ねる見出しの帯（下の端。at_top で上の端）。帯の外は透明で、録画がそのまま見える"""
     c = colors
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -63,8 +63,9 @@ def caption(path, W, H, colors, lines):
     small, ss = fit(sub, "W6", hs * 0.5, room)
     # 帯は下の端に置く（上はアプリの見出しと核の操作があることが多く、下はタブバーで隠しても困らない）
     band = int(hs * 0.7) + int(hs * 1.3) * 2 + int(ss * 1.6) + int(hs * 0.5)
-    d.rectangle((0, H - band, W, H), fill=c["bg"] + (240,))
-    top = H - band + int(hs * 0.6)
+    y0 = 0 if at_top else H - band
+    d.rectangle((0, y0, W, y0 + band), fill=c["bg"] + (240,))
+    top = y0 + int(hs * 0.6)
     for i, (t, f, col, tr) in enumerate(((line1, head, c["text"], HEAD_TRACK), (line2, head, c["accent"], HEAD_TRACK))):
         tdraw(d, ((W - tlen(t, f, tr)) / 2, top + int(hs * 1.3) * i), t, f, col, tr)
     tdraw(d, ((W - tlen(sub, small)) / 2, top + int(hs * 2.7)), sub, small, c["sub"])
@@ -76,7 +77,9 @@ def build(out, recs, size, colors, badge, clips, tmp):
     segs = []
     for i, cl in enumerate(clips):
         png = tmp / f"{name}_{i}.png"
-        caption(png, W, H, colors, cl["lines"])
+        # 結果が画面の下に出る場面は、clip に "band": "top"（iPad だけなら "band_ipad": "top"）で帯を上に置く（2026-11-30 dopa-quest）
+        band = cl.get(f"band_{name}", cl.get("band", "bottom"))
+        caption(png, W, H, colors, cl["lines"], at_top=band == "top")
         dur = cl["end"] - cl["start"]
         seg = tmp / f"{name}_{i}.mp4"
         # 録画を縦横比を保って画面いっぱいに広げ、はみ出した上下（または左右）を切る。余白は作らない
