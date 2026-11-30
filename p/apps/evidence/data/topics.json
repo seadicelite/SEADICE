@@ -1,5 +1,178 @@
 [
   {
+    "id": "elder-tooth-loss-dementia-meta",
+    "category": "親の老いと介護",
+    "kind": "よくある説",
+    "themeColor": "#A3E635",
+    "sourceLabel": "Qi X, Zhu Z, Plassman BL, Wu B, \"Dose-Response Meta-Analysis on Tooth Loss With the Risk of Cognitive Impairment and Dementia\" (Journal of the American Medical Directors Association, 2021)",
+    "sourceUrl": "https://doi.org/10.1016/j.jamda.2021.05.009",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "歯が少ない親は、ボケやすい？",
+        "body": "「歯がなくなると、ボケやすくなる」って聞くよね。親の歯が減ってきたり、入れ歯になったりすると、ちょっと気になる話。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "14の追跡研究、3万4074人",
+        "body": "歯を失った数と、そのあとの認知機能の低下や認知症を追いかけた14の研究をまとめたメタ分析。合わせて3万4074人で、4689人に認知機能の低下が見られたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "歯を多く失った人は、認知症が1.28倍",
+        "body": "歯を多く失った人は、認知機能の低下が1.48倍（約5割多い）、認知症の診断が1.28倍（約3割多い）だった。1本減るごとに少しずつ上がった。入れ歯を使う人でははっきりした差は見られなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "歯が原因かはわからない",
+        "body": "追いかけて比べた研究のまとめで、歯を失うこと自体が原因かはわからない。歯の数は自己申告の研究もある。入れ歯で防げるかも、くじで分けて確かめたものではないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/aging-parents/#elder-tooth-loss-dementia-meta"
+  },
+  {
+    "id": "money-income-life-expectancy-us-tax-records",
+    "category": "お金の心理学",
+    "kind": "よくある説",
+    "themeColor": "#65A30D",
+    "sourceLabel": "Chetty R et al., \"The Association Between Income and Life Expectancy in the United States, 2001-2014\" (JAMA, 2016)",
+    "sourceUrl": "https://doi.org/10.1001/jama.2016.4226",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "お金持ちほど長生き？",
+        "body": "「お金持ちは長生き」ってよく言うよね。でも、どれくらい差があるんだろう。ちょっとの差なのか、大きな差なのか。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "アメリカの税の記録、のべ14億件",
+        "body": "1999〜2014年のアメリカの税の記録と死亡の記録をつないで、40〜76歳の人の寿命を世帯の収入ごとに比べたんだ。のべ約14億人・年分のデータだよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "上の1%と下の1%で、男性は14.6年の差",
+        "body": "収入が高いほど長生きで、いちばん上の1%と下の1%では、40歳からの平均余命が男性で14.6年、女性で10.1年ちがった。2001〜2014年に上位5%は2〜3年延びたけど、下位5%はほとんど延びなかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "お金そのものの効果かはわからない",
+        "body": "記録を比べた研究で、お金が寿命を延ばすのかはわからない。低い収入の人の寿命は地域で約4.5年ちがい、喫煙などと関係していた。アメリカのデータで、日本で同じかもわからないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/money/#money-income-life-expectancy-us-tax-records"
+  },
+  {
+    "id": "research-stuffy-room-cant-focus-ventilation-why-research-ventilation-meta",
+    "category": "集中力",
+    "kind": "よくある説",
+    "themeColor": "#34D399",
+    "sourceLabel": "Kuramochi H et al., \"Meta-Analysis of the Effect of Ventilation on Intellectual Productivity\" (International Journal of Environmental Research and Public Health, 2023)",
+    "sourceUrl": "https://doi.org/10.3390/ijerph20085576",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "換気すると頭が働く？",
+        "body": "「閉めきった部屋だと頭がぼんやりするから窓を開けよう」ってよく言うよね。これ、ただの気分の問題じゃないらしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "教室の換気を変えた試験を集めた",
+        "body": "日本の研究チームが、換気の量を変えた試験5本、合計3,679人をまとめて分析したよ。多くは10〜12歳の子どもの教室での試験なんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "計算の速さが13.7%アップ",
+        "body": "換気を増やすと課題をこなす速さが上がった（効果の大きさ0.18、0.2で小さい）。計算の課題では速さが13.7%上がり、間違いも16.1%減った。文章を読む課題でははっきりした差は出なかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "大人の職場でも同じ？",
+        "body": "5本のうち4本はデンマークの小学生の教室での試験。大人の職場や家の部屋で同じくらい効くかは、まだはっきりしないんだ。"
+      }
+    ],
+    "articleUrl": "https://research.seadice.win/stuffy-room-cant-focus-ventilation-why-research/",
+    "articleSite": "悩みの科学",
+    "links": [
+      {
+        "id": "dokugaku-stale-air-study-room-ventilation-pure-co2",
+        "type": "あわせて読む",
+        "why": "換気で頭が働くのは二酸化炭素のせいか、こもった空気のせいかを調べた実験"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#research-stuffy-room-cant-focus-ventilation-why-research-ventilation-meta"
+  },
+  {
+    "id": "research-broccoli-cabbage-bitter-taste-gene-why-research-masking",
+    "category": "食べ物の常識",
+    "kind": "研究紹介",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Sharafi M et al., \"Masking Vegetable Bitterness to Improve Palatability Depends on Vegetable Type and Taste Phenotype\" (Chemosensory Perception, 2013)",
+    "sourceUrl": "https://doi.org/10.1007/s12078-012-9137-5",
+    "studyType": "実験",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "芽キャベツが苦いのは自分だけ？",
+        "body": "同じ野菜を食べても「全然苦くない」という人と「苦くて無理」という人がいるよね。実は、感じている苦さそのものが違うらしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "37人に苦い野菜を味見してもらった",
+        "body": "大人37人にアスパラガス・芽キャベツ・ケールを味見してもらったよ。苦味物質PROPの感じ方で3グループに分け、塩や甘味料を足すと苦さがどう変わるかを比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "甘味料がいちばん苦味を抑えた",
+        "body": "PROPを苦く感じにくい人は、野菜の苦さもいちばん弱く感じていた。足すものでは甘味料（アスパルテーム）がどの野菜でも苦味を最も抑えた。ただ、PROPをとても苦く感じる人には甘すぎたんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "ふだんの食事でも食べる量は増える？",
+        "body": "実験室で少しずつ味見した結果で、人数も37人と少なめ。家の食事で野菜を食べる量まで増えるかは、この研究では調べていないよ。"
+      }
+    ],
+    "articleUrl": "https://research.seadice.win/broccoli-cabbage-bitter-taste-gene-why-research/",
+    "articleSite": "悩みの科学",
+    "webUrl": "https://seadice.win/evidence/food-myths/#research-broccoli-cabbage-bitter-taste-gene-why-research-masking"
+  },
+  {
+    "id": "research-cold-stuffy-nose-food-tastes-bland-why-research-cold-smell",
+    "category": "からだの常識",
+    "kind": "素朴な疑問",
+    "themeColor": "#38BDF8",
+    "sourceLabel": "Akerlund A et al., \"Olfactory threshold and nasal mucosal changes in experimentally induced common cold\" (Acta Oto-Laryngologica, 1995)",
+    "sourceUrl": "https://doi.org/10.3109/00016489509133353",
+    "studyType": "実験",
+    "articleUrl": "https://research.seadice.win/cold-stuffy-nose-food-tastes-bland-why-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "風邪で味がしないのは、舌のせい？",
+        "body": "風邪をひくと、好きなものを食べても味がぼんやりするよね。舌の問題なのか、鼻の問題なのか、気になるところ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "わざと風邪をひいてもらう実験",
+        "body": "ボランティアの鼻に風邪のウイルス（コロナウイルス229E）を入れて、入れる前と後で、においをどれだけ薄くても感じられるかを測ったんだ。鼻づまりと鼻水の量も測ったよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "鼻づまりが強いほど、においが落ちた",
+        "body": "風邪をひいた人はにおいの感度が落ちていた。落ち方は鼻づまりの強さと関係していて、鼻水の量とは関係していなかったんだって。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "測ったのはにおいだけ",
+        "body": "実験でうつした1種類のウイルスでの結果で、測ったのはにおいの感度だけ。舌で感じる味そのものが落ちるのか、ほかの風邪でも同じかは、この研究では調べていないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/body-myths/#research-cold-stuffy-nose-food-tastes-bland-why-research-cold-smell"
+  },
+  {
     "id": "dokugaku-study-session-before-during-after-check-card-planning-myth",
     "category": "学習法",
     "kind": "よくある説",
@@ -32200,6 +32373,11 @@
         "id": "kokoro-stuffy-room-ventilation-focus-co2-office",
         "type": "反対の結果",
         "why": "二酸化炭素だけを足した条件で、こちらは差がなく、あちらは点が下がった"
+      },
+      {
+        "id": "research-stuffy-room-cant-focus-ventilation-why-research-ventilation-meta",
+        "type": "あわせて読む",
+        "why": "換気を増やした教室の試験をまとめると、計算の速さが上がっていた"
       }
     ],
     "webUrl": "https://seadice.win/evidence/learning/#dokugaku-stale-air-study-room-ventilation-pure-co2"
