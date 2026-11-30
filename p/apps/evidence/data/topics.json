@@ -1,5 +1,199 @@
 [
   {
+    "id": "dokugaku-why-foreign-language-sounds-fast-gabbling",
+    "category": "言葉と外国語",
+    "kind": "よくある説",
+    "themeColor": "#14B8A6",
+    "sourceLabel": "Bosker & Reinisch, \"Foreign Languages Sound Fast: Evidence from Implicit Rate Normalization\" (Frontiers in Psychology, 2017)",
+    "sourceUrl": "https://doi.org/10.3389/fpsyg.2017.01063",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/why-foreign-language-sounds-fast/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "外国語って早口だよね？",
+        "body": "知らない言葉を聞くと、みんなすごく速くしゃべっているように感じるよね。でも、本当に速いんだろうか。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ速さにそろえて聞かせた",
+        "body": "オランダ語とドイツ語を話せる1人に同じ内容の文を読んでもらい、速さをそろえて、それぞれの言語の話し手に聞かせた実験がある。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "外国語のほうが速く感じた",
+        "body": "ドイツ語の話し手は、速さが同じでもオランダ語の文を速いものとして受け取っていた。オランダ語がわかる人ほど、その差は小さかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "逆の結果も出ている",
+        "body": "オランダ語の話し手では逆の結果や差のない結果が出て、著者もまだ理由を説明できていない。各組20〜27人の実験室の実験で、日本語と英語の組み合わせは調べていない。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-why-foreign-language-sounds-fast-information-rate",
+        "type": "あわせて読む",
+        "why": "実際に1秒に伝わる情報の速さは、言語でほぼ同じだったという研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/language-learning/#dokugaku-why-foreign-language-sounds-fast-gabbling"
+  },
+  {
+    "id": "dokugaku-sing-to-memorize-english-phrases-lyrics",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Racette & Peretz, \"Learning lyrics: to sing or not to sing?\" (Memory & Cognition, 2007)",
+    "sourceUrl": "https://doi.org/10.3758/bf03193445",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/sing-to-memorize-english-phrases/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "歌にすると言葉を覚えやすい？",
+        "body": "アルファベットの歌みたいに、歌にすれば言葉は覚えやすい。昔からそう言われているよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "大学生36人が知らない歌を覚えた",
+        "body": "大学生36人（半分は音楽をしている人）が知らない歌の歌詞を覚えて、歌って答える場合と、話して答える場合を比べた実験があるんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "歌うと、思い出せる語が減った",
+        "body": "実は、歌って答えたほうが思い出せた語が少なかった。歌で聞いても話し声で聞いても、思い出せる量は変わらなかったらしい。音楽の経験もほとんど関係なかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "何回も練習したら変わる？",
+        "body": "著者らは、覚えはじめは歌詞とメロディを同時に扱う負担があると考えている。練習を重ねたあとや、外国語のフレーズでも同じかは、この実験ではわからない。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-sing-to-memorize-english-phrases-hungarian",
+        "type": "反対の結果",
+        "why": "外国語のフレーズを歌って練習した実験では、歌った組がいちばん言えた"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-sing-to-memorize-english-phrases-lyrics"
+  },
+  {
+    "id": "dokugaku-exam-anxiety-music-listening-how-to-music-stress-test",
+    "category": "音楽と集中力",
+    "kind": "よくある説",
+    "themeColor": "#C084FC",
+    "sourceLabel": "Thoma et al., \"The effect of music on the human stress response\" (PLoS ONE, 2013)",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0070156",
+    "studyType": "ランダム化比較試験",
+    "articleUrl": "https://dokugaku.seadice.win/exam-anxiety-music-listening-how-to/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "本番前の音楽で落ち着く？",
+        "body": "緊張する場面の前に、落ち着く曲を聞いておけばストレスが減る。よく聞く話だよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "人前で話す前に曲を聞いた",
+        "body": "スイスの20〜30歳の女性60人が、人前で話して暗算するストレス課題の前に、落ち着く合唱曲・水の流れる音・静かに休む、のどれかをした。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "感じ方に差はなかった",
+        "body": "ストレスの感じ方や不安、心拍は3つの組で差がなかった。ストレスホルモンはむしろ音楽の組でいちばん高かった。ただ、唾液でわかる別の体の指標は、静かに休んだ組より早く元に戻ったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "試験でも同じ？",
+        "body": "実験室で、スイスの女性60人だけを調べた結果。曲も研究者が選んだ1曲だけ。試験の前や、自分で選んだ曲でも同じかはまだわからないよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/music-focus/#dokugaku-exam-anxiety-music-listening-how-to-music-stress-test"
+  },
+  {
+    "id": "circadian-chronotype-grades-meta",
+    "category": "光と体内時計",
+    "kind": "素朴な疑問",
+    "themeColor": "#0891B2",
+    "sourceLabel": "Tonetti L, Natale V, Randler C, \"Association between circadian preference and academic achievement: A systematic review and meta-analysis\" (Chronobiology International, 2015)",
+    "sourceUrl": "https://doi.org/10.3109/07420528.2015.1049271",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "夜型の人は、成績が悪い？",
+        "body": "朝に強い人のほうが勉強ができる、なんて話を聞くよね。夜型だと本当に成績で不利なんだろうか。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "31本・2万7千人をまとめた",
+        "body": "朝型か夜型かと、学校や大学の成績との関係を調べた31本の研究（合わせて2万7309人）を、数字でまとめた分析があるんだ。小中高校生の研究が15本、大学生が16本。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "夜型の人ほど、成績が低かった",
+        "body": "夜型ほど成績が低いという関係があり、相関は r=0.145（0.1で小さい・0.3で中くらい）で小さめ。小中高校生（0.166）のほうが大学生（0.121）より強く、自己申告の成績（0.171）より実際の成績（0.093）で弱かった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "夜型だから成績が下がる？",
+        "body": "まとめたのは夜型と成績の関係（相関）で、夜型であることが成績を下げるのかはこの分析ではわからない。研究どうしの結果のばらつきも大きかった。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-why-weekend-sleep-in-monday-study-social-jetlag-grades",
+        "type": "あわせて読む",
+        "why": "平日と休日の寝る時刻のずれと、小テストの点の関係を見た研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/light-circadian/#circadian-chronotype-grades-meta"
+  },
+  {
+    "id": "sns-time-wellbeing-meta-huang",
+    "category": "スマホとSNS",
+    "kind": "素朴な疑問",
+    "themeColor": "#F43F5E",
+    "sourceLabel": "Huang C, \"Time Spent on Social Network Sites and Psychological Well-Being: A Meta-Analysis\" (Cyberpsychology, Behavior, and Social Networking, 2017)",
+    "sourceUrl": "https://doi.org/10.1089/cyber.2016.0758",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "SNSを長く使う人ほど、心の調子が悪い？",
+        "body": "SNSを見すぎると落ち込む、ってよく言われるよね。使う時間が長い人ほど、本当に心の調子が悪いんだろうか。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "61本・約2万人をまとめた",
+        "body": "SNSを使う時間と、自己肯定感・生活の満足度・孤独感・落ち込みとの関係を調べた61本の研究（67グループ、1万9652人）を、数字でまとめた分析があるんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "関係はとても小さかった",
+        "body": "使う時間と心の状態の相関は r=−0.07 で、とても小さかった（0.1で小さい）。自己肯定感や満足度とはほぼ0、孤独感や落ち込みとは弱い関係。年齢・性別・どのSNSかでも差は見られなかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "大人でも同じ？",
+        "body": "集めた研究の多くは学生が対象で、著者も大人での研究が必要だとしている。見たのは時間と心の状態の関係（相関）で、SNSが心の状態を変えるのかはわからない。"
+      }
+    ],
+    "links": [
+      {
+        "id": "kokoro-sns-scrolling-comparison-prevent-content-appraisal",
+        "type": "あわせて読む",
+        "why": "使う量より、見ている投稿の受け止め方が大事だった、という調査"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/smartphone-sns/#sns-time-wellbeing-meta-huang"
+  },
+  {
     "id": "kokoro-frequent-interruptions-slow-focus-why-frequency",
     "category": "集中力",
     "kind": "素朴な疑問",
@@ -787,7 +981,14 @@
         "body": "60人が15分練習したあとの成績で、確かめたのはフレーズをそのまま覚える力。何週間も覚えているか、会話で使えるようになるかはわからない。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-sing-to-memorize-english-phrases-hungarian"
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-sing-to-memorize-english-phrases-hungarian",
+    "links": [
+      {
+        "id": "dokugaku-sing-to-memorize-english-phrases-lyrics",
+        "type": "反対の結果",
+        "why": "知らない歌の歌詞を覚えた実験では、歌うと思い出せる語が減った"
+      }
+    ]
   },
   {
     "id": "brain-flynn-effect-iq-gains-century",
@@ -1093,7 +1294,14 @@
         "body": "測ったのは決まった文章の音読で、ふだんの会話ではない。話し手は主に大学の学生や職員で、17言語は世界に約7000ある言語のごく一部だよ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/language-learning/#dokugaku-why-foreign-language-sounds-fast-information-rate"
+    "webUrl": "https://seadice.win/evidence/language-learning/#dokugaku-why-foreign-language-sounds-fast-information-rate",
+    "links": [
+      {
+        "id": "dokugaku-why-foreign-language-sounds-fast-gabbling",
+        "type": "あわせて読む",
+        "why": "同じ速さにそろえても、外国語のほうが速く聞こえたという実験"
+      }
+    ]
   },
   {
     "id": "research-speed-reading-comprehension-research-skimming",
@@ -10583,6 +10791,11 @@
         "id": "research-weekend-sleep-in-monday-social-jetlag-why-research-weekend-phase-delay",
         "type": "あわせて読む",
         "why": "週末のずれが体内時計を遅らせる実験。こちらはそのずれと成績の関係"
+      },
+      {
+        "id": "circadian-chronotype-grades-meta",
+        "type": "あわせて読む",
+        "why": "朝型・夜型と成績の関係を31本の研究でまとめた分析"
       }
     ],
     "webUrl": "https://seadice.win/evidence/light-circadian/#dokugaku-why-weekend-sleep-in-monday-study-social-jetlag-grades"
@@ -31004,6 +31217,11 @@
         "id": "dokugaku-why-comparing-study-progress-on-sns-hurts-person-specific",
         "type": "あわせて読む",
         "why": "見るだけのSNSで落ち込むかは人によって違う、という別の調べ方の研究"
+      },
+      {
+        "id": "sns-time-wellbeing-meta-huang",
+        "type": "あわせて読む",
+        "why": "SNSを使う時間と心の状態の関係はとても小さかった、というメタ分析"
       }
     ],
     "webUrl": "https://seadice.win/evidence/smartphone-sns/#kokoro-sns-scrolling-comparison-prevent-content-appraisal"

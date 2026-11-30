@@ -2146,11 +2146,14 @@
   <url><loc>https://seadice.win/evidence/breakups/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/loneliness/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/body-myths/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://seadice.win/evidence/replication/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/language-learning/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://seadice.win/evidence/replication/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://seadice.win/evidence/music-focus/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/nature/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/speaking/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/mindfulness/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://seadice.win/evidence/light-circadian/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://seadice.win/evidence/smartphone-sns/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/insight/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/games/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/japan/</loc><lastmod>2026-11-30</lastmod></url>
@@ -2161,7 +2164,6 @@
   <url><loc>https://seadice.win/evidence/brain-myths/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/personality/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/posture-pain/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://seadice.win/evidence/music-focus/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/pets/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/parenting/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/exercise-mood/</loc><lastmod>2026-11-30</lastmod></url>
@@ -2179,8 +2181,6 @@
   <url><loc>https://seadice.win/evidence/love/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/relationships/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/sleep-appetite/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://seadice.win/evidence/light-circadian/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://seadice.win/evidence/smartphone-sns/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/weather-mood/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/posture-confidence/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/digital-detox/</loc><lastmod>2026-11-30</lastmod></url>
@@ -2272,7 +2272,7 @@
   <url><loc>https://seadice.win/evidence/food-myths/foodmyth-fruit-sugar-diabetes/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/caffeine/caffeine-exercise-umbrella/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/caffeine/caffeine-tolerance-alertness/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://seadice.win/evidence/light-circadian/circadian-social-jetlag-obesity/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://seadice.win/evidence/light-circadian/circadian-social-jetlag-obesity/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/sleep-appetite/appetite-sleep-deprivation-meta/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://seadice.win/evidence/criminal-psychology/hanzai-scared-straight/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://seadice.win/evidence/criminal-psychology/hanzai-false-confession-interrogation/</loc><lastmod>2026-11-24</lastmod></url>
