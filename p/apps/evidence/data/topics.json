@@ -1,5 +1,192 @@
 [
   {
+    "id": "kokoro-frequent-interruptions-slow-focus-why-frequency",
+    "category": "集中力",
+    "kind": "素朴な疑問",
+    "themeColor": "#00FFD1",
+    "sourceLabel": "Radović T, Hirsch P, Koch I, Schubert T, \"Opposite effects of interruption frequency on performance in interrupted and uninterrupted multistep task\" (Psychological Research, 2026)",
+    "sourceUrl": "https://doi.org/10.1007/s00426-026-02270-0",
+    "studyType": "実験",
+    "articleUrl": "https://mentalai.seadice.win/frequent-interruptions-slow-focus-why/",
+    "articleSite": "AI時代のメンタルヘルス",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "邪魔が多い日は、全部が遅い？",
+        "body": "チャットや通知で何度も手を止められた日って、静かになったあとも作業がはかどらない気がしない？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "中断の回数を変えた実験",
+        "body": "大学生89人が、1つの数字について5つの判断を順番にする作業をした。途中で文字を分ける別の作業に割り込まれる回数を、合計24回から214回まで4つの組で変えたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "戻るのは速く、ふだんは遅く",
+        "body": "中断が多い組は、いちばん少ない組より、中断のあと作業に戻るのが速く間違いも少なかった。でも214回の組は、中断のない回の反応が平均1.46秒で、ほかの組の0.97〜1.11秒より遅かった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "実際の仕事でも同じ？",
+        "body": "実験室の単純な作業での、1回の実験の結果。実際の仕事やスマホの通知で同じことが起きるか、何回くらいから影響が出るかはまだわからない。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#kokoro-frequent-interruptions-slow-focus-why-frequency"
+  },
+  {
+    "id": "dokugaku-short-video-study-how-to-fragmented-clips",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Wei M et al., \"Learning via short videos impairs memory accuracy and reduces brain synchrony\" (Communications Psychology, 2026)",
+    "sourceUrl": "https://doi.org/10.1038/s44271-026-00476-x",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/short-video-study-how-to/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "短い動画なら手軽に覚えられる？",
+        "body": "1本1分くらいの動画なら、すき間時間にどんどん覚えられそうだよね。でも、ばらばらの短い動画を次々見る見方は、実は記憶に残りにくいらしい。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ10分を、1本か5〜7本か",
+        "body": "中国の20歳前後の185人が、10分の旅行紹介を、つながった1本の動画か、30秒〜2.5分の別々の動画5〜7本で見たよ。あとで問題に答えると伝えてから見せたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "正答率は43.5%と65.8%",
+        "body": "直後のテストの正答率は、短い動画の組が43.5%、1本の動画の組が65.8%で、差の大きさは「大きい」を超えていた。翌日までに落ちた割合も46%と20%で、短い動画のほうが大きかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "勉強の動画でも同じ？",
+        "body": "素材は旅行紹介で、勉強の解説動画ではない。事前登録のない実験で、覚えると伝えなかった別の実験では、翌日までに落ちた割合に差はなかった。内容がつながるように区切った教材なら話は別かもしれない。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-why-hard-to-focus-after-short-videos-meta-attention",
+        "type": "あわせて読む",
+        "why": "ショート動画をよく見る人ほど集中力が低かった、という研究のまとめ"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-short-video-study-how-to-fragmented-clips"
+  },
+  {
+    "id": "kokoro-ai-written-feedback-feels-cold-why-source",
+    "category": "仕事と働き方",
+    "kind": "研究紹介",
+    "themeColor": "#A78BFA",
+    "sourceLabel": "Marót JL, Palcsó T, Szabó ZP, \"Source matters, AI anxiety less so: comparing employee reactions to human, AI, and hybrid performance feedback and the limited role of AI anxiety\" (Frontiers in Psychology, 2026)",
+    "sourceUrl": "https://doi.org/10.3389/fpsyg.2026.1924487",
+    "studyType": "実験",
+    "articleUrl": "https://mentalai.seadice.win/ai-written-feedback-feels-cold-why/",
+    "articleSite": "AI時代のメンタルヘルス",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "AIが書いた評価、気になる？",
+        "body": "上司の評価コメントがAIで書かれていたら、どう感じるだろう。中身が同じなら、気にならないのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ文で、書き方だけ変えた",
+        "body": "ハンガリーの働く人192人に、同じ評価コメントを読んでもらった。違うのは「上司が自分で書いた」「全部AI」「上司が書いてAIで整えた」など、伝えた作り方だけ。組はくじで分けたよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "「全部AI」だと、助けを求めにくい",
+        "body": "全部AIと伝えた組は、助けを求めたい気持ちが7段階で5.31点から3.43点に下がり、気分ややる気の評価も低かった。上司が書いてAIで整えた評価は、上司が全部書いた評価と差がなかった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "本物の職場でも同じ？",
+        "body": "想像した場面への反応で、実際の上司の評価で同じことが起きるかはわからない。SNSや知り合いを通じて集めたハンガリーの192人の結果で、日本で確かめた研究でもない。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/work/#kokoro-ai-written-feedback-feels-cold-why-source"
+  },
+  {
+    "id": "insight-evaluative-stress-creativity-meta",
+    "category": "ひらめき",
+    "kind": "よくある説",
+    "themeColor": "#FBBF24",
+    "sourceLabel": "Byron K, Khazanchi S, Nazarian D, \"The relationship between stressors and creativity: a meta-analysis examining competing theoretical models\" (Journal of Applied Psychology, 2010)",
+    "sourceUrl": "https://doi.org/10.1037/a0017868",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "追い込まれると、アイデアが出る？",
+        "body": "「プレッシャーがあるほど、いいアイデアが出る」ってよく聞くよね。人に評価される場面や、思いどおりにならない状況で、アイデアは本当に増えるのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "76本の実験をまとめた",
+        "body": "ストレスのかかる条件とアイデアの出来を比べた実験76本（82のグループ）を集めて、どんなストレスが、どれくらい強いときに、どう働くかを分けて調べたんだ。"
+      },
+      {
+        "stage": "ほんとのところ",
+        "title": "強く評価される場面では、アイデアが減った",
+        "body": "評価の重さは山型で、軽く評価される場面ではアイデアの出来がむしろ上がり、強く評価される場面では下がった。自分でどうにもできない度合いは、強いほど一直線に下げていたよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "どこまでが「ちょうどいい」？",
+        "body": "どの程度の評価なら上がり、どこから下がるかの線引きは、要旨からはわからない。集めたのは条件を変えた実験で、長く続く職場の締め切りなどで同じになるかも、まだわからない。"
+      }
+    ],
+    "links": [
+      {
+        "id": "insight-rewards-creativity-meta",
+        "type": "あわせて読む",
+        "why": "同じ著者による、ごほうびとアイデアの関係をまとめた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/insight/#insight-evaluative-stress-creativity-meta"
+  },
+  {
+    "id": "net-fake-news-overconfidence",
+    "category": "ゲームとネット",
+    "kind": "素朴な疑問",
+    "themeColor": "#6366F1",
+    "sourceLabel": "Lyons BA, Montgomery JM, Guess AM, Nyhan B, Reifler J, \"Overconfidence in news judgments is associated with false news susceptibility\" (PNAS, 2021)",
+    "sourceUrl": "https://doi.org/10.1073/pnas.2019527118",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "自分はフェイクニュースにだまされない？",
+        "body": "怪しいニュースなんて見ればわかる、って思うよね。でも、その自信はどれくらい当たっているんだろう。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "見分ける力と自信を比べた",
+        "body": "アメリカ全体の縮図になるように集めた2つの大きな調査で、本物と偽のニュースの見出しを見分けてもらい、「自分はほかの人よりどれくらい見分けられるか」の自己評価と比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "4人に3人が、自分の力を高く見積もっていた",
+        "body": "アメリカ人の4人に3人が、見分ける力を実際より高く見積もっていて、平均で22パーセンタイル（100人中22人分）上だと思っていた。自信過剰な人ほど、怪しいサイトを多く見て、偽の話に「いいね」や共有をしたいと答えていた。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "自信がだまされる原因？",
+        "body": "調べたのは関係で、自信過剰だからだまされるのかは切り分けていない。対象はアメリカの人で、日本で同じかもまだわからない。"
+      }
+    ],
+    "links": [
+      {
+        "id": "net-fake-news-sharing-age",
+        "type": "あわせて読む",
+        "why": "同じ研究者が加わった、偽ニュースを共有するのは誰かを調べた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/games/#net-fake-news-overconfidence"
+  },
+  {
     "id": "research-hay-fever-cant-focus-why-research-pollen-season-memory",
     "category": "からだの常識",
     "kind": "研究紹介",
@@ -113,7 +300,14 @@
         "body": "まとめたのは関係の強さで、見たせいで集中力が落ちたのかは、この分析ではわからないんだ。記憶や推論を調べた研究はまだ少ないと、著者たちも書いているよ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/focus/#dokugaku-why-hard-to-focus-after-short-videos-meta-attention"
+    "webUrl": "https://seadice.win/evidence/focus/#dokugaku-why-hard-to-focus-after-short-videos-meta-attention",
+    "links": [
+      {
+        "id": "dokugaku-short-video-study-how-to-fragmented-clips",
+        "type": "あわせて読む",
+        "why": "短い動画で学ぶと、1本の長い動画より覚えていなかった実験"
+      }
+    ]
   },
   {
     "id": "japan-new-year-weight-gain-holiday",
@@ -9113,7 +9307,14 @@
         "body": "まとめた研究には実験でない調査も入っていて、その部分は原因と結果を言えない。下げる方向の差も「少し」。どんな人や場面で効くかは、まだ一言では言えないよ。"
       }
     ],
-    "webUrl": "https://seadice.win/evidence/insight/#insight-rewards-creativity-meta"
+    "webUrl": "https://seadice.win/evidence/insight/#insight-rewards-creativity-meta",
+    "links": [
+      {
+        "id": "insight-evaluative-stress-creativity-meta",
+        "type": "あわせて読む",
+        "why": "同じ著者による、評価やストレスとアイデアの関係をまとめた研究"
+      }
+    ]
   },
   {
     "id": "kokoro-loneliness-neighbor-kindness-recover-kind-challenge",
@@ -37956,6 +38157,11 @@
         "id": "net-false-news-spreads-faster",
         "type": "あわせて読む",
         "why": "誰が広めたかに対して、偽の話全体の広がり方を記録で調べた研究"
+      },
+      {
+        "id": "net-fake-news-overconfidence",
+        "type": "あわせて読む",
+        "why": "同じ研究者が加わった、見分ける自信が高すぎる人ほどだまされやすいという研究"
       }
     ]
   },
