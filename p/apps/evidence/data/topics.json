@@ -1,5 +1,192 @@
 [
   {
+    "id": "research-hay-fever-cant-focus-why-research-pollen-season-memory",
+    "category": "からだの常識",
+    "kind": "研究紹介",
+    "themeColor": "#38BDF8",
+    "sourceLabel": "Trikojat et al., \"Memory and multitasking performance during acute allergic inflammation in seasonal allergic rhinitis\" (Clinical & Experimental Allergy, 2017)",
+    "sourceUrl": "https://doi.org/10.1111/cea.12893",
+    "studyType": "観察研究",
+    "articleUrl": "https://research.seadice.win/hay-fever-cant-focus-why-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "花粉の季節、頭も鈍くなる？",
+        "body": "花粉症の時期は、鼻だけじゃなく頭もぼんやりする気がする。これって本当に、覚える力や考える速さが落ちているのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ人を2つの季節でテスト",
+        "body": "薬を使っていない花粉症の患者41人と、アレルギーのない42人が、花粉の季節とそれ以外の季節にテストを受けたよ。単語を覚える課題と、2つの作業を同時にする課題だ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "単語を覚える成績が下がり、処理も遅くなった",
+        "body": "花粉の季節には、患者は単語リストを覚える成績が下がり、2つの作業を同時にする課題で処理が全体に遅くなっていた。作業の切り替えそのものの負担には差がなかったんだって。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "83人の研究で、仕組みは不明",
+        "body": "薬を使っていない患者41人と、比べる人42人の合わせて83人の研究。覚える成績は花粉症の年数が長い人ほど低かった（r=−0.45、中くらいより強め）けれど、なぜ落ちるのかはこの研究だけではわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-hay-fever-study-focus-reset-exam-grades",
+        "type": "あわせて読む",
+        "why": "テストで測った力の低下と、実際の試験の成績を比べた研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/body-myths/#research-hay-fever-cant-focus-why-research-pollen-season-memory"
+  },
+  {
+    "id": "research-screen-reading-focus-paper-how-research-time-pressure",
+    "category": "集中力",
+    "kind": "よくある説",
+    "themeColor": "#00FFD1",
+    "sourceLabel": "Delgado & Salmerón, \"The inattentive on-screen reading: Reading medium affects attention and reading comprehension under time pressure\" (Learning and Instruction, 2021)",
+    "sourceUrl": "https://doi.org/10.1016/j.learninstruc.2020.101396",
+    "studyType": "実験",
+    "articleUrl": "https://research.seadice.win/screen-reading-focus-paper-how-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "画面だと頭に入らない？",
+        "body": "PDFより紙のほうが頭に入る、ってよく聞くよね。でも、いつでも画面が不利なのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "紙と画面、時間制限ありとなし",
+        "body": "大学生140人を4つの組に分けたよ。紙か画面か、自分のペースか時間に追われるかの組み合わせで説明文を読み、読みながらの上の空と、理解のテストを比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "差が出たのは急いだときだけ",
+        "body": "時間に追われると、紙の人は上の空が減ったのに、画面の人は減らなかった。理解の点が下がったのは、時間に追われた画面の組だけ。自分のペースなら差はなかったんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "1つの実験の結果",
+        "body": "大学生140人を4つに分けた1つの実験で、1組あたり約35人と少なめ。ほかの年代の人や、ほかの文章・端末でも同じになるかは、この研究だけではわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-why-screen-reading-harder-to-understand-self-paced",
+        "type": "反対の結果",
+        "why": "同じ紙と画面の比べで、差が出たのは時間を自分で決めたときだった"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#research-screen-reading-focus-paper-how-research-time-pressure"
+  },
+  {
+    "id": "dokugaku-why-hard-to-focus-after-short-videos-meta-attention",
+    "category": "集中力",
+    "kind": "よくある説",
+    "themeColor": "#34D399",
+    "sourceLabel": "Nguyen et al., \"Feeds, feelings, and focus: A systematic review and meta-analysis examining the cognitive and mental health correlates of short-form video use\" (Psychological Bulletin, 2025)",
+    "sourceUrl": "https://doi.org/10.1037/bul0000498",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/why-hard-to-focus-after-short-videos/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ショート動画で集中力が落ちる？",
+        "body": "ショート動画ばかり見ていると集中できなくなる、ってよく言われるよね。たくさんの研究をまとめた分析が2025年に出ているんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "71の研究・約9万8千人",
+        "body": "ショート動画の使い方と、注意や記憶、心の健康との関係を調べた71の研究、計9万8,299人分のデータをまとめて分析したよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "よく使う人ほど、注意の成績が低かった",
+        "body": "よく使う人ほど、注意（r=−0.38、中くらい）や衝動を抑える力（r=−0.41）の成績が低かった。心の健康とも弱い関係（r=−0.21）があり、若い人でも大人でも、どのアプリでも同じだったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "見たから落ちた、とは限らない",
+        "body": "まとめたのは関係の強さで、見たせいで集中力が落ちたのかは、この分析ではわからないんだ。記憶や推論を調べた研究はまだ少ないと、著者たちも書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/focus/#dokugaku-why-hard-to-focus-after-short-videos-meta-attention"
+  },
+  {
+    "id": "japan-new-year-weight-gain-holiday",
+    "category": "日本でよく聞く説",
+    "kind": "よくある説",
+    "themeColor": "#FB7185",
+    "sourceLabel": "Yanovski JA et al., \"A prospective study of holiday weight gain\" (The New England Journal of Medicine, 2000)",
+    "sourceUrl": "https://doi.org/10.1056/NEJM200003233421206",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "「正月太り」って本当？",
+        "body": "年末年始は2〜3キロ太る、なんて話をよく聞くよね。アメリカでも「年末の休みで2.3キロ以上太る」と言われていて、それを実際に量った研究があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "大人195人を秋から春まで4回量った",
+        "body": "アメリカの大人195人の体重を、9〜10月、11月中ごろ、1月、2〜3月に量ったよ。本当の目的がばれないように、ほかの健康の数字もいっしょに測ったんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "増えたのは平均0.37キロ、でも戻らなかった",
+        "body": "11月中ごろから1月までの増え方は平均0.37キロで、言われるよりずっと少なかった。ただ春になっても減らず、秋からの合計は0.48キロ。次の秋に量った165人でも、減ってはいなかったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "日本の正月でも同じ？",
+        "body": "集まった人を量ったアメリカの1つの研究で、無作為に選んだ人ではない。日本の正月の食べ方で同じかはわからないし、平均の数字なので、人による違いも大きかった（±1.5キロ）。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/japan/#japan-new-year-weight-gain-holiday"
+  },
+  {
+    "id": "sleep-white-noise-review-2021",
+    "category": "睡眠環境",
+    "kind": "よくある説",
+    "themeColor": "#818CF8",
+    "sourceLabel": "Riedy SM, Smith MG, Rocha S, Basner M, \"Noise as a sleep aid: A systematic review\" (Sleep Medicine Reviews, 2021)",
+    "sourceUrl": "https://doi.org/10.1016/j.smrv.2020.101385",
+    "studyType": "レビュー",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ホワイトノイズを流すと、よく眠れる？",
+        "body": "「サー」という音を流しながら寝るとぐっすり眠れる。アプリや専用の機械もあって、試したことがある人も多いよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "38本の研究を集めて見直した",
+        "body": "ずっと鳴り続けるホワイトノイズなどの音と睡眠を調べた研究38本を、2人が別々に選んで、寝つき・途中で目が覚める回数・眠りの質・眠った時間を見比べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "よく眠れるという確かな証拠はなかった",
+        "body": "結果は研究によってばらばらで、眠りがよくなったものも、逆に悪くなったものもあった。国際的な基準（GRADE）で見ると、続く音で眠りがよくなる証拠の確かさは「とても低い」とされたよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "研究のやり方がばらばら",
+        "body": "音の種類や大きさ、睡眠の測り方、比べる相手が研究ごとに違っていた。著者たちは、睡眠や耳に悪い影響が出るおそれもあり、客観的に測った研究が要るとしているよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "sleep-white-noise-icu",
+        "type": "反対の結果",
+        "why": "ICUの騒音の中では、ホワイトノイズで目覚めが減った5人の実験"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/sleep-environment/#sleep-white-noise-review-2021"
+  },
+  {
     "id": "decision-unconscious-thought-medical-meta",
     "category": "意思決定バイアス",
     "kind": "よくある説",
@@ -19036,6 +19223,11 @@
         "id": "research-hay-fever-cant-focus-why-research-hay-fever-work-productivity",
         "type": "あわせて読む",
         "why": "日本の働く大人では、全体の効率に差はなく症状が重い人で落ちていた"
+      },
+      {
+        "id": "research-hay-fever-cant-focus-why-research-pollen-season-memory",
+        "type": "あわせて読む",
+        "why": "花粉の季節に、覚える力や処理の速さをテストで測った研究"
       }
     ]
   },
@@ -38254,6 +38446,11 @@
         "id": "dokugaku-small-print-hard-to-read-adult-study-paper-vs-tablet",
         "type": "あわせて読む",
         "why": "紙と画面で、読む負担を目の動きと脳波で比べた研究"
+      },
+      {
+        "id": "research-screen-reading-focus-paper-how-research-time-pressure",
+        "type": "反対の結果",
+        "why": "差が出たのは時間に追われたときだけ、という逆の結果"
       }
     ]
   },
@@ -44324,6 +44521,11 @@
         "id": "sleep-pink-noise-rem",
         "type": "反対の結果",
         "why": "ノイズは眠りを悪くした研究と、騒音下で眠りを守った研究"
+      },
+      {
+        "id": "sleep-white-noise-review-2021",
+        "type": "反対の結果",
+        "why": "38本を見直すと、続く音で眠りがよくなる証拠はとても弱かった"
       }
     ]
   },
