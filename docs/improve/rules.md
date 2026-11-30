@@ -49,10 +49,11 @@
 
 ## 次にやること
 - scripts/appstore_preview.py の検索結果の絵で、見出しの文字の高さが読めない大きさを下回ったら警告する（どの高さで読めなくなるかを実機の検索結果で確かめてから決める。neuro 役 2026-11-09）
-1. **容量の大部分は Flutter Web のビルド**（11-16: p/ 全体 298MB に減っていた。以下は 10-12 の内訳で古い。再計測してから案を出す。2026-10-12: p/ 全体 691MB のうち boueki-hub 242MB・boueki 69MB・lifeisrpg 63MB・rakuraku 62MB・drone 54MB など）。それぞれのアクセスの有無（Search Console）と、静的ページやアプリで代わりになるかを一覧にし、使われていないものを消す案を manual.md に出す（削除は判断が必要）
+1. 容量: 2026-11-30 に再計測（p/ 302MB: boueki-hub 85・boueki 38・lifeisrpg 32・rakuraku 30・drone 23）。boueki-hub の削除案は manual.md に出した。残りは Search Console のクリックを人が見てから、静的ページで代われるものを決める
 2. docs/flutter-app.md を「アプリも AIが補えない部分になっているか」で見直す（基準3は反映済み。残りは設定画面・オンボーディングの各節）
 
 ## やったこと
+- 2026-11-30: 点検: CLAUDE.md 11.4KB・p/ 302MB・sitemap 578件でファイルなし0・noindex 0・docs 内リンク切れは別リポジトリ参照2件のみ（正常）。次にやること1を進め、Flutter Web の容量を再計測して boueki-hub 削除案を manual.md へ。ルール変更なし（同じ問題の再発なし）。削ぎ: 古い10-12の容量内訳
 - 2026-11-23: 点検: CLAUDE.md 11.4KB（増減なし）・p/ 300MB（11-16 の298MBから微増）・sitemap 569件でファイルなし0・noindex 0・docs 内リンク切れ0。tools・articles・evidence の目的を理念につないだ（理念との接続は全6分野で完了）。削ぎ: 完了した「ルールの次にやること2」の残りの列挙。neuro.md 原則2は crossref 確認が要るため今回も保留
 - 2026-11-16: 点検: CLAUDE.md 11.4KB・p/ 298MB。docs 内リンク切れ1件（app-publish.md の自己リンク、直した）、sitemap は 561件で実ファイルなし0・noindex 0（blog 5件は本文に語があるだけで誤検出）。design の目的を理念につないだ。削ぎ: app-publish.md の自分自身へのリンク1本。crossref に届かず neuro.md の原則2は進められず（次にやること1に理由を書いた）
 
