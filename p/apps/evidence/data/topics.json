@@ -1,5 +1,139 @@
 [
   {
+    "id": "decision-unconscious-thought-medical-meta",
+    "category": "意思決定バイアス",
+    "kind": "よくある説",
+    "themeColor": "#DC2626",
+    "sourceLabel": "Vadillo MA, Kostopoulou O, Shanks DR, \"A critical review and meta-analysis of the unconscious thought effect in medical decision making\" (Frontiers in Psychology, 2015)",
+    "sourceUrl": "https://doi.org/10.3389/fpsyg.2015.00636",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "難しい決断は、考えずに寝かせたほうがいい？",
+        "body": "迷ったら、じっくり考えるより、いったん別のことをして頭の奥にまかせたほうがいい答えが出る。そんな「無意識の思考」の説、聞いたことあるよね。医師の診断にも役立つと言われたんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "医師や医学生の診断で試した研究をまとめた",
+        "body": "患者の症例を読んだあと、数分じっくり考える組と、パズルなどで気をそらす組に分けて、診断の正しさを比べた実験。医学の判断でこの説を試した研究を、すべて集めて分析したんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "気をそらしても、診断は正確にならなかった",
+        "body": "まとめると、気をそらした組の診断が正確になる効果は見られなかった。「差がない」ほうを支持する条件が多く、人数が足りなくて見逃しただけ、とも言いにくいらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "医学の判断以外ではどう？",
+        "body": "集まった研究は数本で、結果のばらつきも大きい。どれも症例の説明を読んで答える実験で、実際の診察とは違う。買い物など医学以外の判断は、この分析の対象ではないんだ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/decision-bias/#decision-unconscious-thought-medical-meta"
+  },
+  {
+    "id": "dokugaku-why-hungry-after-studying-mental-work-distracted-eating",
+    "category": "食べ物の常識",
+    "kind": "よくある説",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Gough et al., \"Eating while distracted: a systematic review and meta-analysis of the effect of distraction on concurrent and later energy intake in adults\" (The American Journal of Clinical Nutrition, 2026)",
+    "sourceUrl": "https://doi.org/10.1016/j.ajcnut.2026.101315",
+    "studyType": "メタ分析",
+    "articleUrl": "https://dokugaku.seadice.win/why-hungry-after-studying-mental-work/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ながら食べは食べすぎる？",
+        "body": "テレビやスマホを見ながら食べると、つい食べすぎる。よく聞く話だけど、本当なのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "50の実験をまとめた",
+        "body": "何かをしながら食べると量が変わるかを調べた、大人の50の実験をまとめた分析があるよ。食べている最中の量と、その後の食事の量を分けて調べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "後の食事で増えていた",
+        "body": "食べている最中の量は、全体でははっきり増えなかった。テレビのような受け身のものは少し増えたけど、頭や体を使う課題では差がはっきりしなかった。一方、気が散った食事の後は、次の食事で食べる量が増えていた（効果の大きさ0.42、0.5で中くらいの目安）。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "毎日の食事でも同じ？",
+        "body": "集まった実験はすべて研究室でのもので、後の食事を調べた研究は10件だけ。効果のあった研究ばかりが発表されている偏りの兆候もあり、2012年より前の研究ほど効果が大きく出ていたよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-myths/#dokugaku-why-hungry-after-studying-mental-work-distracted-eating"
+  },
+  {
+    "id": "research-stress-eating-sweets-why-research-meta54",
+    "category": "食べ物の常識",
+    "kind": "よくある説",
+    "themeColor": "#84CC16",
+    "sourceLabel": "Hill D et al., \"Stress and eating behaviours in healthy adults: a systematic review and meta-analysis\" (Health Psychology Review, 2022)",
+    "sourceUrl": "https://doi.org/10.1080/17437199.2021.1923406",
+    "studyType": "メタ分析",
+    "articleUrl": "https://research.seadice.win/stress-eating-sweets-why-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "ストレスで食べすぎる？",
+        "body": "疲れた日やイライラした日に、お菓子が止まらなくなる。「ストレス食い」ってよく聞くけど、研究で見ても本当なのかな。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "54本・約12万人の研究をまとめた",
+        "body": "健康な大人を対象に、ストレスと食べ方の関係を調べた54本の研究（合計11万9,820人）を、1つにまとめて分析したんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "量より「中身」が変わる",
+        "body": "ストレスで食べる量全体はわずかに増えただけ（g=0.11、0.2で「小さい」とされる目安よりも小さい）。でも、体に悪い食べものは増えて（g=0.12）、体によい食べものは減っていた（g=-0.11）んだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "影響は小さく、ばらつきも大きい",
+        "body": "効果の大きさは「小さい」程度で、研究ごとの差がかなり大きい。その差がどこから来るのかは、まだ説明できていないんだ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/food-myths/#research-stress-eating-sweets-why-research-meta54"
+  },
+  {
+    "id": "research-chewing-sounds-irritation-misophonia-why-research-uk-prevalence",
+    "category": "からだの常識",
+    "kind": "素朴な疑問",
+    "themeColor": "#38BDF8",
+    "sourceLabel": "Vitoratou S, et al., \"Misophonia in the UK: Prevalence and norms from the S-Five in a UK representative sample\" (PLOS ONE, 2023)",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0282777",
+    "studyType": "観察研究",
+    "articleUrl": "https://research.seadice.win/chewing-sounds-irritation-misophonia-why-research/",
+    "articleSite": "悩みの科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "人の咀嚼音が許せないのは自分だけ？",
+        "body": "隣の人のクチャクチャ音やガムをかむ音に、怒りがこみあげる。こんなに気になるのは自分だけなのかな、と思う人は多いよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "英国の大人772人に聞いた",
+        "body": "年齢・性別・民族の割合を英国の人口に合わせて集めた772人が、音への反応の質問票に回答。専門家の聞き取りで「生活に大きな負担がある」基準も決めたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "負担を感じる人は約18%",
+        "body": "音への反応で生活に大きな負担がある人は18.4%と推定された。でも「ミソフォニア」という言葉を知っていた人は13.6%だけ。反応が強かった音の上位には、大きな音で食べる音やいびき、ガムをかむ音だったよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "ほかの国でも同じ？",
+        "body": "英国だけの調査で、ネットの調査会社で集めた回答。生活への負担を判断した聞き取りの方法にも限界がある、と著者たち自身が書いている。日本など、ほかの国や文化で同じ割合になるかはまだわからない。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/body-myths/#research-chewing-sounds-irritation-misophonia-why-research-uk-prevalence"
+  },
+  {
     "id": "elder-tooth-loss-dementia-meta",
     "category": "親の老いと介護",
     "kind": "よくある説",
