@@ -1,5 +1,197 @@
 [
   {
+    "id": "dokugaku-near-miss-exam-few-points-short-reset-near-miss-scientists",
+    "category": "仕事と働き方",
+    "kind": "研究紹介",
+    "themeColor": "#A78BFA",
+    "sourceLabel": "Wang et al., \"Early-career setback and future career impact\" (Nature Communications, 2019)",
+    "sourceUrl": "https://doi.org/10.1038/s41467-019-12189-3",
+    "studyType": "観察研究",
+    "articleUrl": "https://dokugaku.seadice.win/near-miss-exam-few-points-short-reset/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "失敗は人を強くする？",
+        "body": "「あと少しの失敗が、人を強くする」ってよく言うけど、データで確かめた研究があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "ぎりぎりで落ちた人と通った人",
+        "body": "アメリカの研究費の審査で、合格ラインのわずかに下で落ちた若手研究者623人と、わずかに上で通った561人を、その後10年追いかけた。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "ぎりぎりで落ちた人は、やめる人も伸びる人も多かった",
+        "body": "ぎりぎりで落ちた人は、その後10年でNIHの研究費の世界から姿を消す確率が12.6%高かった。一方で残った人は、最初の5年の論文のうち特によく引用された論文が16.1%で、通った人の13.3%より多かった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "ほかの場面でも同じ？",
+        "body": "米国の若手研究者の、研究費の審査という限られた場面の話。ほかの場面にどこまで広げられるかは「まだはっきり答えられない」と著者自身が書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/work/#dokugaku-near-miss-exam-few-points-short-reset-near-miss-scientists"
+  },
+  {
+    "id": "dokugaku-jargon-heavy-textbook-terms-first-reset-false-familiarity",
+    "category": "学習法",
+    "kind": "よくある説",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Zukswert et al., \"Identifying Troublesome Jargon in Biology: Discrepancies between Student Performance and Perceived Understanding\" (CBE—Life Sciences Education, 2019)",
+    "sourceUrl": "https://doi.org/10.1187/cbe.17-07-0118",
+    "studyType": "観察研究",
+    "articleUrl": "https://dokugaku.seadice.win/jargon-heavy-textbook-terms-first-reset/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "何度も見た用語なら、わかってる？",
+        "body": "授業や教科書で何度も目にした言葉なら、もう意味はわかっている。そう思っちゃうよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "72の用語で「わかる？」と聞いた",
+        "body": "米国の大学の2つの生物の授業で、学期末に72の専門用語について「わかるか」を聞き、定義も書いてもらった。回答は全部で1,276件。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "8割が「わかる」、正解は4割",
+        "body": "学生は平均81%の用語を「わかる」と答えたのに、定義が完全に正しかったのは約4割だった。ふだんも使う言葉や、前から見慣れた言葉ほど、思い込みとのずれが大きかったらしい。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "1つの大学の調査",
+        "body": "1つの大学・1学期の2つの授業での調査。ほかの分野や、大人の独学でも同じかはまだわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-jargon-heavy-textbook-terms-first-reset-concepts-first",
+        "type": "あわせて読む",
+        "why": "用語より考え方を先に読むと、説明が多く書けた授業の実験"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-jargon-heavy-textbook-terms-first-reset-false-familiarity"
+  },
+  {
+    "id": "dokugaku-jargon-heavy-textbook-terms-first-reset-concepts-first",
+    "category": "学習法",
+    "kind": "研究紹介",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "McDonnell et al., \"Concepts first, jargon second improves student articulation of understanding\" (Biochemistry and Molecular Biology Education, 2016)",
+    "sourceUrl": "https://doi.org/10.1002/bmb.20922",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/jargon-heavy-textbook-terms-first-reset/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "用語は先？後？",
+        "body": "専門の勉強って、まず用語を覚えてから中身に入るのがふつう。でも、用語なしで中身を先に読んだらどうなるんだろう？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "授業前の読み物を2通りに",
+        "body": "大学の大人数の生物の授業で、1つのクラスには新しい用語を使わず考え方だけを書いた読み物を、別のクラスには用語と考え方を一緒に書いた読み物を、授業の前に読んでもらった。授業と先生は同じ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "説明が1.5〜2.5倍書けた",
+        "body": "選択式の問題の成績は同じ。でも「考え方が先、用語が後」のクラスは、2つの記述問題で正しい説明を1.5倍と2.5倍多く書けたらしい。用語の使い方はほぼ同じだった。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "くじ引きではない",
+        "body": "クラスごとの比較で、学生をくじ引きで分けてはいない。1つの授業の結果なので、ほかの科目でも同じかはまだわからないよ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "dokugaku-jargon-heavy-textbook-terms-first-reset-false-familiarity",
+        "type": "あわせて読む",
+        "why": "見慣れた用語ほど「わかる」と思い込みやすかった調査"
+      },
+      {
+        "id": "dokugaku-why-practice-success-fails-on-exam-jargon-quiz",
+        "type": "あわせて読む",
+        "why": "用語の小テストは意味は上がったが、考え方の問題には差が出なかった"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-jargon-heavy-textbook-terms-first-reset-concepts-first"
+  },
+  {
+    "id": "sleepfood-child-short-sleep-obesity-prospective-meta",
+    "category": "睡眠と食欲",
+    "kind": "素朴な疑問",
+    "themeColor": "#9333EA",
+    "sourceLabel": "Miller et al., \"Sleep duration and incidence of obesity in infants, children, and adolescents: a systematic review and meta-analysis of prospective studies\" (Sleep, 2018)",
+    "sourceUrl": "https://doi.org/10.1093/sleep/zsy018",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "睡眠が短い子は、太りやすくなる？",
+        "body": "「寝る子は育つ」って言うけど、寝る時間が短い子は、あとで太りやすくなるのかな。子どもを何年も追いかけた研究をまとめた論文があるんだ。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "1年以上追いかけた42の研究",
+        "body": "赤ちゃんから10代までを1年以上追いかけた42の研究をまとめた。結果のばらつきが大きかったので、年齢ごとに分けて計算しているよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "睡眠が短い子は、のちに太る割合が高かった",
+        "body": "睡眠が短い子は、のちに太りすぎ・肥満になる割合が、赤ちゃんで1.4倍、幼児で約1.6倍、10代で1.3倍だった。小学生ごろは2.2倍だけど、もとの研究は3つだけ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "原因か、目じるしか",
+        "body": "どれも見守っただけの研究で、睡眠をくじで変えてはいない。著者も短い睡眠を肥満の「原因か目じるし」と書き、どちらかは決めていない。睡眠1時間あたりのBMIの差は0.03とごくわずかだった。"
+      }
+    ],
+    "links": [
+      {
+        "id": "appetite-short-sleep-obesity-meta",
+        "type": "あわせて読む",
+        "why": "大人も含め、ある時点で調べた研究をまとめると、睡眠が短い人ほど肥満が多かった"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/sleep-appetite/#sleepfood-child-short-sleep-obesity-prospective-meta"
+  },
+  {
+    "id": "weather-daylength-twitter-mood-rhythm",
+    "category": "天気と気分",
+    "kind": "素朴な疑問",
+    "themeColor": "#0EA5E9",
+    "sourceLabel": "Golder & Macy, \"Diurnal and seasonal mood vary with work, sleep, and daylength across diverse cultures\" (Science, 2011)",
+    "sourceUrl": "https://doi.org/10.1126/science.1202775",
+    "studyType": "観察研究",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "気分は、時間や季節で変わる？",
+        "body": "朝は元気なのに、夕方にはぐったり。日の長さが変わると気分も変わる気がする。そんな気分のリズムって、世界中で同じなのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "世界の数百万件のツイート",
+        "body": "世界のさまざまな文化圏の、数百万件の公開ツイートを使って、一人ひとりの1日と1年の気分のリズムを、書いた言葉から読み取ったんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "朝がいちばんいい気分で、1日で下がっていった",
+        "body": "多くの人は朝いい気分で起き、1日が進むにつれて下がっていった。週末は気分がよく、朝の山は2時間遅かった。季節では、日の長さの変化にあわせて、ふだんの前向きな気分が変わっていたよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "言葉は気分そのもの？",
+        "body": "ツイートの言葉から気分を推し量った観察研究で、本人に聞いてはいない。Twitterを使う人に限られ、睡眠や体内時計が原因かも確かめていない（結果がそれと「合う」と書いているだけ）よ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/weather-mood/#weather-daylength-twitter-mood-rhythm"
+  },
+  {
     "id": "dokugaku-why-foreign-language-sounds-fast-gabbling",
     "category": "言葉と外国語",
     "kind": "よくある説",
@@ -38018,6 +38210,11 @@
         "id": "research-memorized-but-cant-apply-transfer-recovery-research-different-examples",
         "type": "あわせて読む",
         "why": "応用力をつけるなら、違う例の問題で練習するとよかった研究"
+      },
+      {
+        "id": "dokugaku-jargon-heavy-textbook-terms-first-reset-concepts-first",
+        "type": "あわせて読む",
+        "why": "用語を後にして考え方を先に読むと、説明が多く書けた実験"
       }
     ]
   },
@@ -58849,6 +59046,11 @@
         "id": "circadian-social-jetlag-obesity",
         "type": "あわせて読む",
         "why": "睡眠の「短さ」でなく、平日と休日の「ずれ」と肥満の関係"
+      },
+      {
+        "id": "sleepfood-child-short-sleep-obesity-prospective-meta",
+        "type": "あわせて読む",
+        "why": "子どもを1年以上追いかけると、睡眠が短い子はのちに太る割合が高かった"
       }
     ],
     "webUrl": "https://seadice.win/evidence/sleep-appetite/#appetite-short-sleep-obesity-meta"
