@@ -18,10 +18,6 @@ docs/tools.md（2026-10-12 初版）
 ### ルールの変更履歴
 
 古い記録は [log/tools.md](log/tools.md)。
-- 2026-11-26: 変更なし。点検の答え: ①効いている（外部fetch・内部リンク切れ0）②manual に書いた DOI の推測（Mazzucchelli）が誤りだった。記憶で DOI を書かず EVIDENCE の topics.json で照合する、というルール5の運用で防げている ③手間だけのルールなし
-- 2026-11-19: 変更なし。点検の答え: ①効いている（出典リンクなしは4→3件に減った）②出典の数字を「平均」と書いたのは、原典が中央値かを確かめず EVIDENCE の言い回しを写したため。ただしルール5「確認できない出典は書かない」で足りている ③手間だけのルールなし
-- 2026-11-12: 変更なし。点検の答え: ①効いている（ぼかしは共通CSSで防げるようになった）②ぼかしが残ったのは、ページ内のインライン nav.top を共通CSSが上書きしていなかったため。design/base.css で全タイプに上書きして防いだ（再発しない）③手間だけのルールなし
-- 2026-11-05: 変更なし。点検の答え: ①出典なし8件のうち5件は EVIDENCE の topics.json で照合済みの出典を転記できる ②ルールの不足なし ③手間だけのルールなし
 
 ## 良い状態
 - use タイプが当たり、操作部が `.sd-tool` の1枚パネル、入力は48px以上
@@ -48,11 +44,6 @@ docs/tools.md（2026-10-12 初版）
 ## やったこと
 
 古い記録は [log/tools.md](log/tools.md)。
-- 2026-11-26: 点検（JS入り24件: sd-tool なし0・出典の外部リンクなし5（denki-moufu-denkidai・saki-ni-ugoku・shashin-ichijoho-keshi・taikyo-shashin・profile。簡易判定で、前回の3件より広い数え方）・外部fetch/script 0・内部リンク切れ0（診断一覧のJSテンプレート文字列は誤検出）・sitemap のファイルなし0）。saki-ni-ugoku に Mazzucchelli 2010 の DOI を EVIDENCE で照合済みのものでリンクし、未確認の2件はリンクしないと明記。削るもの: 最大のページも63KBでコード・CSSの無駄は見つからず、今日は削らない。
-- 2026-11-19: 点検（ツール・診断299ページ中JS入り24件: 出典リンクなし3（以前4）・外部fetch/外部script 0・noindex 0・内部リンク切れ0・sitemap 564件のファイルなし0／noindex掲載0（blog の1件は本文中の語で誤検出））。sabusuku-minaoshi に「出典」の節を足し、マグカップ実験を KKT 1990 の DOI（EVIDENCE の bias-endowment-mug で照合済み）にリンク。原典の中央値を「平均」と書いていた箇所は「約7ドル・約3ドル」に直し、年金の数字は未確認のためリンクしないと明記。削る: 次にやることの出典項目の古い16件リストの記述を、実態（3件）に書き換えて短くした。
-- 2026-11-12: 点検（JS入り24件の簡易判定: sd-tool なし0・出典リンクなし4（sabusuku-minaoshi・saki-ni-ugoku・shashin-ichijoho-keshi・profile）・外部fetch0・noindex0・内部リンク切れ0（診断一覧のJSテンプレート文字列は誤検出）・sitemap のファイルなし0／noindex掲載0）。削る: 上のナビのぼかし（backdrop-filter:blur(12px)）を design/base.css の1行で read/show/use 全タイプから外し、--refresh で947ページに反映（p/index.html は対象外で無変更）。
-- 2026-11-06: ペット健康クイズ /tools/pet-health/ を「犬・猫に危険な食べ物の早見表と健康クイズ」に作り直し（critic・design・user・source-check の4役で点検してから）。早見表を最初に出して犬・猫で絞り込み、12行に増やした（ASPCA People Foods の本文で確認）。「食べてしまったら」の3手順と「まだわからないこと」（ぶどうの安全な量・猫が何日食べないと危ないか・冷やすのをやめる体温）を追加。問題は30問→41問。出典が「獣医学の基本」だった16問は、ASPCA・Merck獣医マニュアル・Cornell・American Heartworm Society・WSAVA・厚労省・環境省の本文を開いて確かめた一文の範囲に書き直し、各問の出典をリンクにした。出典が見つからなかった「手の甲で地面を確かめる」「下痢で受診を急ぐサイン」は外し、ユリ科→ユリ属・デイリリー、猫が丸1日食べない→数日〜数週間、尿道閉塞の「短時間」→「数日」に直した。正誤を文字でも示し、結果画面の解き直しを上に、角丸8px、JSなしの案内。問題は scripts/pet_health_quiz.json を正として scripts/build_pet_health_quiz.py でサイトとアプリ（pet_kenko_quiz の lib/quiz_bank.dart）に書き出す。棄却: 食べた量と体重から受診目安を出す道具（量の閾値を一次情報で言い切れず、誤ると命に関わる）
-- 2026-11-05: 点検（JS入り35件: sd-tool なし0・出典リンクなし9・FAQなし6・外部fetch0・noindex0・内部リンク切れ0（profile の1件はJSのテンプレート文字列で誤検出）・sitemap のファイルなし0）。mbti-lite に McCrae & Costa 1989（DOI。EVIDENCE の personality-mbti-types で照合済み）と、研究の尺度ではない限界を「出典と、この診断の限界」として追加。出典なしは8件に。削るものは今日は見つからず
 
 
 
