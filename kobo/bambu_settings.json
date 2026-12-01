@@ -1,0 +1,5 @@
+{
+  "_comment": "scripts/kobo_bambu.py の設定。status は Bambu の印刷履歴の状態の番号 → 工房の結果。番号の意味は非公式で、最初の同期で実物と照らして確かめる（2026-12-01 時点で未確認）。yen_per_kg は買ったフィラメントの1kgあたりの値段（入れると素材代を計算する）。",
+  "status": {},
+  "yen_per_kg": null
+}

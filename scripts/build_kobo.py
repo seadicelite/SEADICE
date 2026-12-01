@@ -106,12 +106,25 @@ def crumbs(*pairs):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 
+def row_date(r):
+    return r.get("date") or r["post"]["date"]
+
+
+def row_href(r):
+    """記事のある記録は記事へ、自動の記録（記事なし）は設計図のページへ。"""
+    return f"/kobo/{r['post']['slug']}/" if r.get("post") else f"/kobo/mono/{r['item']}/"
+
+
 def all_prints(posts):
     rows = []
     for p in posts:
         for r in p.get("prints", []):
             rows.append({**r, "post": p})
-    return sorted(rows, key=lambda r: r.get("date", r["post"]["date"]), reverse=True)
+    # Bambu の印刷履歴から自動で足した記録（scripts/kobo_bambu.py sync）。記事がないので post は None
+    auto = ROOT / "kobo/prints_auto.json"
+    if auto.exists():
+        rows += [{**r, "post": None} for r in json.loads(auto.read_text())]
+    return sorted(rows, key=lambda r: row_date(r), reverse=True)
 
 
 def stats(rows):
@@ -170,12 +183,15 @@ def item_assets(it):
     for _, f in it["files"]:
         dst = OUT / "files" / f
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if not dst.exists() or dst.read_bytes() != (DESIGNS / f).read_bytes():
-            shutil.copyfile(DESIGNS / f, dst)
+        src = DESIGNS / f
+        if not src.exists():  # STL は git に入れていない。自動実行の場所では公開済みの p/kobo/files/ をそのまま使う
+            continue
+        if not dst.exists() or dst.read_bytes() != src.read_bytes():
+            shutil.copyfile(src, dst)
     img = OUT / "img" / f"{it['id']}.webp"
     img.parent.mkdir(parents=True, exist_ok=True)
     src = DESIGNS / it["image"]
-    if not img.exists() or img.stat().st_mtime < src.stat().st_mtime:
+    if src.exists() and (not img.exists() or img.stat().st_mtime < src.stat().st_mtime):
         subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", "480", "0", str(src), "-o", str(img)], check=True)
 
 
@@ -243,7 +259,7 @@ def build_item(it, posts, rows):
     tips = "<ul>" + "".join(f"<li>{e(t)}</li>" for t in it["tips"]) + "</ul>"
     dl = '<div class="dl">' + "".join(f'<a href="/kobo/files/{f}" download>{e(lbl)}（STL）</a>' for lbl, f in it["files"]) + "</div>"
     if mine:
-        tr = "".join(f'<tr><td>{e(r.get("date", r["post"]["date"]))}</td><td>{e(r.get("settings", ""))}</td><td class="n">{r.get("minutes", "—")}</td>'
+        tr = "".join(f'<tr><td>{e(row_date(r))}</td><td>{e(r.get("settings", ""))}</td><td class="n">{r.get("minutes", "—")}</td>'
                      f'<td class="n">{r.get("grams", "—")}</td><td class="n">{r.get("yen", "—")}</td><td class="{"ok" if r.get("result") == "成功" else "ng"}">{e(r.get("result", ""))}</td></tr>' for r in mine)
         meas = f'<div class="tbl"><table><thead><tr><th>日付</th><th>設定</th><th>分</th><th>g</th><th>円</th><th>結果</th></tr></thead><tbody>{tr}</tbody></table></div>'
     else:
@@ -359,7 +375,7 @@ def build_data(posts, rows):
             {"@type": "ListItem", "position": 3, "name": "実測の表", "item": url}]}]}
     if rows:
         tr = "".join(
-            f'<tr><td>{e(r.get("date", r["post"]["date"]))}</td><td><a href="/kobo/{r["post"]["slug"]}/">{e(r["name"])}</a></td>'
+            f'<tr><td>{e(row_date(r))}</td><td><a href="{row_href(r)}">{e(r["name"])}</a></td>'
             f'<td>{e(r.get("material", ""))}</td><td>{e(r.get("settings", ""))}</td><td class="n">{r.get("minutes", "—")}</td>'
             f'<td class="n">{r.get("grams", "—")}</td><td class="n">{r.get("yen", "—")}</td>'
             f'<td class="{"ok" if r.get("result") == "成功" else "ng"}">{e(r.get("result", ""))}</td></tr>' for r in rows)
