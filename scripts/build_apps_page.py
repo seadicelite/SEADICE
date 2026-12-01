@@ -244,7 +244,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <script type="application/ld+json">{ld}</script>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-:root{{--bg:#05050C;--card:#0C0C1A;--border:#1a1a2e;--text:#e2e8f0;--muted:#7c8aa0;--accent:#00FFD1;--accent2:#38BDF8}}
+:root{{--bg:#05050C;--card:#0C0C1A;--border:#1a1a2e;--text:#e2e8f0;--muted:#7c8aa0;--accent:#2F7BFF;--accent2:#38BDF8}}
 body{{background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',sans-serif;line-height:1.6}}
 a{{color:inherit}}
 a:focus-visible{{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}}
@@ -283,7 +283,7 @@ a.app-name:hover{{color:var(--accent)}}
 .series strong{{display:block;font-size:15px;color:var(--accent)}}
 .series span span{{display:block;font-size:13px;color:var(--muted);margin-top:2px}}
 .app-ev{{color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 12px;text-decoration:none;font-size:12px}}
-.app-ev:hover{{background:rgba(0,255,209,.1)}}
+.app-ev:hover{{background:rgba(47,123,255,.1)}}
 .more{{margin-top:56px;font-size:14px;color:var(--muted)}}
 .more a{{color:var(--accent2)}}
 footer{{text-align:center;padding:40px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}}

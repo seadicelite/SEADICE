@@ -103,7 +103,7 @@
     :root {
       --bg: #05050C;
       --bg2: #0A0B14;
-      --accent: #00FFD1;
+      --accent: #2F7BFF;
       --line: rgba(232,236,242,.12);
       --line2: rgba(232,236,242,.22);
       --text: #e8ecf2;
@@ -133,8 +133,8 @@
     header nav { max-width: var(--w); margin: 0 auto; padding: 0 var(--g); height: 60px; display: flex; align-items: center; gap: 24px; }
     .logo { font-weight: 800; font-size: 16px; letter-spacing: .2em; color: var(--text); text-decoration: none; margin-right: auto; padding: 8px 0; display: flex; align-items: center; gap: 10px; }
     .logo-mark { flex: none; width: 26px; height: 26px; }
-    .logo-mark path { fill: none; stroke: var(--text); stroke-width: 14; stroke-linejoin: round; }
-    .logo-mark ellipse, .logo-mark circle { fill: var(--accent); }
+    .logo-mark .lm-up { fill: var(--text); }
+    .logo-mark .lm-lo { fill: #2F7BFF; }
     .nav-links { display: flex; gap: 28px; }
     .nav-links a { font-size: 14px; color: var(--sub); text-decoration: none; padding: 8px 0; }
     .nav-links a:hover { color: var(--text); }
@@ -152,8 +152,8 @@
     .hero { border-bottom: 1px solid var(--line); }
     .hero-in { max-width: var(--w); margin: 0 auto; padding: 72px var(--g) 72px; display: grid; gap: 40px; align-items: center; }
     .hero-art { order: -1; width: 112px; height: auto; }
-    .hero-art .cube path { fill: var(--bg); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
-    .hero-art .pip { fill: var(--accent); }
+    .hero-art .lm-up { fill: var(--text); }
+    .hero-art .lm-lo { fill: var(--accent); }
     .hero-art .sea path { fill: none; stroke: var(--sub); stroke-width: 2; stroke-linecap: round; }
     .hero-art .sea circle { fill: var(--sub); }
     @media (min-width: 960px) { .hero-in { grid-template-columns: 1fr 340px; gap: 72px; } .hero-art { order: 0; width: 340px; } }
@@ -349,7 +349,7 @@
 
 <header>
   <nav aria-label="メインナビゲーション">
-    <a class="logo" href="./"><svg class="logo-mark" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 40l95 55-95 55-95-55z M55 95l95 55v110l-95-55z M245 95l-95 55v110l95-55z"/><ellipse cx="150" cy="95" rx="30" ry="17"/><circle cx="102" cy="178" r="20"/><circle cx="198" cy="178" r="20"/></svg>SEADICE</a>
+    <a class="logo" href="./"><svg class="logo-mark" viewBox="30 30 240 240" aria-hidden="true"><path class="lm-up" d="M58 30H242A28 28 0 0 1 270 58V86H86V159H196V196H30V58A28 28 0 0 1 58 30Z"/><path class="lm-lo" d="M270 104V242A28 28 0 0 1 242 270H58A28 28 0 0 1 30 242V214H214V141H104V104Z"/></svg>SEADICE</a>
     <div class="nav-links">
       <a href="#sagi">詐欺かも</a>
       <a href="#media">読む</a>
@@ -380,8 +380,7 @@
         <ul class="facts"><li><b data-count="evidence">2006</b>本<span>確かめた研究</span></li><li><b data-count="apps">51</b>本<span>iPhoneアプリ</span></li></ul>
       </div>
       <svg class="hero-art" viewBox="0 0 300 330" aria-hidden="true">
-        <g class="cube"><path d="M150 40l95 55-95 55-95-55z"/><path d="M55 95l95 55v110l-95-55z"/><path d="M245 95l-95 55v110l95-55z"/></g>
-        <g class="pip"><ellipse cx="150" cy="95" rx="13" ry="7.5"/><circle cx="81.6" cy="141.2" r="8"/><circle cx="123.4" cy="213.8" r="8"/><circle cx="173.8" cy="163.8" r="8"/><circle cx="197.5" cy="177.5" r="8"/><circle cx="221.3" cy="191.3" r="8"/></g>
+        <g class="mark" transform="translate(55 45) scale(.7917)"><path class="lm-up" d="M28 0H212A28 28 0 0 1 240 28V56H56V129H166V166H0V28A28 28 0 0 1 28 0Z"/><path class="lm-lo" d="M240 74V212A28 28 0 0 1 212 240H28A28 28 0 0 1 0 212V184H184V111H74V74Z"/></g>
         <g class="sea"><path d="M10 292q17.5-10 35 0t35 0t35 0t35 0t35 0t35 0t35 0t35 0"/><path d="M45 314q17.5-10 35 0t35 0t35 0t35 0t35 0t35 0"/><circle cx="34" cy="262" r="3"/><circle cx="22" cy="246" r="2"/><circle cx="268" cy="258" r="3"/><circle cx="280" cy="242" r="2"/></g>
       </svg>
     </div>
@@ -651,7 +650,7 @@
   <div class="foot">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="./"><svg class="logo-mark" viewBox="0 0 300 300" aria-hidden="true"><path d="M150 40l95 55-95 55-95-55z M55 95l95 55v110l-95-55z M245 95l-95 55v110l95-55z"/><ellipse cx="150" cy="95" rx="30" ry="17"/><circle cx="102" cy="178" r="20"/><circle cx="198" cy="178" r="20"/></svg>SEADICE</a>
+        <a class="logo" href="./"><svg class="logo-mark" viewBox="30 30 240 240" aria-hidden="true"><path class="lm-up" d="M58 30H242A28 28 0 0 1 270 58V86H86V159H196V196H30V58A28 28 0 0 1 58 30Z"/><path class="lm-lo" d="M270 104V242A28 28 0 0 1 242 270H58A28 28 0 0 1 30 242V214H214V141H104V104Z"/></svg>SEADICE</a>
         <p>誠実なサービスで、信頼に応える。AIを活用して社会の問題を見つけ、独自のデータとアプリで解決する。</p>
       </div>
       <div>
@@ -716,7 +715,7 @@
       if (!res.ok) throw new Error(res.status);
       try { localStorage.setItem('fb_last', Date.now().toString()); } catch (e) {}
       textarea.value = ''; countEl.textContent = '0';
-      msgEl.style.color = '#00FFD1';
+      msgEl.style.color = '#2F7BFF';
       msgEl.textContent = '送信しました。ありがとうございます。';
       setTimeout(() => { msgEl.textContent = ''; }, 4000);
     } catch (e) {

@@ -61,7 +61,7 @@ def slug_of(cat):
 
 CSS = (
     "*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}"
-    ":root{--bg:#05050C;--card:#0C0C1A;--accent:#00FFD1;--accent2:#38BDF8;--border:#1a1a2e;--text:#e2e8f0;--muted:#7c8aa0}"
+    ":root{--bg:#05050C;--card:#0C0C1A;--accent:#2F7BFF;--accent2:#38BDF8;--border:#1a1a2e;--text:#e2e8f0;--muted:#7c8aa0}"
     "body{background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',sans-serif;line-height:1.7}"
     "header{position:sticky;top:0;z-index:10;background:rgba(5,5,12,.92);border-bottom:1px solid var(--border)}"
     "nav{height:56px;padding:0 16px;max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}"

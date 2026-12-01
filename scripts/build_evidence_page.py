@@ -187,7 +187,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <script type="application/ld+json">{ld}</script>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-:root{{--bg:#05050C;--card:#0C0C1A;--border:#1a1a2e;--text:#e2e8f0;--muted:#7c8aa0;--accent:#00FFD1;--accent2:#38BDF8}}
+:root{{--bg:#05050C;--card:#0C0C1A;--border:#1a1a2e;--text:#e2e8f0;--muted:#7c8aa0;--accent:#2F7BFF;--accent2:#38BDF8}}
 body{{background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',sans-serif;line-height:1.6}}
 a{{color:inherit}}
 a:focus-visible{{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}}

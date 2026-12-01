@@ -2,7 +2,7 @@
 import subprocess, tempfile, sys
 from PIL import Image, ImageDraw, ImageFont
 W,H,FPS,T=1080,1920,30,1.0
-BG=(5,5,12);TEXT=(226,232,240);ACC=(0,255,209);MUT=(124,138,160);GRID=(20,21,30);FRAME=(44,46,56)
+BG=(5,5,12);TEXT=(226,232,240);ACC=(47,123,255);MUT=(124,138,160);GRID=(20,21,30);FRAME=(44,46,56)
 B="/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc";M="/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"
 FL=ImageFont.truetype(B,64);FH=ImageFont.truetype(B,92);FS=ImageFont.truetype(M,40);FT=ImageFont.truetype("/System/Library/Fonts/Menlo.ttc",34)
 base=Image.new("RGB",(W,H),BG);d=ImageDraw.Draw(base)
