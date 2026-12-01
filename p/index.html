@@ -77,7 +77,7 @@
         "description": "シーダイス（SEADICE）。AIを活用して社会の問題を見つけ、独自のデータとアプリで解決する日本のスタジオ。論文と公的データまで確かめたメディア、無料Webツール、広告なしのiPhoneアプリを運営している。",
         "slogan": "誠実なサービスで、信頼に応える。",
         "logo": { "@type": "ImageObject", "url": "https://seadice.win/icons/Icon-512.png", "width": 512, "height": 512 },
-        "sameAs": ["https://shinri.seadice.win/", "https://boueki.seadice.win/", "https://hanzaigaku.seadice.win/", "https://hoikushi.seadice.win/", "https://kaigofukushi.seadice.win/", "https://kodokeizai.seadice.win/", "https://tetsugaku.seadice.win/", "https://kogei.seadice.win/", "https://research.seadice.win/", "https://umbra.seadice.win/", "https://ledger.seadice.win/", "https://bohan.seadice.win/", "https://hanzai.seadice.win/", "https://kosodate.seadice.win/", "https://oya.seadice.win/", "https://mentalai.seadice.win/", "https://dokugaku.seadice.win/", "https://ai.seadice.win/", "https://senbei.seadice.win/", "https://uchu.seadice.win/", "https://choco.seadice.win/", "https://neuro.seadice.win/", "https://shinka.seadice.win/"],
+        "sameAs": ["https://www.instagram.com/seadice_win/", "https://x.com/seadicewin", https://shinri.seadice.win/", "https://boueki.seadice.win/", "https://hanzaigaku.seadice.win/", "https://hoikushi.seadice.win/", "https://kaigofukushi.seadice.win/", "https://kodokeizai.seadice.win/", "https://tetsugaku.seadice.win/", "https://kogei.seadice.win/", "https://research.seadice.win/", "https://umbra.seadice.win/", "https://ledger.seadice.win/", "https://bohan.seadice.win/", "https://hanzai.seadice.win/", "https://kosodate.seadice.win/", "https://oya.seadice.win/", "https://mentalai.seadice.win/", "https://dokugaku.seadice.win/", "https://ai.seadice.win/", "https://senbei.seadice.win/", "https://uchu.seadice.win/", "https://choco.seadice.win/", "https://neuro.seadice.win/", "https://shinka.seadice.win/"],
         "email": "hi@seadice.win",
         "areaServed": "JP",
         "contactPoint": { "@type": "ContactPoint", "email": "hi@seadice.win", "contactType": "customer support", "availableLanguage": ["ja", "en"] },
@@ -136,17 +136,21 @@
     .logo-mark .lm-up { fill: var(--text); }
     .logo-mark .lm-lo { fill: #2F7BFF; }
     .nav-links { display: flex; gap: 28px; }
-    .nav-links a { font-size: 14px; color: var(--sub); text-decoration: none; padding: 8px 0; }
+    .nav-links a { font-size: 14px; color: var(--sub); text-decoration: none; padding: 8px 0; position: relative; }
     .nav-links a:hover { color: var(--text); }
-    .nav-cta { font-size: 14px; font-weight: 700; color: var(--bg); background: var(--accent); text-decoration: none; padding: 0 18px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 6px; white-space: nowrap; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--text); transform: scaleX(0); transition: transform .2s; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { font-size: 14px; font-weight: 700; color: var(--bg); background: var(--accent); text-decoration: none; padding: 0 18px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 6px; white-space: nowrap; }
     .nav-cta:hover { opacity: .88; }
     @media (max-width: 759px) {
-      header nav { height: auto; flex-wrap: wrap; gap: 0 16px; padding-top: 6px; }
-      .logo { height: 48px; display: flex; align-items: center; }
-      .nav-links { order: 3; width: 100%; gap: 22px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-top: 1px solid var(--line); }
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { padding: 12px 0; font-size: 14px; }
+      header nav { height: 56px; gap: 14px; }
+      .logo { letter-spacing: .12em; gap: 8px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { padding: 12px 0; }
+      .nav-links .pc { display: none; }
+      .nav-cta { padding: 0 12px; min-height: 36px; }
     }
+    @media (prefers-reduced-motion: reduce) { .nav-links a::after { transition: none; } }
 
     /* ヒーロー */
     .hero { border-bottom: 1px solid var(--line); }
@@ -197,6 +201,7 @@
     .pick-apps strong { display: block; font-size: 17px; font-weight: 800; }
     .pick-apps a > span > span { font-size: 13px; color: var(--sub); }
     .pick-apps b { font-size: 13px; color: var(--accent); white-space: nowrap; }
+    @media (max-width: 599px) { .pick-apps > a { grid-template-columns: 48px 1fr; padding: 12px 14px; gap: 14px; } .pick-apps img { width: 48px; height: 48px; } .pick-apps b { display: none; } .pick-apps strong { font-size: 16px; } }
     .pick-apps > a:hover { border-color: var(--text); }
 
     /* 事業 */
@@ -292,6 +297,9 @@
     .faq-rest > summary { list-style: none; cursor: pointer; padding: 20px 0; font-size: 14px; font-weight: 700; color: var(--accent); }
     .faq-rest > summary::-webkit-details-marker { display: none; }
     .faq-rest[open] > summary { display: none; }
+    .more-list > summary { list-style: none; cursor: pointer; padding: 14px 0; font-size: 14px; font-weight: 700; color: var(--accent); border-bottom: 1px solid var(--line); }
+    .more-list > summary::-webkit-details-marker { display: none; }
+    .more-list[open] > summary { display: none; }
 
     /* お問い合わせ */
     .contact { display: grid; gap: 40px; }
@@ -299,6 +307,11 @@
     .contact-note { font-size: 15px; color: var(--sub); line-height: 1.9; }
     .contact-note a { color: var(--accent); }
     .contact-note + .contact-note { margin-top: 16px; }
+    .sns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .sns a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; }
+    .sns a:hover { border-color: var(--text); }
+    .sns svg { width: 18px; height: 18px; flex: none; }
+    .sns span { color: var(--sub); font-family: var(--mono); font-size: 12px; }
     .feedback-wrap textarea { width: 100%; min-height: 132px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 6px; color: var(--text); font: 16px/1.7 -apple-system, "Helvetica Neue", sans-serif; padding: 14px 16px; resize: vertical; }
     .feedback-wrap textarea:focus { border-color: var(--accent); outline: none; }
     .feedback-wrap textarea::placeholder { color: var(--muted); }
@@ -317,6 +330,10 @@
     .foot-brand { grid-column: 1 / -1; }
     @media (min-width: 960px) { .foot-brand { grid-column: auto; } }
     .foot-brand .logo { display: inline-flex; padding: 0; }
+    .foot-sns { display: flex; gap: 8px; margin-top: 16px; }
+    .foot-sns a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 50%; color: var(--sub); }
+    .foot-sns a:hover { color: var(--text); border-color: var(--text); }
+    .foot-sns svg { width: 18px; height: 18px; }
     .foot-brand p { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 260px; }
     .foot h2 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
     .foot ul { list-style: none; }
@@ -351,12 +368,11 @@
   <nav aria-label="メインナビゲーション">
     <a class="logo" href="./"><svg class="logo-mark" viewBox="30 30 240 240" aria-hidden="true"><path class="lm-up" d="M58 30H242A28 28 0 0 1 270 58V86H86V159H196V196H30V58A28 28 0 0 1 58 30Z"/><path class="lm-lo" d="M270 104V242A28 28 0 0 1 242 270H58A28 28 0 0 1 30 242V214H214V141H104V104Z"/></svg>SEADICE</a>
     <div class="nav-links">
-      <a href="#sagi">詐欺かも</a>
-      <a href="#media">読む</a>
+      <a href="#media">記事</a>
       <a href="/tools/">道具</a>
-      <a href="/about/">運営者</a>
+      <a class="pc" href="/about/">運営者</a>
     </div>
-    <a class="nav-cta" href="/apps/">アプリを見る</a>
+    <a class="nav-cta" href="/apps/">アプリ</a>
   </nav>
 </header>
 
@@ -449,7 +465,7 @@
       </div>
       <div class="dir">
         <div>
-          <h3>SI時代の問題</h3>
+          <h3>ASI時代の問題</h3>
           <ul>
             <li><a href="https://ai.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></svg><strong>AI時代の困りごと</strong><span>AIで起きる困りごと</span></a></li>
             <li><a href="https://kosodate.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5.5 20.5a6.5 6.5 0 0 1 13 0"/></svg><strong>AI時代の子育て</strong><span>子どものAI・スマホ</span></a></li>
@@ -480,10 +496,12 @@
             <li><a href="https://tetsugaku.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a6 6 0 0 0-3.5 10.9V17h7v-2.6A6 6 0 0 0 12 3.5zM9.5 20.5h5"/></svg><strong>哲学</strong><span>専門用語なしの入門</span></a></li>
             <li><a href="https://kogei.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12l-1.5 10h-9zM8 9.5a4 4 0 0 1 8 0M4.5 9.5h15"/></svg><strong>工芸</strong><span>伝統工芸とデジタル</span></a></li>
             <li><a href="https://senbei.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 10l1 1M14 8.5l.5 1M15 14l1 .5M10 15l.5 1"/></svg><strong>お煎餅ラボ</strong><span>煎餅の美味しさを研究</span></a></li>
+          </ul>
+          <details class="more-list"><summary>ほか3件を見る</summary><ul>
             <li><a href="https://choco.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="15" rx="1.5"/><path d="M5 9.5h14M5 14.5h14M12 4.5v15"/></svg><strong>チョコの研究</strong><span>チョコ開発者向け</span></a></li>
             <li><a href="https://neuro.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2.5 5 2.5 2.5 0 0 0 4.5 1.5V6a2 2 0 0 0-2-1.5zM14 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2.5 5 2.5 2.5 0 0 1-4.5 1.5"/></svg><strong>脳科学マーケティングの研究</strong><span>作り手向けの答え合わせ</span></a></li>
             <li><a href="https://shinka.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5v-7M12 13.5l-5-4.5M12 13.5l5-4.5M7 9V4.5M7 9l-3 -2.5M17 9V4.5M17 9l3-2.5"/></svg><strong>進化の研究</strong><span>化石とDNAでわかったこと</span></a></li>
-          </ul>
+          </ul></details>
         </div>
         <div id="study">
           <h3>無料講座</h3>
@@ -492,9 +510,11 @@
             <li><a href="https://hanzaigaku.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>犯罪学</strong><span>全14章47レッスン</span></a></li>
             <li><a href="https://kodokeizai.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>行動経済学</strong><span>全14章58レッスン</span></a></li>
             <li><a href="https://boueki.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>貿易実務</strong><span>全14章＋C級模試</span></a></li>
+          </ul>
+          <details class="more-list"><summary>ほか2件を見る</summary><ul>
             <li><a href="https://hoikushi.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>保育士</strong><span>9科目・全12章</span></a></li>
             <li><a href="https://kaigofukushi.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>介護福祉士</strong><span>全12章＋模擬試験</span></a></li>
-          </ul>
+          </ul></details>
         </div>
         <div id="tools">
           <h3>Webツール・診断</h3>
@@ -503,9 +523,11 @@
             <li><a href="/diagnosis/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5V13M10 19.5V9M15 19.5v-4M20 19.5V5"/></svg><strong>研究にもとづく診断</strong><span>確かさをランクで表示</span></a></li>
             <li><a href="/pomodoro/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><strong>ポモドーロタイマー</strong><span>25分集中＋5分休憩</span></a></li>
             <li><a href="/image-resizer/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M3.5 15.5l5-4.5 4 3.5 3-2.5 5 4"/></svg><strong>画像リサイザー</strong><span>端末の中で縮小（送信なし）</span></a></li>
+          </ul>
+          <details class="more-list"><summary>ほか2件を見る</summary><ul>
             <li><a href="/tools/decoy-notes/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h9l4 4v13h-13z"/><path d="M9 13h6M9 16.5h4"/></svg><strong>Decoy Notes</strong><span>メモ帳の裏に隠すメモ</span></a></li>
             <li><a href="https://qr-room-3c54d.web.app/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM18 18h2"/></svg><strong>QR匿名ルーム</strong><span>QRで集まる匿名チャット</span></a></li>
-          </ul>
+          </ul></details>
         </div>
       </div>
     </div>
@@ -515,8 +537,12 @@
     <div class="pick-in">
       <h2 class="sec-label" id="pick-heading">注目のアプリ</h2>
       <div class="pick-apps">
-        <a href="https://apps.apple.com/jp/app/id6809145872?ct=seadice" rel="noopener"><img src="/icons/apps/tetsujin-friends.webp?v=931df62a" width="56" height="56" alt="" loading="lazy"><span><strong>IJIN</strong><span>偉人が話しかけてくる友達</span></span><b>App Store &rarr;</b></a>
-        <a href="https://apps.apple.com/jp/app/id6814862760?ct=seadice" rel="noopener"><img src="/icons/apps/evidence.webp" width="56" height="56" alt="" loading="lazy"><span><strong>EVIDENCE</strong><span>よく聞く説を、論文の出典つきで</span></span><b>App Store &rarr;</b></a>
+        <a href="https://apps.apple.com/jp/app/id6809145872?ct=seadice" rel="noopener"><img src="/icons/apps/tetsujin-friends.webp?v=931df62a" width="56" height="56" alt="" loading="lazy"><span><strong>IJIN</strong><span>偉人が話しかけてくる友達</span></span><b aria-hidden="true">&rarr;</b></a>
+        <a href="https://apps.apple.com/jp/app/id6814862760?ct=seadice" rel="noopener"><img src="/icons/apps/evidence.webp" width="56" height="56" alt="" loading="lazy"><span><strong>EVIDENCE</strong><span>よく聞く説を、論文の出典つきで</span></span><b aria-hidden="true">&rarr;</b></a>
+        <a href="https://apps.apple.com/jp/app/id6813295947?ct=seadice" rel="noopener"><img src="/icons/apps/dopa-quest.webp" width="56" height="56" alt="" loading="lazy"><span><strong>DOPAMINE QUEST</strong><span>勉強をクエストに。集中タイマーつき</span></span><b aria-hidden="true">&rarr;</b></a>
+        <a href="https://apps.apple.com/jp/app/id6813728815?ct=seadice" rel="noopener"><img src="/icons/apps/dokugaku-schedule.webp" width="56" height="56" alt="" loading="lazy"><span><strong>独学スケジュールメーカー</strong><span>試験日から、毎日の量を決める</span></span><b aria-hidden="true">&rarr;</b></a>
+        <a href="https://apps.apple.com/jp/app/id6804366687?ct=seadice" rel="noopener"><img src="/icons/apps/memory-palace.webp" width="56" height="56" alt="" loading="lazy"><span><strong>記憶の宮殿メイカー</strong><span>場所に結びつけて覚える</span></span><b aria-hidden="true">&rarr;</b></a>
+        <a href="https://apps.apple.com/jp/app/id6801937769?ct=seadice" rel="noopener"><img src="/icons/apps/active-recall.webp" width="56" height="56" alt="" loading="lazy"><span><strong>思い出しトレーニング</strong><span>読むより、思い出して覚える</span></span><b aria-hidden="true">&rarr;</b></a>
       </div>
     </div>
   </section>
@@ -631,6 +657,11 @@
           <h2 class="sec-title" id="contact-heading">お問い合わせ</h2>
           <p class="contact-note" style="margin-top:24px">欲しいアプリ・悩み・間違いを、匿名で送れます。返信はできないので、名前や連絡先は書かないでください。</p>
           <p class="contact-note">返信が必要な方は <a href="mailto:hi@seadice.win">hi@seadice.win</a> へ。</p>
+          <p class="contact-note">インスタとXのDMでも受け付けています。</p>
+          <div class="sns">
+            <a href="https://www.instagram.com/seadice_win/" target="_blank" rel="noopener"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Instagram<span>@seadice_win</span></a>
+            <a href="https://x.com/seadicewin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>X<span>@seadicewin</span></a>
+          </div>
         </div>
         <div class="feedback-wrap">
           <textarea id="fb-text" rows="5" maxlength="200" placeholder="一言どうぞ" aria-label="要望・ご意見（匿名・200字まで）"></textarea>
@@ -652,6 +683,10 @@
       <div class="foot-brand">
         <a class="logo" href="./"><svg class="logo-mark" viewBox="30 30 240 240" aria-hidden="true"><path class="lm-up" d="M58 30H242A28 28 0 0 1 270 58V86H86V159H196V196H30V58A28 28 0 0 1 58 30Z"/><path class="lm-lo" d="M270 104V242A28 28 0 0 1 242 270H58A28 28 0 0 1 30 242V214H214V141H104V104Z"/></svg>SEADICE</a>
         <p>誠実なサービスで、信頼に応える。AIを活用して社会の問題を見つけ、独自のデータとアプリで解決する。</p>
+        <div class="foot-sns">
+          <a href="https://www.instagram.com/seadice_win/" target="_blank" rel="noopener" aria-label="Instagram @seadice_win"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://x.com/seadicewin" target="_blank" rel="noopener" aria-label="X @seadicewin"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        </div>
       </div>
       <div>
         <h2>事業</h2>
@@ -689,6 +724,7 @@
 </footer>
 
 <script>
+  if (matchMedia('(min-width: 760px)').matches) document.querySelectorAll('.more-list').forEach(d => d.open = true);
   const FB_URL = 'https://firestore.googleapis.com/v1/projects/seadiceweb/databases/(default)/documents/feedback?key=AIzaSyDlskgg5EZdoEcj9wP-UxXxXmf-s4JJpcI';
   const textarea = document.getElementById('fb-text');
   const countEl = document.getElementById('fb-count');
