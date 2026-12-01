@@ -44,7 +44,6 @@ design/README.md・design/*.css
 
 ## 次にやること
 - build_evidence_page.py の「関連記事（media）」ブロックが消える件は直した（2026-11-17。原因は seadice-media が見えない環境で空を返していたため）。手元で走らせて、差分が出ないことを1回確かめる
-- アプリ一覧（/apps/）の説明50本を「文字を減らす」に合わせて1本ずつ短くする（build_apps_page.py の DESC_OVERRIDE で。文字数で機械的に切ると文の途中で「…」になるのでしない）。次は各メディアのトップ
 1. **誠実なデザインの点検・続き**（design/README.md の6項目）: 使うページの更新日は済（2026-10-20）。残り: 読ませる/魅せるページの更新日、アプリへの案内が用事の前に出ているページ
 1. **EVIDENCE 生成ページの独自CSS（build_evidence_hub.py の CSS）を、show と重複する部分から削る**（続き。`.grid` は削った。残りは `.cta`・`.topic` など show が上書きする宣言を1つずつ）
 1. **ヘッダー・フッターを全ページ共通にする**（design/README.md「これから」1。2026-11-03 の design 役の点検で優先が上がった: tools・about・apps・diagnosis・evidence-series でナビ・パンくず・フッターのリンクがすべて違う。ロゴの右に「読む／道具／アプリ」を置く形）
@@ -55,6 +54,7 @@ design/README.md・design/*.css
 
 ## やったこと
 
+- 2026-12-01: トップをシャープに（ユーザー「全体的にサイトをシャープに。文字数とか」）。スマホ（599px以下）では「メディアと講座」を2列・名前だけにし（説明文と講座名の「ゼロから学ぶ」を隠す）、トップの高さを 9,823px→8,080px に。PCは変更なし、横はみ出し0を確認。アプリ一覧の説明短縮は51本とも DESC_OVERRIDE 済みだったので「次にやること」から削除。トップの残りの長さは「よくある質問」17問（約2,400字、たたみ済み）
 - 2026-12-01: 出典・根拠の欄がなかった診断のうち4本（renai-type・stress-type・hidden-personality・bigfive-lite）に「この診断でわかること・わからないこと」を足した（SEADICEが作った8問で研究の尺度ではない・バーナム効果のEVIDENCE・研究の尺度は bigfive-tipi へ）。mbti-lite は既に「出典と、この診断の限界」あり、profile は診断を集めるページで対象外。更新日・sitemap も 12-01 に。あわせて /privacy/link-matta/ のリンクを301を挟まない bohan.seadice.win/link-check/ に
 
 古い記録は [log/design.md](log/design.md)。

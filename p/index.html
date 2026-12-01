@@ -342,6 +342,16 @@
     .dir li span { font-size: 14px; }
     @media (max-width: 599px) { .hero-art { width: 64px; } .hero-in { gap: 16px; padding-top: 28px; } .worry-label { margin-top: 24px; } .worry { margin-top: 12px; } .worry a { padding: 12px 10px; gap: 8px; font-size: 14px; word-break: keep-all; letter-spacing: -.01em; } .worry .picto { width: 18px; height: 18px; } }
     @media (max-width: 959px) { .biz a { grid-template-columns: 76px 1fr; } .biz .no { white-space: nowrap; } }
+    #media .dir .pre { font-size: inherit; }
+    /* 2026-12-01 シャープに: スマホではメディアと講座を2列の名前だけにして、縦の長さを半分以下に（説明は各サイトの入口で読める） */
+    @media (max-width: 599px) {
+      #media .dir { gap: 28px; }
+      #media .dir ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+      #media .dir li a { grid-template-columns: 18px 1fr; column-gap: 8px; padding: 12px 0; }
+      #media .dir li .picto { width: 18px; height: 18px; grid-row: auto; }
+      #media .dir li strong { font-size: 14px; line-height: 1.4; }
+      #media .dir li span, #media .dir .pre { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -490,12 +500,12 @@
         <div id="study">
           <h3>無料講座</h3>
           <ul>
-            <li><a href="https://shinri.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong>ゼロから学ぶ心理学</strong><span>全16章＋用語辞典</span></a></li>
-            <li><a href="https://hanzaigaku.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong>ゼロから学ぶ犯罪学</strong><span>全14章47レッスン</span></a></li>
-            <li><a href="https://kodokeizai.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong>ゼロから学ぶ行動経済学</strong><span>全14章58レッスン</span></a></li>
-            <li><a href="https://boueki.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong>ゼロから学ぶ貿易実務</strong><span>全14章＋C級模試</span></a></li>
-            <li><a href="https://hoikushi.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong>ゼロから学ぶ保育士</strong><span>9科目・全12章</span></a></li>
-            <li><a href="https://kaigofukushi.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong>ゼロから学ぶ介護福祉士</strong><span>全12章＋模擬試験</span></a></li>
+            <li><a href="https://shinri.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>心理学</strong><span>全16章＋用語辞典</span></a></li>
+            <li><a href="https://hanzaigaku.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>犯罪学</strong><span>全14章47レッスン</span></a></li>
+            <li><a href="https://kodokeizai.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>行動経済学</strong><span>全14章58レッスン</span></a></li>
+            <li><a href="https://boueki.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>貿易実務</strong><span>全14章＋C級模試</span></a></li>
+            <li><a href="https://hoikushi.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>保育士</strong><span>9科目・全12章</span></a></li>
+            <li><a href="https://kaigofukushi.seadice.win/"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c3 2.5 8 2.5 11 0v-5"/></svg><strong><small class="pre">ゼロから学ぶ</small>介護福祉士</strong><span>全12章＋模擬試験</span></a></li>
           </ul>
         </div>
         <div id="tools">
