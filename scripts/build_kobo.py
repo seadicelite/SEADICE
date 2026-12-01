@@ -50,6 +50,7 @@ h2.sec{font-size:13px;letter-spacing:.14em;color:#7c8aa0;margin:36px 0 12px}
 .empty{border:1px dashed #2a2a44;border-radius:8px;padding:16px;font-size:14px;color:#7c8aa0}
 .more{display:inline-block;margin-top:14px;padding:10px 0;color:#7dd3fc;font-weight:700;font-size:14px}
 .src{font-size:13px}.src li{margin:.3em 0}.back{display:inline-block;margin-top:32px;color:#7dd3fc}
+.kb-gal{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:600px){.kb-gal{grid-template-columns:repeat(4,minmax(0,1fr))}}.kb-gal figure{margin:0}.kb-gal img{width:100%;height:auto;border-radius:6px;display:block}.kb-gal figcaption{font-size:12px;color:#94a3b8;margin-top:4px;text-align:center}
 .kb-items{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(min-width:600px){.kb-items{grid-template-columns:repeat(3,1fr)}}
 .item{display:block;border:1px solid #2a2a44;border-radius:8px;overflow:hidden;color:#e2e8f0;text-decoration:none}.item:hover{border-color:#2F7BFF}
 .item img{display:block;width:100%;height:auto;background:#d9dde3}.item p{padding:10px 12px;font-size:14px;font-weight:700;line-height:1.5}
@@ -193,6 +194,10 @@ def item_assets(it):
     src = DESIGNS / it["image"]
     if src.exists() and (not img.exists() or img.stat().st_mtime < src.stat().st_mtime):
         subprocess.run(["cwebp", "-quiet", "-q", "80", "-resize", "480", "0", str(src), "-o", str(img)], check=True)
+    for n, (_, g) in enumerate(it.get("gallery", []), 1):  # 見本の並び（軽い画像だけ）
+        gimg, gsrc = OUT / "img" / f"{it['id']}-g{n:02d}.webp", DESIGNS / g
+        if gsrc.exists() and (not gimg.exists() or gimg.stat().st_mtime < gsrc.stat().st_mtime):
+            subprocess.run(["cwebp", "-quiet", "-q", "78", "-resize", "240", "0", str(gsrc), "-o", str(gimg)], check=True)
 
 
 def item_card(it, rows):
@@ -242,7 +247,7 @@ def build_item(it, posts, rows):
     url = f"{URL}mono/{it['id']}/"
     mine = [r for r in rows if r.get("item") == it["id"]]
     status = f'<span class="status done">{len(mine)}回印刷</span>' if mine else ''
-    desc = f"{it['oneline']} {it['size']}・{it['material']}。STL を無料で配布しています。"
+    desc = f"{it['oneline']} {it['size']}・{it['material']}。" + ("STL を無料で配布しています。" if it["files"] else "設計図と見本を公開しています。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CreativeWork", "name": it["name"], "description": desc, "url": url, "creator": PUB, "publisher": PUB,
          "license": "https://creativecommons.org/licenses/by/4.0/deed.ja", "inLanguage": "ja",
@@ -258,20 +263,29 @@ def build_item(it, posts, rows):
             f'<tr><th>素材</th><td>{e(it["material"])}</td></tr><tr><th>機械</th><td>{e(MACHINE)}（18cm角まで）</td></tr></tbody></table></div>')
     tips = "<ul>" + "".join(f"<li>{e(t)}</li>" for t in it["tips"]) + "</ul>"
     dl = '<div class="dl">' + "".join(f'<a href="/kobo/files/{f}" download>{e(lbl)}（STL）</a>' for lbl, f in it["files"]) + "</div>"
+    note = f'<p>{e(it["files_note"])}</p>' if it.get("files_note") else ""
+    data = (f'<h2>データ（無料）</h2>\n{dl}\n{note}<p>SEADICE が設計したデータです。自分で印刷して使えます（CC BY 4.0）。</p>\n'
+            if it["files"] else note)
+    gal = ""
+    if it.get("gallery"):
+        gal = (f'<h2>見本（{len(it["gallery"])}種）</h2>\n<div class="kb-gal">' + "".join(
+            f'<figure><img src="/kobo/img/{it["id"]}-g{n:02d}.webp" width="240" height="397" alt="{e(lbl, quote=True)}" loading="lazy"></figure>'
+            for n, (lbl, _) in enumerate(it["gallery"], 1)) + "</div>\n")
+    cred = f'<h2>肖像の出典</h2>\n<p>{e(it["credits"])}</p>\n' if it.get("credits") else ""
     if mine:
         tr = "".join(f'<tr><td>{e(row_date(r))}</td><td>{e(r.get("settings", ""))}</td><td class="n">{r.get("minutes", "—")}</td>'
                      f'<td class="n">{r.get("grams", "—")}</td><td class="n">{r.get("yen", "—")}</td><td class="{"ok" if r.get("result") == "成功" else "ng"}">{e(r.get("result", ""))}</td></tr>' for r in mine)
         meas = f'<div class="tbl"><table><thead><tr><th>日付</th><th>設定</th><th>分</th><th>g</th><th>円</th><th>結果</th></tr></thead><tbody>{tr}</tbody></table></div>'
     else:
-        meas = '<p class="empty">まだ印刷していません。印刷したら、時間・重さ・素材代と、うまくいったかをここに書きます。</p>'
+        meas = ''
     rel = [p for p in posts if any(r.get("item") == it["id"] for r in p.get("prints", []))]
     rel_html = ('<h2>この物の記事</h2><div class="kb-list">' + "".join(card(p) for p in rel) + "</div>") if rel else ""
     body = (head(f"{it['name']}（STL無料） | {NAME}", desc, url, ld) + "<body>\n" + NAV +
             f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / {e(it["name"])}</p>\n'
             f'  <span class="tag">設計図</span>{status}\n  <h1>{e(it["name"])}</h1>\n  <p class="lead">{e(it["oneline"])}</p>\n'
             f'  <div class="body">\n<img class="fig" src="/kobo/img/{it["id"]}.webp" width="480" height="480" alt="{e(it["name"], quote=True)}の設計図">\n'
-            f'{buy}{spec}\n<h2>データ（無料）</h2>\n{dl}\n<p>SEADICE が設計したデータです。自分で印刷して使えます（CC BY 4.0）。</p>\n'
-            f'<h2>印刷のこつ</h2>\n{tips}\n<h2>実測</h2>\n{meas}\n{rel_html}\n'
+            f'{buy}{spec}\n{gal}{data}'
+            f'<h2>印刷のこつ</h2>\n{tips}\n{"<h2>実測</h2>" + chr(10) + meas + chr(10) if meas else ""}{cred}{rel_html}\n'
             f'    <a class="back" href="/kobo/">← 工房へ</a>\n  </div>\n</article>\n' + FOOT)
     return write(OUT / "mono" / it["id"] / "index.html", body)
 
@@ -382,7 +396,7 @@ def build_data(posts, rows):
         table = ('<div class="tbl"><table><thead><tr><th>日付</th><th>作った物</th><th>素材</th><th>設定</th><th>分</th><th>g</th><th>円</th><th>結果</th></tr></thead>'
                  f'<tbody>{tr}</tbody></table></div>')
     else:
-        table = '<p class="empty">まだ印刷していません。最初の印刷から、ここに1行ずつ増えていきます。</p>'
+        table = '<p class="empty">印刷した記録が、ここに1行ずつ増えていきます。</p>'
     desc = f"{MACHINE} で印刷した1回ごとの時間・重さ・素材代・成功か失敗かの表。1台で測った記録で、失敗も消さずに残しています。"
     out = (head(f"3Dプリントの実測の表 | {NAME}", desc, url, ld, "website") + '<body>\n' + NAV +
            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / 実測の表</p>\n  <h1>3Dプリントの実測の表</h1>\n'

@@ -67,7 +67,7 @@
     ],
     "image": "ijin-coaster.png",
     "script": "app_icon_plate.py",
-    "draft": true
+    "credits": "肖像は、アプリ IJIN と同じ Wikimedia Commons の画像です。ほとんどはパブリックドメインです。アドラー（撮影・提供: Archiv der Deutschen Gesellschaft für Individualpsychologie e.V., Gotha）とボードリヤール（European Graduate School, 2004）の写真は CC BY-SA です。ライセンスを確かめられなかったサルトルとバタイユは載せていません。"
   },
   {
     "id": "ijin-light",
@@ -87,22 +87,19 @@
     ],
     "files": [
       [
-        "板（ソクラテス）",
-        "ijin-light-socrates.stl"
-      ],
-      [
         "台",
         "ijin-light-stand.stl"
       ]
     ],
     "image": "ijin-light-socrates-glow.png",
     "script": "ijin_light.py",
-    "draft": true
+    "files_note": "肖像の板のデータは約9MBと重いため、配布していません。共通の台だけ配布しています。",
+    "credits": "肖像は、アプリ IJIN と同じ Wikimedia Commons の画像です。ほとんどはパブリックドメインです。アドラー（撮影・提供: Archiv der Deutschen Gesellschaft für Individualpsychologie e.V., Gotha）とボードリヤール（European Graduate School, 2004）の写真は CC BY-SA です。ライセンスを確かめられなかったサルトルとバタイユは載せていません。"
   },
   {
     "id": "ijin-card",
     "name": "IJIN の名刺（コレクションカード）",
-    "oneline": "偉人からもらう、厚さ0.8〜1.6mmのカード。No.01〜26の通し番号つき。光にかざすとアーチ窓の肖像が浮かぶ。",
+    "oneline": "偉人からもらう、厚さ0.8〜1.6mmのカード。アプリ IJIN の並び順の通し番号つき。光にかざすとアーチ窓の肖像が浮かぶ。",
     "colors": [
       "白"
     ],
@@ -115,115 +112,109 @@
       "名前の欧文は Optima の太字（細い線が消えない）。長音記号（Ō・Ē）は外している",
       "薄いので、はがすときはプレートを曲げて外す。トレカ用のスリーブ・名刺入れに入る"
     ],
-    "files": [
+    "files": [],
+    "image": "ijin-card-cover.png",
+    "script": "ijin_card.py",
+    "gallery": [
       [
         "ソクラテス",
-        "ijin-card-socrates.stl"
+        "ijin-card-socrates-glow.png"
       ],
       [
         "プラトン",
-        "ijin-card-plato.stl"
+        "ijin-card-plato-glow.png"
       ],
       [
         "アリストテレス",
-        "ijin-card-aristotle.stl"
+        "ijin-card-aristotle-glow.png"
       ],
       [
         "エピクテトス",
-        "ijin-card-epictetus.stl"
+        "ijin-card-epictetus-glow.png"
       ],
       [
         "セネカ",
-        "ijin-card-seneca.stl"
+        "ijin-card-seneca-glow.png"
       ],
       [
         "マルクス・アウレリウス",
-        "ijin-card-marcus.stl"
+        "ijin-card-marcus-glow.png"
       ],
       [
         "孔子",
-        "ijin-card-confucius.stl"
+        "ijin-card-confucius-glow.png"
       ],
       [
         "デカルト",
-        "ijin-card-descartes.stl"
+        "ijin-card-descartes-glow.png"
       ],
       [
         "カント",
-        "ijin-card-kant.stl"
+        "ijin-card-kant-glow.png"
       ],
       [
         "ニーチェ",
-        "ijin-card-nietzsche.stl"
+        "ijin-card-nietzsche-glow.png"
       ],
       [
         "ショーペンハウアー",
-        "ijin-card-schopenhauer.stl"
-      ],
-      [
-        "サルトル",
-        "ijin-card-sartre.stl"
-      ],
-      [
-        "バタイユ",
-        "ijin-card-bataille.stl"
+        "ijin-card-schopenhauer-glow.png"
       ],
       [
         "カフカ",
-        "ijin-card-kafka.stl"
+        "ijin-card-kafka-glow.png"
       ],
       [
         "ボードリヤール",
-        "ijin-card-baudrillard.stl"
+        "ijin-card-baudrillard-glow.png"
       ],
       [
         "エピクロス",
-        "ijin-card-epicurus.stl"
+        "ijin-card-epicurus-glow.png"
       ],
       [
         "兼好法師",
-        "ijin-card-kenko.stl"
+        "ijin-card-kenko-glow.png"
       ],
       [
         "ヘンリー・デイヴィッド・ソロー",
-        "ijin-card-thoreau.stl"
+        "ijin-card-thoreau-glow.png"
       ],
       [
         "アドラー",
-        "ijin-card-adler.stl"
+        "ijin-card-adler-glow.png"
       ],
       [
         "老子",
-        "ijin-card-laozi.stl"
+        "ijin-card-laozi-glow.png"
       ],
       [
         "ダ・ヴィンチ",
-        "ijin-card-davinci.stl"
+        "ijin-card-davinci-glow.png"
       ],
       [
         "マリー・キュリー",
-        "ijin-card-curie.stl"
+        "ijin-card-curie-glow.png"
       ],
       [
         "坂本龍馬",
-        "ijin-card-ryoma.stl"
+        "ijin-card-ryoma-glow.png"
       ],
       [
         "モンテーニュ",
-        "ijin-card-montaigne.stl"
+        "ijin-card-montaigne-glow.png"
       ],
       [
         "パスカル",
-        "ijin-card-pascal.stl"
+        "ijin-card-pascal-glow.png"
       ],
       [
         "夏目漱石",
-        "ijin-card-soseki.stl"
+        "ijin-card-soseki-glow.png"
       ]
     ],
-    "image": "ijin-card-all.png",
-    "script": "ijin_card.py",
-    "draft": true
+    "files_note": "カードのデータは1枚約4MBと重いため、配布していません。見本だけ載せています。",
+    "credits": "肖像は、アプリ IJIN と同じ Wikimedia Commons の画像です。ほとんどはパブリックドメインです。アドラー（撮影・提供: Archiv der Deutschen Gesellschaft für Individualpsychologie e.V., Gotha）とボードリヤール（European Graduate School, 2004）の写真は CC BY-SA です。ライセンスを確かめられなかったサルトルとバタイユは載せていません。"
   },
   {
     "id": "evidence-coaster",
