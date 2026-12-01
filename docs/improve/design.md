@@ -20,6 +20,8 @@ design/README.md・design/*.css
 
 ### ルールの変更履歴
 
+- 2026-12-01: 点検の「角丸」の数え方を明記（design/base.css が 8px に上書きするのは .card・.cta など列挙したクラスだけ。ページ内の独自クラスの 9px 以上は残る。2026-12-01 の点検で p/ 全体に 12px 1,219・10px 563・16px 384 件が残っていた。同じ数字を2度出すため）
+
 古い記録は [log/design.md](log/design.md)。
 
 ## 良い状態
@@ -31,6 +33,7 @@ design/README.md・design/*.css
 
 ## 点検
 - `<body class="t-` がないページの数（p/index.html・Flutter SPA・link-matta/test・p/promise/ は除く。promise は紙の質感の専用デザインで、read を当てると文字が背景に溶けて読めなくなる。2026-11-24 に試して戻した）
+- 角丸は `grep -rhoE 'border-radius: ?(9|1[0-9]|[2-9][0-9])px' p --include=index.html | sort | uniq -c`（上書きされない独自クラスに残る。blog 以外の該当を優先して 8px にする）
 - `linear-gradient` `box-shadow` `backdrop-filter` `border-radius:(9|1[0-9]|[2-9][0-9])px` を含むページの数と場所
 - `<img` に width/height がないもの
 
@@ -43,6 +46,7 @@ design/README.md・design/*.css
 - 3タイプの形・色・文字の大きさを大きく変えること、ヘッダー・フッターの作り直し
 
 ## 次にやること
+- **9px 以上の角丸を 8px に一括で直す**（2026-12-01: memo・image-resizer・evidence-series は済。残りは tools/ 配下など p/ 全体で約2,400件。円（50%・999px）は触らず、9〜20px だけ置換するスクリプトを scripts/ に作り、ピル型ボタンが四角になっても困らないか数ページで見てから全体へ）
 - build_evidence_page.py の「関連記事（media）」ブロックが消える件は直した（2026-11-17。原因は seadice-media が見えない環境で空を返していたため）。手元で走らせて、差分が出ないことを1回確かめる
 1. **誠実なデザインの点検・続き**（design/README.md の6項目）: 使うページの更新日は済（2026-10-20）。残り: 読ませる/魅せるページの更新日、アプリへの案内が用事の前に出ているページ
 1. **EVIDENCE 生成ページの独自CSS（build_evidence_hub.py の CSS）を、show と重複する部分から削る**（続き。`.grid` は削った。残りは `.cta`・`.topic` など show が上書きする宣言を1つずつ）
@@ -53,6 +57,7 @@ design/README.md・design/*.css
 4. **ページの中身の並び順を型にする**（design/README.md「これから」2。使うページから）
 
 ## やったこと
+- 2026-12-01: 点検（t- なしは Flutter アプリ11ページのみ、sitemap のずれ0・noindex 掲載0、内部リンク切れ0）。8px を超える角丸が残る memo・image-resizer・evidence-series を 8px にした（design/base.css は列挙クラスしか上書きしないため。残りは次にやること）
 
 - 2026-12-01: トップをシャープに（ユーザー「全体的にサイトをシャープに。文字数とか」）。スマホ（599px以下）では「メディアと講座」を2列・名前だけにし（説明文と講座名の「ゼロから学ぶ」を隠す）、トップの高さを 9,823px→8,080px に。PCは変更なし、横はみ出し0を確認。アプリ一覧の説明短縮は51本とも DESC_OVERRIDE 済みだったので「次にやること」から削除。トップの残りの長さは「よくある質問」17問（約2,400字、たたみ済み）
 - 2026-12-01: 出典・根拠の欄がなかった診断のうち4本（renai-type・stress-type・hidden-personality・bigfive-lite）に「この診断でわかること・わからないこと」を足した（SEADICEが作った8問で研究の尺度ではない・バーナム効果のEVIDENCE・研究の尺度は bigfive-tipi へ）。mbti-lite は既に「出典と、この診断の限界」あり、profile は診断を集めるページで対象外。更新日・sitemap も 12-01 に。あわせて /privacy/link-matta/ のリンクを301を挟まない bohan.seadice.win/link-check/ に
