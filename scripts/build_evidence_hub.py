@@ -86,6 +86,7 @@ CSS = (
     ".links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}"
     ".links a{font-size:13px;border:1px solid var(--border);border-radius:6px;padding:8px 14px;text-decoration:none}"
     ".grid{margin:8px 0 32px}"
+    "details.more{margin:-20px 0 32px}details.more>summary{cursor:pointer;list-style:none;color:var(--accent);font-weight:700;font-size:14px;padding:10px 0}details.more>summary::-webkit-details-marker{display:none}details.more>summary::before{content:\"+ \"}details.more[open]>summary::before{content:\"\u2212 \"}"
     ".grid a{display:block;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;text-decoration:none;color:var(--text);font-size:14px;font-weight:700}"
     ".grid span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}"
     ".worry{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0}.worry h3{margin-top:0;font-size:16px}.worry p{font-size:14px;color:#cbd5e1}.worry .try{margin-top:6px}.worry .try b{color:var(--accent)}"
@@ -336,7 +337,9 @@ def main():
             f'<li>広告を載せず、特定の商品をすすめない</li>'
             f'<li>間違いを直したら、<a href="/evidence/corrections/">訂正履歴</a>に残す</li></ul>'
             f'<p>調べ方と確かめ方は<a href="/evidence/policy/">編集方針</a>にまとめています。</p></div>'
-            f'<section><h2>よく聞く説を確かめる</h2><div class="grid">{"".join(focus_links)}</div></section>'
+            f'<section><h2>よく聞く説を確かめる</h2><div class="grid">{"".join(focus_links[:12])}</div>'
+            + (f'<details class="more"><summary>ほかの説を見る（{len(focus_links) - 12}本）</summary><div class="grid">{"".join(focus_links[12:])}</div></details>' if len(focus_links) > 12 else '')
+            + '</section>'
             f'<section><h2>分野から探す</h2><div class="grid">{grid}</div></section>'
             f'<div class="box"><p>スワイプで1本ずつ読めるアプリもあります。読んだあと、内容を試せるアプリやツールにもつながります。</p><a class="btn" href="{APP_URL}" rel="noopener">EVIDENCEアプリ（無料）</a></div>')
     urls.insert(0, page("evidence/", "EVIDENCE｜信頼できる情報を、研究の出典つきで | SEADICE",

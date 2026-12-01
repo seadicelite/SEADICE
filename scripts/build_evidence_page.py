@@ -113,11 +113,12 @@ def main():
         lis = "\n".join(f"      <li>{i}</li>" for i in items)
         blocks.append(f'''  <section class="app" aria-labelledby="a-{a["id"]}">
     <div class="app-head"><span class="app-icon">{icon}</span>
-      <div><h2 id="a-{a["id"]}"><a href="{href}">{html.escape(name)}</a></h2>
-      <p class="app-meta">研究{len(items)}件</p></div></div>
+      <div><h2 id="a-{a["id"]}"><a href="{href}">{html.escape(name)}</a></h2></div></div>
+    <details class="ev-more"><summary>研究{len(items)}件を見る</summary>
     <ul class="ev-list">
 {lis}
     </ul>
+    </details>
     <div class="app-actions"><a class="app-store" href="{store}" target="_blank" rel="noopener">App Storeで見る</a><a class="app-link" href="{href}">アプリの紹介を読む</a></div>
   </section>''')
         items_ld.append({"@type": "ListItem", "position": len(items_ld) + 1, "item": {
@@ -222,6 +223,10 @@ h1{{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.02em}}
 .app h2 a{{text-decoration:none}}
 .app h2 a:hover{{color:var(--accent)}}
 .app-meta{{font-size:13px;color:var(--muted)}}
+.ev-more>summary{{cursor:pointer;list-style:none;color:var(--accent);font-weight:700;font-size:14px;padding:10px 0}}
+.ev-more>summary::-webkit-details-marker{{display:none}}
+.ev-more>summary::before{{content:"+ "}}
+.ev-more[open]>summary::before{{content:"\2212 "}}
 .ev-list{{list-style:none}}
 .ev-list li{{border-top:1px solid var(--border);padding:14px 0}}
 .ev-list li:first-child{{border-top:0}}
