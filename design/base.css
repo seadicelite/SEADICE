@@ -19,3 +19,7 @@ body:is(.t-read,.t-show,.t-use) :is(.nav-logo,.logo-text){display:inline-flex;al
 body:is(.t-read,.t-show,.t-use) :is(.nav-logo,.logo-text)::before{content:"";flex:none;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 30 240 240'%3E%3Cpath fill='%23e2e8f0' d='M58 30H242A28 28 0 0 1 270 58V86H86V159H196V196H30V58A28 28 0 0 1 58 30Z'/%3E%3Cpath fill='%232F7BFF' d='M270 104V242A28 28 0 0 1 242 270H58A28 28 0 0 1 30 242V214H214V141H104V104Z'/%3E%3C/svg%3E") center/contain no-repeat}
 body:is(.t-read,.t-show,.t-use) .header-inner>svg:first-child{display:none}
 body:is(.t-read,.t-show,.t-use) nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--sd-bg)}
+
+/* 英数字だけロゴの字（Unbounded、OFL。英数字だけ抜き出した11KB。2026-12-01） */
+@font-face{font-family:"SD Unbounded";src:url("/fonts/unbounded-600-latin.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+20-7E}
+body:is(.t-read,.t-show,.t-use) :is(.nav-logo,.logo-text){font-family:"SD Unbounded",-apple-system,sans-serif;font-weight:600;letter-spacing:.08em}

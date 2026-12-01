@@ -4,7 +4,7 @@
 
 ## 目次
 
-- 部品: [Claude API プロキシ](#claude-api-プロキシcloudflare-workers) / [AIアドバイスの4軸](#aiアドバイスの4軸) / [設定画面の部品](#設定画面の部品) / [Firestoreへのフィードバック送信](#firestoreへのフィードバック送信rest-apisdk不要) / [共有](#共有share_plus-11) / [能動的なレビュー依頼](#能動的なレビュー依頼) / [アップデート通知](#アップデート通知) / [起動画面](#起動画面flutter_native_splash) / [キーボードを閉じる](#キーボードを閉じる) / [日本語フォント](#日本語フォント文字化け対策)
+- 部品: [Claude API プロキシ](#claude-api-プロキシcloudflare-workers) / [AIアドバイスの4軸](#aiアドバイスの4軸) / [設定画面の部品](#設定画面の部品) / [Firestoreへのフィードバック送信](#firestoreへのフィードバック送信rest-apisdk不要) / [共有](#共有share_plus-11) / [能動的なレビュー依頼](#能動的なレビュー依頼) / [アップデート通知](#アップデート通知) / [起動画面](#起動画面flutter_native_splash) / [共通の動き](#共通の動き) / [キーボードを閉じる](#キーボードを閉じる) / [日本語フォント](#日本語フォント文字化け対策)
 - Flutter Web: [ファビコン・PWA アイコン](#flutter-web-版のファビコンpwa-アイコン) / [キャッシュ設定](#デプロイ後の自動更新キャッシュ設定)
 - 申請: [スクリーンショットとApp Storeでの見え方](#スクリーンショットとapp-storeでの見え方の確認)
 - アプリの種類別: [通知で行動をうながすテーマの選び方](#通知で行動をうながすテーマの選び方) / [投稿のあるアプリ（SNS型）](#投稿のあるアプリsns型2026-10-24) / [問題集・クイズのアプリ](#問題集クイズのアプリ2026-10-25)
@@ -205,6 +205,35 @@ flutter_native_splash:
 ```
 
 真ん中の `image:` は消す（残っていた古いキャラの絵は使わない）。
+
+## 共通の動き
+
+`python3 /Users/hidenori/Developer/SEADICE/scripts/apply_app_motion.py {アプリのフォルダ}` で `lib/seadice_motion.dart` にコピーし、`import 'seadice_motion.dart';` で使う（追加パッケージなし）。正本は `design/flutter/seadice_motion.dart`。直したら正本を直して再コピー。どの部品も端末の「視差効果を減らす」がオンなら動かさない。
+
+| 場面 | 部品 |
+|---|---|
+| 画面を開いたときに見出し・カードを順に出す | `SdFadeUp(index: i, child: …)` |
+| 記録・連続日数・点数 | `SdCountUp(n)` |
+| 診断結果・AIの返答（タップで全文） | `SdTypewriter(text)` |
+| 結果発表の見出し | `SdSplitText(text)` |
+| 押した手応え（Macはホバーで浮く） | `SdPressable(onTap: …, child: …)` |
+| 1画面で一番大事なボタン1つ | `SdShine(child: …)` |
+| 記事・長い説明・クイズの進み具合 | `SdReadProgress(controller: …)` / `SdStepTrack(total, current)` |
+| 上の写真 | `SdParallax` / `SdKenBurns` |
+| 初回の説明・スライド | `PageView` ＋ `SdPageDots` |
+| 画面の切り替え | `Navigator.push(context, SdRoute(page))` |
+| 記録のグラフ・矢印 | `SdDrawLine(points: [...])`（座標は0〜1） |
+| 日/週/月の切り替え | `SdSegmented(labels, index, onChanged)` |
+| いいね・お気に入り | `SdLikeButton(liked, onChanged, count:)` |
+| 保存しました | `sdToast(context, '保存しました')` / 大きく見せるなら `SdCheckDone()` |
+| 呼吸のガイド（瞑想・緊張・睡眠） | `SdBreathOrb()` |
+| 読み込み中 | `SdPulseDots()` |
+| 自己評価・満足度 | `SdStarRating(value, onChanged)` |
+| 回数・杯数 | `SdStepper(value, onChanged, unit: '杯')` |
+| 図鑑・コレクションのカード | `SdTiltCard(child: …)` |
+| 標準で足りる物 | ヘッダー固定 `SliverAppBar(pinned: true)`、折りたたみ `ExpansionTile`、横スワイプで削除 `Dismissible` |
+
+決まり: 1画面で動く物は1〜2個まで。煽り（点滅・カウントダウン・盛った数字）に使わない。`SdMarquee`（流し続ける）は読ませたい物には使わない。
 
 ## キーボードを閉じる
 

@@ -34,6 +34,7 @@
 | use（使う） | ブラウザツール・診断 | 見出し小さめ、操作部は `.sd-tool` の1枚パネル、PCは説明左/道具右 |
 
 - ブレークポイントは 600px / 960px の2つだけ。左右余白 `--sd-g` は 16/24/32px
+- 動き（2026-12-01）: `design/motion.css`（同じ `<style>` に入る）と `design/motion.js`（`</body>` 前に `<script id="sd-motion">`）。2画面目以降の部品がふわっと順に出る・数字カードがカウントアップ・棒グラフが伸びる・カードのホバーで枠が青く少し上がる・読ませるページの上端に読了バー・`<details>` がなめらかに開く・サイト内移動をクロスフェード・`<svg class="sd-draw">`（path に `pathLength="1"`）は線を描く。最初の画面に見えている物と「視差効果を減らす」設定では動かさない。光らせる・流し続ける・1字ずつ出すはサイトでは使わない
 - 新しいページ: `python3 scripts/apply_page_type.py {read|show|use} p/…/index.html`
 - CSSを直したら: `python3 scripts/apply_page_type.py --refresh`
 - 対象外: トップページ `p/index.html`（固定）と Flutter SPA

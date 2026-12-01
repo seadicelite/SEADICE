@@ -34,3 +34,14 @@ body.t-show :is(.tool-card,.series,.rules,.flag){border-radius:8px}
 body.t-show .tool-card:hover{transform:none}
 body.t-show :is(.facts li,.app-store,.app-ev){border-radius:4px}
 body.t-show .hero img{border-radius:8px}
+
+/* 見た目の統一（2026-12-01）: ページごとの色をサイト共通の黒と青に上書きし、崩れていたApp Storeボタンを直す */
+body.t-show{--accent:var(--sd-accent);--accent2:var(--sd-accent2);--bg:var(--sd-bg);--card:var(--sd-surface);--surface:var(--sd-surface);--border:var(--sd-line);--text:var(--sd-text);--muted:var(--sd-muted);background:var(--sd-bg);color:var(--sd-text)}
+body.t-show .cta-box{background:var(--sd-surface)}
+body.t-show .cta-box p{color:var(--sd-text2);font-weight:700;margin-bottom:20px}
+body.t-show :is(.cta-box a,.cta a,.btn){background:var(--sd-accent);color:#05050C;font-weight:700;text-decoration:none;border-radius:12px;box-shadow:none;transition:transform .15s,filter .15s}
+body.t-show :is(.cta-box a,.cta a,.btn):active{transform:scale(.97)}
+@media(hover:hover){body.t-show :is(.cta-box a,.cta a,.btn):hover{filter:brightness(1.1)}}
+/* 英字のラベル・番号・数字はロゴの字（日本語は今の字のまま） */
+body.t-show :is(.section-label,.hero-label,.feature-num,.stat-num,.num){font-family:"SD Unbounded",-apple-system,sans-serif;font-weight:600}
+body.t-show :is(.section-label,.hero-label){font-size:12px;letter-spacing:.16em;color:var(--sd-accent)}
