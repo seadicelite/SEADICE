@@ -53,7 +53,7 @@ h1 small{display:block;font-size:.36em;letter-spacing:.3em;color:var(--sub);font
 footer{text-align:center;padding:40px 24px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);font-family:-apple-system,'Helvetica Neue',sans-serif}
 footer a{color:var(--sub);text-decoration:none;margin:0 6px;padding:8px 0}
 @media(max-width:600px){main{padding:40px 16px 64px}.bar{padding:16px}.hero{flex-direction:column;align-items:center;gap:28px}.intro{padding-top:0}.art{grid-template-columns:36px 1fr;gap:12px}.no{font-size:17px}}
-</style>
+details.fold{margin-top:16px;border-top:1px solid var(--line)}details.fold>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;color:var(--sub);font-size:14px}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"+ ";color:var(--shu)}details.fold[open]>summary::before{content:"− "}details.qa{border-bottom:1px solid var(--line)}details.qa>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700}details.qa>summary::-webkit-details-marker{display:none}details.qa>summary::after{content:"+";float:right;color:var(--shu)}details.qa[open]>summary::after{content:"−"}details.qa>p{padding:0 0 14px;color:var(--ink)}</style>
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="/">SEADICE</a><nav class="crumb" aria-label="パンくずリスト"><a href="/">HOME</a> / 七ヶ条</nav></div></header>
@@ -83,28 +83,25 @@ footer a{color:var(--sub);text-decoration:none;margin:0 6px;padding:8px 0}
 
   <section class="rev" aria-labelledby="rev-title">
     <h2 id="rev-title">改訂の記録</h2>
+    <details class="fold"><summary>4件の改訂を見る</summary>
     <ul>
       <li><time datetime="2026-10-27">2026年10月27日</time>第六条の「預かって届ける」に、誰でも読める掲示板（AIBOU）の書き込みの扱いを足した。返信のない古いスレッドは90日で自動で消すことと、書き込みを消しても残るもの（最後に書き込んだ時刻・通報の記録）を正直に書くため</li>
       <li><time datetime="2026-10-26">2026年10月26日</time>第六条に4つ目の分け方「預かって届ける」を加え、よくある質問の「一切集めていません」を、何を集めず何を預かるかが分かる答えに直した。手紙を相手のホーム画面に届けるアプリ（みんなのラブレター）や、写真を見せあうアプリ（栽エンサー）のように、相手に届けるためにサーバーへ預かるものができ、それまでの3つの分け方では正直に書けなかったため</li>
       <li><time datetime="2026-10-15">2026年10月15日</time>「迷ったときの原則」を置き、各条の守り方を具体的にした。依存させない（第四条）、課金を迫らない・続けられる形で運営する（第五条）、間違いを修正し改善し続ける（第七条。旧「最後までやり抜く」）を加え、第六条はデータを「集めない／端末の中だけ／外に送る」に分けて、AIの中継サーバーが回数を数えていることも書いた</li>
       <li><time datetime="2026-10-11">2026年10月11日</time>10ヶ条として公開し、同じ日に7ヶ条へ整理（<a href="/blog/promise-10-to-7-same-day/">経緯</a>）</li>
     </ul>
+    </details>
   </section>
 
   <section class="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">よくある質問</h2>
-    <dl>
-      <dt>SEADICEは個人情報を集めていますか？</dt>
-      <dd>名前やメールアドレスなどの個人情報は集めていません。会員登録・ログインはなく、閲覧数や使われ方のデータも集めません。ツールの入力と記録は使っている端末の中だけに保存します。外に送るのは、AIを使う機能を選んだときの文章と、リンクの安全を確かめるときのURLだけで、送った内容は保存しません。手紙や投稿のように相手に届けるものだけは、届けるために預かり、中身を読んだり売ったりはしません。</dd>
-      <dt>SEADICEのアプリやツールは無料で使えますか？</dt>
-      <dd>はい。悩みを解決する基本の機能と答えは無料で、広告もありません。有料にするのは基本の機能に足す追加の中身だけで、無料の範囲をわざと不便にしたり、購入を急かしたりしません。</dd>
-      <dt>SEADICEの記事はAIが書いていますか？</dt>
-      <dd>はい。記事・研究のまとめ・ツールの説明は、AI（Claude）を使って調べて書いています。公開する前に、出典の論文が実在すること、数字が論文と合っていることを確かめ、出典にない数字は使いません。</dd>
-      <dt>「科学的に証明された」と書かないのはなぜですか？</dt>
-      <dd>研究で効果が示されるのは方法であり、アプリや記事そのものではないからです。SEADICEでは「研究にもとづく」「研究でわかった」と書き、根拠の弱い話は弱いと書きます。</dd>
-      <dt>約束が守れていないときは、どうなりますか？</dt>
-      <dd>hi@seadice.win に知らせていただければ、確認して直し、ページの更新日を新しくします。7ヶ条そのものを変えたときは、このページの「改訂の記録」に日付と理由を残します。</dd>
-    </dl>
+    <div class="qa-list">
+      <details class="qa"><summary>SEADICEは個人情報を集めていますか？</summary><p>名前やメールアドレスなどの個人情報は集めていません。会員登録・ログインはなく、閲覧数や使われ方のデータも集めません。ツールの入力と記録は使っている端末の中だけに保存します。外に送るのは、AIを使う機能を選んだときの文章と、リンクの安全を確かめるときのURLだけで、送った内容は保存しません。手紙や投稿のように相手に届けるものだけは、届けるために預かり、中身を読んだり売ったりはしません。</p></details>
+      <details class="qa"><summary>SEADICEのアプリやツールは無料で使えますか？</summary><p>はい。悩みを解決する基本の機能と答えは無料で、広告もありません。有料にするのは基本の機能に足す追加の中身だけで、無料の範囲をわざと不便にしたり、購入を急かしたりしません。</p></details>
+      <details class="qa"><summary>SEADICEの記事はAIが書いていますか？</summary><p>はい。記事・研究のまとめ・ツールの説明は、AI（Claude）を使って調べて書いています。公開する前に、出典の論文が実在すること、数字が論文と合っていることを確かめ、出典にない数字は使いません。</p></details>
+      <details class="qa"><summary>「科学的に証明された」と書かないのはなぜですか？</summary><p>研究で効果が示されるのは方法であり、アプリや記事そのものではないからです。SEADICEでは「研究にもとづく」「研究でわかった」と書き、根拠の弱い話は弱いと書きます。</p></details>
+      <details class="qa"><summary>約束が守れていないときは、どうなりますか？</summary><p>hi@seadice.win に知らせていただければ、確認して直し、ページの更新日を新しくします。7ヶ条そのものを変えたときは、このページの「改訂の記録」に日付と理由を残します。</p></details>
+    </div>
   </section>
 
   <p class="contact">約束が守れていない箇所や、記事の誤りを見つけたら <a href="mailto:hi@seadice.win?subject=%E3%80%90SEADICE%E3%81%AE7%E3%83%B6%E6%9D%A1%E3%80%91%E3%81%B8%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98">hi@seadice.win</a> までお知らせください。確認して直します。</p>
