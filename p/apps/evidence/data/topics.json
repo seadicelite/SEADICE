@@ -1,5 +1,178 @@
 [
   {
+    "id": "dokugaku-law-revision-relearn-changed-facts-remembering-change",
+    "category": "記憶のしくみ",
+    "kind": "よくある説",
+    "themeColor": "#8B5CF6",
+    "sourceLabel": "Wahlheim & Jacoby, \"Remembering change: The critical role of recursive remindings in proactive effects of memory\" (Memory & Cognition, 2013)",
+    "sourceUrl": "https://doi.org/10.3758/s13421-012-0246-9",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/law-revision-relearn-changed-facts/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "よく聞く説",
+        "title": "古い知識は覚え直しの邪魔？",
+        "body": "ルールや数字が変わったとき、前に覚えた答えが先に浮かんで混ざっちゃう。古い知識なんて忘れたほうが、覚え直しやすいって思うよね。"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "答えだけ変わる単語の組",
+        "body": "3つの実験で、2つのリストの単語の組を覚えてもらった。2つめには、手がかりは同じで答えだけ変わった組がまじっていて、変化に気づいたか、後でそれを思い出せたかも調べたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "気づけば、古い記憶が助けになった",
+        "body": "変化に気づいて、後でそれを思い出せたときは、新しい答えがむしろよく思い出せた。邪魔になったのは、変化に気づかなかったときや、気づいたことを思い出せなかったときだったんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "資格の勉強でも同じ？",
+        "body": "3つの実験とも、覚えたのは単語の組。法律の条文みたいな知識を何か月も覚えておく場面で同じになるかは、この研究では調べていないんだ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/memory/#dokugaku-law-revision-relearn-changed-facts-remembering-change"
+  },
+  {
+    "id": "dokugaku-why-library-study-room-feels-productive-live-teacher-vocab",
+    "category": "学習法",
+    "kind": "素朴な疑問",
+    "themeColor": "#60A5FA",
+    "sourceLabel": "Martin, Underwood & Molinaro, \"I'm Doing Better on My Own: Social Inhibition in Vocabulary Learning in Adults\" (Frontiers in Psychology, 2019)",
+    "sourceUrl": "https://doi.org/10.3389/fpsyg.2019.01350",
+    "studyType": "実験",
+    "articleUrl": "https://dokugaku.seadice.win/why-library-study-room-feels-productive/",
+    "articleSite": "独学の科学",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "先生は目の前がいい？",
+        "body": "英単語を覚えるなら、動画より目の前の先生に教わるほうが覚えられそうだよね。小さい子どもでは実際にそうらしい。じゃあ大人は？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "同じ先生、3通りの教え方",
+        "body": "英語を学ぶスペインの大学生36人が、物の英語の名前を12個ずつ、顔なしの動画、先生の動画、目の前の先生の3通りで覚えた。別の36人では、見たことのない物の名前を英語とスペイン語で覚えたんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "目の前の先生より、動画の先生で多く覚えた",
+        "body": "いちばん多く覚えたのは先生の動画。目の前に先生がいると、動画より覚えた数が少なかった。2つの実験とも同じで、母語のスペイン語でもそうだった。著者たちは、人がいると難しい作業がやりにくくなる「社会的抑制」と考えているよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "人数も場面も限られる",
+        "body": "各実験は36人で、覚えたのは12個ずつ。テストは覚えた直後だけで、長く覚えているかは調べていない。先生と1対1の場面で、図書館で知らない人が近くにいる状況とも違うんだ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/learning/#dokugaku-why-library-study-room-feels-productive-live-teacher-vocab"
+  },
+  {
+    "id": "kokoro-ai-anxiety-avoid-using-why-experience",
+    "category": "AIとのつきあい方",
+    "kind": "素朴な疑問",
+    "themeColor": "#7DD3FC",
+    "sourceLabel": "Russo C, Romano L, Clemente D, Iacovone L, Gladwin TE, Panno A, \"Gender differences in artificial intelligence: the role of artificial intelligence anxiety\" (Frontiers in Psychology, 2025)",
+    "sourceUrl": "https://doi.org/10.3389/fpsyg.2025.1559457",
+    "studyType": "観察研究",
+    "articleUrl": "https://mentalai.seadice.win/ai-anxiety-avoid-using-why/",
+    "articleSite": "AI時代のメンタルヘルス",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "AIが不安なのは、慣れてないから？",
+        "body": "周りはAIを使っているのに、自分はなんとなく怖くて開けない。それって、使ったことが少ないせいなのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "イタリアの335人に聞いた",
+        "body": "イタリアの研究チームが、18〜79歳の335人にネットで質問した。AIへの不安、AIを使った経験、仕組みを知っていると感じる度合いを答えてもらったんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "不安な人ほど、使った経験も知識も少なかった",
+        "body": "AIへの不安が強い人ほど、使った経験が少なく（相関−0.35）、仕組みを知っていると感じる度合いも低かった（−0.38）。相関は0.1で小さい・0.3で中くらいなので、中くらいの関係だよ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "使えば不安は減る？",
+        "body": "一度きりの調査なので、不安だから使わないのか、使わないから不安なのかはわからない。答えた人はほとんどがイタリアの人で、平均30歳くらいと若めだったんだ。"
+      }
+    ],
+    "links": [
+      {
+        "id": "kokoro-ai-fear-hesitant-to-use-14-week-course",
+        "type": "あわせて読む",
+        "why": "授業で14週間AIを使っても、不安ははっきり下がらなかった研究"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/ai/#kokoro-ai-anxiety-avoid-using-why-experience"
+  },
+  {
+    "id": "posture-emotional-stimuli-lean-sway-meta",
+    "category": "姿勢と自信",
+    "kind": "素朴な疑問",
+    "themeColor": "#F87171",
+    "sourceLabel": "Monéger J, Chaby L, Besche-Richard C, Vergilino-Perez D, \"The Effects of Exposure to Pleasant and Unpleasant Stimuli on Body Posture: A Systematic Review and Meta-Analysis\" (Psychophysiology, 2025)",
+    "sourceUrl": "https://doi.org/10.1111/psyp.70126",
+    "studyType": "メタ分析",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "いやなものを見ると、体は思わず引く？",
+        "body": "怖いものを見ると身を引いて、好きなものには体が近づく。そんな動きって、本当に体に出ているのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "44の研究、1,756人をまとめた",
+        "body": "心地よいもの・ふつうのもの・いやなものを見せて、立っている人の体の傾きや揺れを測った44の研究（合計1,756人）を、まとめて計算した。測るのはふつう、足もとの測定板だよ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "差が出たのは「心地よい」と「いや」を比べたときだけ",
+        "body": "心地よいものといやなものを比べたときだけ、小さな差が見られた。どちらかを「ふつう」と比べると、はっきりした差は出なかった。研究ごとの結果のばらつきも大きかったんだ。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "実験のやり方で結果が変わる",
+        "body": "実験の組み方や見せる時間の長さで結果が変わっていて、別の要因がまじっているおそれがあると著者たちは書いている。見逃しを減らすため、もっと多くの人数で調べるよう勧めているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/posture-confidence/#posture-emotional-stimuli-lean-sway-meta"
+  },
+  {
+    "id": "digital-app-open-pause-friction-field",
+    "category": "デジタルデトックス",
+    "kind": "素朴な疑問",
+    "themeColor": "#FB7185",
+    "sourceLabel": "Grüning DJ, Riedel F, Lorenz-Spreen P, \"Directing smartphone use through the self-nudge app one sec\" (PNAS, 2023)",
+    "sourceUrl": "https://doi.org/10.1073/pnas.2213114120",
+    "studyType": "実験",
+    "cards": [
+      {
+        "stage": "素朴な疑問",
+        "title": "アプリを開く前にひと呼吸おくと、使いすぎは減る？",
+        "body": "気づくとSNSを開いちゃう。開く前に数秒待たされて「やめる」を選べたら、使う回数は減るのかな？"
+      },
+      {
+        "stage": "調べたこと",
+        "title": "6週間、実際の記録をとった",
+        "body": "選んだアプリを開こうとすると、数秒の深呼吸と「やめる」ボタンが出るアプリを、新しく入れた人で調べた。6週間使い続けた280人の記録を見たんだ。"
+      },
+      {
+        "stage": "わかったこと",
+        "title": "実際に開く回数が57%減った",
+        "body": "開こうとした回の36%は、その場でやめていた。開こうとする回数も1週目より37%減り、6週間後には実際に開く回数が57%減った。別に500人をくじで分けた実験では、「やめる」を選べることがいちばん効いた。"
+      },
+      {
+        "stage": "まだわからないこと",
+        "title": "使わない人とは比べていない",
+        "body": "6週間の記録は自分でアプリを入れた人だけで、使わない組と比べていない。始めた719人のうち続けたのは280人。著者の1人はこのアプリの作者で、くじで分けた現場の試験が次に必要だと書いているよ。"
+      }
+    ],
+    "webUrl": "https://seadice.win/evidence/digital-detox/#digital-app-open-pause-friction-field"
+  },
+  {
     "id": "dokugaku-near-miss-exam-few-points-short-reset-near-miss-scientists",
     "category": "仕事と働き方",
     "kind": "研究紹介",
@@ -23657,6 +23830,11 @@
         "id": "kokoro-ai-faster-but-more-tired-misinfo-fatigue",
         "type": "あわせて読む",
         "why": "AIへの不安が強い人ほど、使うのをやめたい気持ちも強かった調査"
+      },
+      {
+        "id": "kokoro-ai-anxiety-avoid-using-why-experience",
+        "type": "あわせて読む",
+        "why": "AIへの不安が強い人ほど、使った経験が少なかった調査"
       }
     ]
   },
