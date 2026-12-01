@@ -330,7 +330,7 @@ def build_index(posts, rows, items):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "SEADICE", "item": "https://seadice.win/"},
             {"@type": "ListItem", "position": 2, "name": NAME, "item": URL}]}]}
-    rules = [("ad", "広告・アフィリエイトなし"), ("ruler", "印刷して測った数字だけ"), ("x", "失敗も消さずに残す")]
+    rules = [("ad", "広告・アフィリエイトなし"), ("x", "失敗も消さずに残す")]
     rules_html = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[i]}</svg>{t}</li>' for i, t in rules)
     lst = "".join(card(p) for p in posts) or '<p class="empty">最初の記事を準備中です。</p>'
     out = (head(f"{NAME} | 3Dプリンターとアプリの開発ブログ", LEAD, URL, ld, "website") + '<body>\n' + NAV +
