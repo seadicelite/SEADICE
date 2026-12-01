@@ -181,9 +181,9 @@ def item_assets(it):
 
 def item_card(it, rows):
     n = sum(1 for r in rows if r.get("item") == it["id"])
-    sub = f"{n}回印刷" if n else "設計だけ・未印刷"
+    sub = f"{n}回印刷" if n else ""  # 未印刷は出さない（ユーザー「設計図でいい、未印刷と表示しなくていい」2026-12-01）
     return (f'<a class="item" href="/kobo/mono/{it["id"]}/"><img src="/kobo/img/{it["id"]}.webp" width="480" height="480" alt="" loading="lazy">'
-            f'<p>{e(it["name"])}<small>{sub}</small></p></a>')
+            f'<p>{e(it["name"])}{"<small>" + sub + "</small>" if sub else ""}</p></a>')
 
 
 def buy_box(it):
@@ -225,7 +225,7 @@ def build_item(it, posts, rows):
     item_assets(it)
     url = f"{URL}mono/{it['id']}/"
     mine = [r for r in rows if r.get("item") == it["id"]]
-    status = f'<span class="status done">{len(mine)}回印刷</span>' if mine else '<span class="status">設計だけ・まだ印刷していない</span>'
+    status = f'<span class="status done">{len(mine)}回印刷</span>' if mine else ''
     desc = f"{it['oneline']} {it['size']}・{it['material']}。STL を無料で配布しています。"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CreativeWork", "name": it["name"], "description": desc, "url": url, "creator": PUB, "publisher": PUB,
@@ -252,7 +252,7 @@ def build_item(it, posts, rows):
     rel_html = ('<h2>この物の記事</h2><div class="kb-list">' + "".join(card(p) for p in rel) + "</div>") if rel else ""
     body = (head(f"{it['name']}（STL無料） | {NAME}", desc, url, ld) + "<body>\n" + NAV +
             f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / {e(it["name"])}</p>\n'
-            f'  <span class="tag">作った物</span>{status}\n  <h1>{e(it["name"])}</h1>\n  <p class="lead">{e(it["oneline"])}</p>\n'
+            f'  <span class="tag">設計図</span>{status}\n  <h1>{e(it["name"])}</h1>\n  <p class="lead">{e(it["oneline"])}</p>\n'
             f'  <div class="body">\n<img class="fig" src="/kobo/img/{it["id"]}.webp" width="480" height="480" alt="{e(it["name"], quote=True)}の設計図">\n'
             f'{buy}{spec}\n<h2>データ（無料）</h2>\n{dl}\n<p>SEADICE が設計したデータです。自分で印刷して使えます（CC BY 4.0）。</p>\n'
             f'<h2>印刷のこつ</h2>\n{tips}\n<h2>実測</h2>\n{meas}\n{rel_html}\n'
@@ -336,7 +336,7 @@ def build_index(posts, rows, items):
     out = (head(f"{NAME} | 3Dプリンターとアプリの開発ブログ", LEAD, URL, ld, "website") + '<body>\n' + NAV +
            f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / 工房</p>\n  <h1>{NAME}</h1>\n  <p class="lead">{TAGLINE} {LEAD}</p>\n'
            f'  <ul class="kb-rules">{rules_html}</ul>\n'
-           f'  <h2 class="sec">作った物（STL 無料）</h2>\n  <div class="kb-items">{"".join(item_card(it, rows) for it in items)}</div>\n'
+           f'  <h2 class="sec">設計図（STL 無料）</h2>\n  <div class="kb-items">{"".join(item_card(it, rows) for it in items)}</div>\n'
            f'  <a class="more" href="/kobo/nfc-message/">かざすとメッセージが出るNFCタグを作る →</a>\n'
            f'  <h2 class="sec">これまでの実測（{e(MACHINE)}）</h2>\n'
            f'  <div class="kb-stats"><div><b>{s["n"]}</b><span>印刷した回数</span></div><div><b>{s["rate"]}</b><span>成功した割合</span></div>'
