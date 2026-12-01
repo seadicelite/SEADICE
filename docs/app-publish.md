@@ -38,7 +38,7 @@ SEADICEの売りは「研究結果（科学メディア）」で、アプリ・�
 # 新規公開・審査通過時の手順（CLAUDE.md から移した、2026-10-26）
 
 新しいアプリを `seadice.win` に公開する際は、以下を必ず対応すること。
-（`firebase.json` の rewrite 追加は不要。静的ディレクトリは index.html があれば自動で配信される。レガシー Flutter SPA パス（`toite`, `rakuraku`, `boueki-hub/*` 等）を新設する場合のみ rewrite が必要）
+（`firebase.json` の rewrite 追加は不要。静的ディレクトリは index.html があれば自動で配信される。レガシー Flutter SPA パス（`rakuraku`, `boueki-hub/*` 等）を新設する場合のみ rewrite が必要）
 
 ### 1. ファビコン・PWA アイコン
 

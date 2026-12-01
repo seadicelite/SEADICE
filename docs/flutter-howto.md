@@ -4,7 +4,7 @@
 
 ## 目次
 
-- 部品: [Claude API プロキシ](#claude-api-プロキシcloudflare-workers) / [AIアドバイスの4軸](#aiアドバイスの4軸) / [設定画面の部品](#設定画面の部品) / [Firestoreへのフィードバック送信](#firestoreへのフィードバック送信rest-apisdk不要) / [共有](#共有share_plus-11) / [能動的なレビュー依頼](#能動的なレビュー依頼) / [アップデート通知](#アップデート通知) / [起動画面](#起動画面flutter_native_splash) / [共通の動き](#共通の動き) / [キーボードを閉じる](#キーボードを閉じる) / [日本語フォント](#日本語フォント文字化け対策)
+- 部品: [Claude API プロキシ](#claude-api-プロキシcloudflare-workers) / [AIアドバイスの4軸](#aiアドバイスの4軸) / [設定画面の部品](#設定画面の部品) / [SNSのDMで改善案](#snsのdmで改善案を受け付ける) / [Firestoreへのフィードバック送信](#firestoreへのフィードバック送信rest-apisdk不要) / [共有](#共有share_plus-11) / [能動的なレビュー依頼](#能動的なレビュー依頼) / [アップデート通知](#アップデート通知) / [起動画面](#起動画面flutter_native_splash) / [共通の動き](#共通の動き) / [キーボードを閉じる](#キーボードを閉じる) / [日本語フォント](#日本語フォント文字化け対策)
 - Flutter Web: [ファビコン・PWA アイコン](#flutter-web-版のファビコンpwa-アイコン) / [キャッシュ設定](#デプロイ後の自動更新キャッシュ設定)
 - 申請: [スクリーンショットとApp Storeでの見え方](#スクリーンショットとapp-storeでの見え方の確認)
 - アプリの種類別: [通知で行動をうながすテーマの選び方](#通知で行動をうながすテーマの選び方) / [投稿のあるアプリ（SNS型）](#投稿のあるアプリsns型2026-10-24) / [問題集・クイズのアプリ](#問題集クイズのアプリ2026-10-25)
@@ -73,6 +73,150 @@ ListTile(
 )
 ```
 
+## SNSのDMで改善案を受け付ける
+
+**置く場所は2か所**（2026-11-30〜）: 設定画面の「不具合を報告する」カードのすぐ下と、`FeedbackFormPage` の送信ボタンの下。**Firestore への送信フォームはそのまま残し、DMは追加の窓口**（返事がほしい人・画像を送りたい人向け）。フォームの代わりにしない。DMの窓口は公式の Instagram と X だけ。押すとすぐDMの画面が開き、DMの中身はアプリ側に保存しない。
+
+- **文言は「要望を送る」だけ**（2026-12-01〜、ユーザー判断）: 見出し「InstagramやXで要望を送る」、一言「いつものSNSから、そのまま要望を送れます。ボタンを押すとDMが開きます。」、ボタンは「Instagramで送る」「Xで送る」。**「開発者とつながれます」「今日あったことでも気軽に話しかけて」のような、つながり・雑談を誘う書き方はしない**（窓口は要望を送る場所）。改修で古い文言が残っていたらこの文言に直す
+- **見た目はロゴつきの2ボタン**（2026-11-30〜、ユーザー判断「アイコンで見やすく・おしゃれに」）: 1枚のカードに見出しと一言、その下に横並びで同じ幅の2ボタン。ボタンの文字は `Flexible`＋`FittedBox(scaleDown)` で1行に収める（小さい画面で「Instagramで送る」がはみ出さないように）。Instagram はブランドのグラデーション、X は黒の面。どちらも白いロゴ＋白い太字。高さ52・角丸14。文字だけの `OutlinedButton` は使わない
+- ロゴは `font_awesome_flutter`（`FontAwesomeIcons.instagram` / `FontAwesomeIcons.xTwitter`）。ロゴの形・色は変えない（各社のブランド規定）。使うアイコンだけがビルドに入るので重くならない
+- Instagram: `https://ig.me/m/seadice_win`。最初の文を入れられないので、押したときに「【アプリ名】」をコピーして、貼るよう一言出す
+- X（@seadicewin、数字のID `2126487905984233473`）: `https://x.com/messages/compose?recipient_id=2126487905984233473&text=...` でDM画面を直接開き、最初の文も入れる
+- 両アカウントとも「フォローしていない人からのDM」を受け取れる設定にしておく（Instagram は「リクエスト」フォルダに入る）
+- 見本: 哲学系/tetsujin-friends（IJIN）の `SnsDmButtons`・`_SnsButton`
+
+```dart
+// pubspec: font_awesome_flutter: ^11.0.0
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+const _appName = 'アプリ名';
+const _igUser = 'seadice_win';
+const _xUserId = '2126487905984233473'; // @seadicewin の数字のID（変わらない）
+
+Future<void> _openExternal(String url) async {
+  try {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  } catch (_) {}
+}
+
+class SnsDmCard extends StatelessWidget {
+  const SnsDmCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const first = '【$_appName】改善案：';
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerHighest.withValues(alpha: .5),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: cs.outlineVariant),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Icon(Icons.forum_outlined, size: 18, color: cs.onSurfaceVariant),
+          const SizedBox(width: 8),
+          const Expanded(
+            child: Text('InstagramやXで要望を送る',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+          ),
+        ]),
+        const SizedBox(height: 4),
+        Text('いつものSNSから、そのまま要望を送れます。ボタンを押すとDMが開きます。',
+            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: SnsButton(
+              icon: FontAwesomeIcons.instagram,
+              label: 'Instagramで送る',
+              gradient: const LinearGradient(
+                colors: [Color(0xFFF58529), Color(0xFFDD2A7B),
+                         Color(0xFF8134AF), Color(0xFF515BD4)],
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+              ),
+              onTap: () async {
+                await Clipboard.setData(const ClipboardData(text: first));
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                    content: Text('アプリ名をコピーしました。DMに貼ってください'),
+                  ));
+                }
+                await _openExternal('https://ig.me/m/$_igUser');
+              },
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: SnsButton(
+              icon: FontAwesomeIcons.xTwitter,
+              label: 'Xで送る',
+              color: Colors.black,
+              onTap: () => _openExternal(
+                'https://x.com/messages/compose?recipient_id=$_xUserId'
+                '&text=${Uri.encodeComponent(first)}',
+              ),
+            ),
+          ),
+        ]),
+      ]),
+    );
+  }
+}
+
+// 地の色が明るくても暗くても読めるよう、白い文字＋ブランドの色の面にする
+class SnsButton extends StatelessWidget {
+  final FaIconData icon;
+  final String label;
+  final Gradient? gradient;
+  final Color? color;
+  final VoidCallback onTap;
+  const SnsButton({super.key, required this.icon, required this.label,
+      required this.onTap, this.gradient, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: '$label（DM）',
+      child: Material(
+        color: Colors.transparent,
+        child: Ink(
+          height: 52,
+          decoration: BoxDecoration(
+            gradient: gradient,
+            color: color,
+            borderRadius: BorderRadius.circular(14),
+            border: color != null
+                ? Border.all(color: Colors.white.withValues(alpha: .25))
+                : null,
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: onTap,
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              FaIcon(icon, size: 20, color: Colors.white),
+              const SizedBox(width: 8),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label, maxLines: 1, style: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.bold,
+                      color: Colors.white)),
+                ),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
 ## Firestoreへのフィードバック送信（REST API、SDK不要）
 
 Firebase SDK や `GoogleService-Info.plist` は不要。`http` パッケージだけで完結する。
@@ -120,7 +264,7 @@ catch のメッセージには `$e` を含める（固定文だと不具合報�
 
 ## 能動的なレビュー依頼
 
-`in_app_review` の `requestReview()`（ネイティブダイアログ）を、コア機能を3回完了した時点で、アプリの生涯で1回だけ呼ぶ。起動直後・機能未体験・不具合報告の直後には呼ばない。設定画面の「App Storeで評価する」ボタンも同じ `requestReview()` を呼んでよく（何度でも可、App Store へは遷移させない）、OSの頻度制限で出ないときは何も起きないだけでよい。
+`in_app_review` の `requestReview()`（ネイティブダイアログ）を、コア機能を3回完了した時点で、アプリの生涯で1回だけ呼ぶ。起動直後・機能未体験・不具合報告の直後には呼ばない。設定画面の「App Storeで評価する」ボタンからは `requestReview()` を呼ばず、`https://apps.apple.com/app/id{ID}?action=write-review` を開く（Apple の規定。ID が決まるまでボタンは隠す。[flutter-app.md](flutter-app.md) の「評価のお願い」が正、2026-11-13 に食い違いを直した）。
 
 ```dart
 Future<void> _maybeRequestReview() async {

@@ -19,10 +19,6 @@
         "destination": "/kao_type_diag/index.html"
       },
       {
-        "source": "/toite/**",
-        "destination": "/toite/index.html"
-      },
-      {
         "source": "/focus-dice/**",
         "destination": "/focus-dice/index.html"
       },

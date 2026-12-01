@@ -2,10 +2,28 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["S5SK25MHJG.win.seadice.minnanoloveletter"],
+        "appIDs": [
+          "S5SK25MHJG.win.seadice.minnanoloveletter"
+        ],
         "components": [
-          { "/": "/l/", "comment": "みんなのラブレターの招待リンク" },
-          { "/": "/l/*" }
+          {
+            "/": "/l/",
+            "comment": "みんなのラブレターの招待リンク"
+          },
+          {
+            "/": "/l/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "S5SK25MHJG.win.seadice.tetsujinFriends"
+        ],
+        "components": [
+          {
+            "/": "/ijin/t/*",
+            "comment": "IJIN の物（NFC）から偉人を開く"
+          }
         ]
       }
     ]

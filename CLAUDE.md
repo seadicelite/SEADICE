@@ -48,7 +48,7 @@ SEADICE（シーダイス）のリポジトリ。中身は **seadice.win の静�
 | ブラウザツール・診断を作る・直す | [docs/tools.md](docs/tools.md) |
 | ブログ・レビュー記事を書く | [docs/writing.md](docs/writing.md) |
 | App Store のスクリーンショット | [docs/mockup.md](docs/mockup.md) |
-| Flutterアプリを作る・改修する・申請する | [docs/flutter-app.md](docs/flutter-app.md)（最初に「アプリ開発の流れと役」） |
+| Flutterアプリを作る・改修する・申請する | [docs/flutter-app.md](docs/flutter-app.md)（最初に「アプリ開発の流れと役」）。リリース済みアプリは機能を1つ足すだけでも `/improve-app` の決まり（起動画面・SNSのDMボタンなど）を先に通す |
 | アプリをサイトに載せる・審査通過時の更新 | [docs/app-publish.md](docs/app-publish.md)（「〇〇審査通った」で読む。EVIDENCE追加は `/evidence {appId}`） |
 | メディア・サイト・アプリ全部に共通 | [docs/neuro.md](docs/neuro.md)（脳科学マーケティングの原則。確かさA・Bだけ使う） |
 | 社会の問題を調べる（事業データベース） | [docs/problems/README.md](docs/problems/README.md) |
@@ -93,7 +93,7 @@ python3 scripts/check_released_apps.py && python3 scripts/build_apps_page.py   #
 
 - **main は手元とクラウドの2か所から更新される**。作業前に `git pull`、手元でデプロイしたら必ず push する（しないと Actions のデプロイで本番が巻き戻る）。他の作業の未コミット変更があるときは自分の変更だけコミットし、きれいな worktree からデプロイする。IndexNow は push 後に Actions が自動で通知する
 - `firebase.json` の `public` は `"p"`。静的ディレクトリは `index.html` を置けば配信される（全体を `/index.html` に飛ばす rewrite はソフト404になるので入れない）
-- Flutter Web アプリ（`toite`, `rakuraku`, `boueki-hub/*` など）は各アプリ側で `flutter build web --release` して `p/該当ディレクトリ/` に置く。`canvaskit/` フォルダは消す
+- Flutter Web アプリ（`rakuraku`, `boueki-hub/*` など）は各アプリ側で `flutter build web --release` して `p/該当ディレクトリ/` に置く。`canvaskit/` フォルダは消す
 
 ## サイトの構成（seadice.win）
 

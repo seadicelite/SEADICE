@@ -33,7 +33,8 @@ def meta(md: str) -> dict:
     def find(*keys):
         for k in keys:
             m = re.search(rf"^\|\s*{k}[^|]*\|\s*(.+?)\s*\|", md, re.M) or re.search(
-                rf"^-\s*\*\*{k}[^*]*\*\*\s*[:：]\s*(.+)$", md, re.M)
+                rf"^-\s*\*\*{k}[^*]*\*\*\s*[:：]\s*(.+)$", md, re.M) or re.search(
+                rf"^-\s*{k}[^:：\n]*[:：]\s*(.+)$", md, re.M)  # 太字なしの「- 項目: 値」（怪しい人チェック）
             if m:
                 return m.group(1).strip()
         return ""
@@ -155,7 +156,8 @@ def main():
     # 「## サブタイトル（30字まで）」の次の行に値だけを書く形にも対応する（通知de人生改善 1.1.0 で読めなかった）
     for key, head in (("subtitle", "サブタイトル"), ("name", "アプリ名")):
         if not m[key]:
-            v = re.search(rf"^##\s*{head}[^\n]*\n\s*([^\n#|\-][^\n]*)$", md, re.M)
+            # 値をコードブロック（```）で囲んだ形も読む（本音診断 1.1.0 で「```」を値と読んだ）
+            v = re.search(rf"^##\s*{head}[^\n]*\n\s*(?:```[^\n]*\n)?\s*([^\n#|\-`][^\n]*)$", md, re.M)
             m[key] = v.group(1).strip() if v else m[key]
     draft = app / "APPSTORE_DRAFT.md"
     if draft.exists():

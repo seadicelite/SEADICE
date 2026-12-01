@@ -7,6 +7,9 @@ flutter_native_splash を書き換えて（真ん中の image は外す）`dart 
 
   python3 scripts/apply_app_splash.py /path/to/app ...
   python3 scripts/apply_app_splash.py --color "#0A1628" /path/to/app   # 地の色を指定
+  python3 scripts/apply_app_splash.py --check /path/to/app ...          # 今のマークか確かめるだけ（古ければ終了コード1）
+
+ロゴを替えたら design/app-splash/branding.png を差し替えるだけでよい。--check が古いアプリを見つける。
 """
 import re, shutil, subprocess, sys
 from pathlib import Path
@@ -63,8 +66,29 @@ def apply(app, color=None):
     return f"ok {color}"
 
 
+def check(app):
+    """起動画面が今のマーク（design/app-splash/branding.png と同じ中身）か。ok なら None、古ければ理由"""
+    copy = app / "assets/splash/branding.png"
+    if not copy.exists():
+        return "起動画面を当てていない（assets/splash/branding.png がない）"
+    if copy.read_bytes() != BRANDING.read_bytes():
+        return "マークが古い（design/app-splash/branding.png と違う）"
+    if not list((app / "ios/Runner/Assets.xcassets/BrandingImage.imageset").glob("*.png")):
+        return "iOS の BrandingImage がない（生成されていない）"
+    return None
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args[:1] == ["--check"]:
+        bad = 0
+        for a in args[1:]:
+            why = check(Path(a).resolve())
+            bad += bool(why)
+            print(("NG " + why) if why else "ok", a)
+        if bad:
+            print("→ python3 scripts/apply_app_splash.py <アプリのフォルダ> で当てる")
+        sys.exit(1 if bad else 0)
     color = None
     if args[:1] == ["--color"]:
         color, args = args[1].upper(), args[2:]

@@ -57,3 +57,5 @@ kobo/designs/out/**/*.stl
 kobo/designs/out/**/*.3mf
 kobo/designs/out/*.stl
 kobo/designs/out/*.3mf
+# 個人のLINE QR（公開しない）
+kobo/designs/out/qr-line*

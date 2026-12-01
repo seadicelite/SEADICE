@@ -2,12 +2,25 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /feedback/{doc} {
-      allow create: if request.resource.data.message is string
+      // 決まった項目だけ。ticket は「返事が届く窓口」の受付番号（端末で作る乱数、docs/flutter-howto.md）
+      allow create: if request.resource.data.keys().hasOnly(['message', 'source', 'ticket'])
+                    && request.resource.data.message is string
                     && request.resource.data.message.size() > 0
                     && request.resource.data.message.size() <= 200
                     && request.resource.data.source is string
-                    && request.resource.data.source.size() <= 100;
+                    && request.resource.data.source.size() <= 100
+                    && (!('ticket' in request.resource.data)
+                        || (request.resource.data.ticket is string
+                            && request.resource.data.ticket.size() >= 40
+                            && request.resource.data.ticket.size() <= 64));
       allow read, update, delete: if false;
+    }
+
+    // 運営者からの返事。書くのは手元の scripts/feedback_inbox.py（IAM）だけ。
+    // 受付番号を知る端末だけが1件ずつ読める（一覧は禁止）
+    match /replies/{ticket} {
+      allow get: if true;
+      allow list, create, update, delete: if false;
     }
 
     match /book_quiz_decks/{doc} {
