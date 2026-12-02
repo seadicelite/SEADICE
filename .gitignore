@@ -59,3 +59,6 @@ kobo/designs/out/*.stl
 kobo/designs/out/*.3mf
 # 個人のLINE QR（公開しない）
 kobo/designs/out/qr-line*
+# 私用の名刺（名前・電話・LINE。公開しない）
+kobo/designs/private_card.json
+kobo/designs/out/private-card*

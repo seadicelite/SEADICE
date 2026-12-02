@@ -4,7 +4,7 @@
         ~/.venv-kobo/bin/python kobo/designs/ijin_light.py --all
 - 肖像はアプリの assets/portraits/{id}.jpg、名前と時代は lib/main.dart から読む
 - 板は厚いほど暗く写る。白の PLA 1色。立てたまま印刷（書き出しの向きのまま）、中身100%
-- 台は1つで全員に共通。高さ POCKET_TOP の層の後に一時停止して NFC シールを貼る。シールには https://seadice.win/ijin/t/{id}（かざすとアプリでその偉人のチャットが開く。アプリがなければ案内ページ→App Store）
+- 台は1つで全員に共通。途中で止めない。刷り上がったら台の裏のくぼみに NFC シールを貼る。シールには https://seadice.win/ijin/t/{id}（かざすとアプリでその偉人のチャットが開く。アプリがなければ案内ページ→App Store）
 - 名言は入れない（出典を確かめにくく、言い過ぎになるため）。名前と時代だけ
 """
 import re
@@ -20,6 +20,8 @@ from common import OUT, export, nfc_pocket, preview, rounded_rect, tap_icon
 
 APP = Path.home() / "Developer/哲学系/tetsujin-friends"
 MINCHO = "/System/Library/Fonts/ヒラギノ明朝 ProN.ttc"
+MINCHO_BOLD = 2       # ttc の中の太さ: 0=W3（細い）, 2=W6（太い）
+NAME_STROKE = 2       # 名前のふちどり（画素・1画素=0.125mm）。さらに太くするなら 3
 URL = "https://seadice.win/ijin/t/{}"  # 偉人の id。scripts/build_ijin_tags.py のページと IJIN アプリの Universal Link
 
 PX = 0.125            # 1画素の大きさ mm（ノズル0.4mmの約3分の1）
@@ -36,7 +38,7 @@ SLOT = FRAME_T + 0.4
 BASE_W, BASE_D, BASE_H = 80.0, 34.0, 10.0
 SLOT_DEPTH = 4.5
 TAG_D = 25.0
-POCKET_BOTTOM, POCKET_TOP = 1.2, 2.2
+POCKET_BOTTOM, POCKET_TOP = 0.0, 0.6   # 0 = 裏に開いたくぼみ（一時停止なし・刷った後に貼る）。中に閉じこめるなら元の 1.2, 2.2 で一時停止
 
 
 def people():
@@ -57,9 +59,9 @@ def picture(pid, name, era):
     canvas = Image.new("L", (n, n + band_px), 255)
     canvas.paste(face, (0, 0))
     d = ImageDraw.Draw(canvas)
-    big = ImageFont.truetype(MINCHO, round(6.2 / PX))
-    small = ImageFont.truetype(MINCHO, round(3.0 / PX))
-    d.text((n / 2, n + band_px * 0.40), name, font=big, fill=0, anchor="mm")
+    big = ImageFont.truetype(MINCHO, round(6.2 / PX), index=MINCHO_BOLD)
+    small = ImageFont.truetype(MINCHO, round(3.0 / PX), index=MINCHO_BOLD)
+    d.text((n / 2, n + band_px * 0.40), name, font=big, fill=0, anchor="mm", stroke_width=NAME_STROKE, stroke_fill=0)
     d.text((n / 2, n + band_px * 0.82), era.replace(" – ", "–"), font=small, fill=60, anchor="mm")
     a = np.asarray(canvas, dtype=float) / 255.0
     return a[:, ::-1]  # 平らな面を前にするので左右を返す
@@ -130,7 +132,7 @@ def main(ids):
         glow(picture(pid, name, era), pid)
     s = export("ijin-light-stand", {"base": stand()})
     preview("ijin-light-stand", s, elev=35, azim=-60)
-    print(f"台の一時停止: 高さ {POCKET_TOP:.1f}mm（{round(POCKET_TOP / 0.2)}層目）を印刷し終えたところ。シール: " + ", ".join(URL.format(i) for i in ids))
+    print(("台は一時停止なし（刷った後に裏へ貼る）" if POCKET_BOTTOM == 0 else f"台の一時停止: 高さ {POCKET_TOP:.1f}mm（{round(POCKET_TOP / 0.2)}層目）を印刷し終えたところ") + "。シール: " + ", ".join(URL.format(i) for i in ids))
 
 
 if __name__ == "__main__":
