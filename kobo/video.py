@@ -128,8 +128,7 @@ def make(src, name, slug, oneline):
 
     speed = round(dur / (long_sec - 2))
     kobo = "https://seadice.win/kobo/"
-    desc = "\n".join(filter(None, [
-        oneline,
+    desc = "\n".join(([oneline] if oneline else []) + [
         f"Bambu Lab A1 mini で {minutes}分かかった印刷を、{speed}倍の早送りにしました。",
         "",
         "設計と STL は SEADICE 工房で公開しています。",
@@ -137,7 +136,7 @@ def make(src, name, slug, oneline):
         "",
         "SEADICE（シーダイス）は、個人でアプリとサイトを作っているスタジオです。",
         "https://seadice.win/",
-    ]))
+    ])
     tags = ["3Dプリンター", "3Dプリント", "Bambu Lab", "A1 mini", "タイムラプス", "SEADICE", name]
     meta = {
         "long": {"file": "long.mp4", "title": f"{name}を3Dプリンターで刷る（{minutes}分を{out_min}分で）| SEADICE 工房",
