@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NFCメッセージのURLを作る | SEADICE 工房</title>
+<title>NFCメッセージのURLを作る | SEADICE CRAFT</title>
 <meta name="description" content="NFCタグにかざすと「ありがとう」などのメッセージが出るURLを作る道具。文字はURLの中だけにあり、SEADICE のサーバーには送られません。登録なし・無料。">
 <link rel="canonical" href="https://seadice.win/kobo/nfc-message/">
-<meta property="og:title" content="NFCメッセージのURLを作る | SEADICE 工房">
+<meta property="og:title" content="NFCメッセージのURLを作る | SEADICE CRAFT">
 <meta property="og:description" content="NFCタグにかざすと「ありがとう」などのメッセージが出るURLを作る道具。文字はURLの中だけにあり、SEADICE のサーバーには送られません。登録なし・無料。">
 <meta property="og:url" content="https://seadice.win/kobo/nfc-message/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="/favicon.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "NFCメッセージのURLを作る", "url": "https://seadice.win/kobo/nfc-message/", "description": "NFCタグにかざすと「ありがとう」などのメッセージが出るURLを作る道具。文字はURLの中だけにあり、SEADICE のサーバーには送られません。登録なし・無料。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "@id": "https://seadice.win/#organization", "name": "SEADICE", "url": "https://seadice.win/"}, "inLanguage": "ja"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SEADICE", "item": "https://seadice.win/"}, {"@type": "ListItem", "position": 2, "name": "SEADICE 工房", "item": "https://seadice.win/kobo/"}, {"@type": "ListItem", "position": 3, "name": "NFCメッセージ", "item": "https://seadice.win/kobo/nfc-message/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "NFCメッセージのURLを作る", "url": "https://seadice.win/kobo/nfc-message/", "description": "NFCタグにかざすと「ありがとう」などのメッセージが出るURLを作る道具。文字はURLの中だけにあり、SEADICE のサーバーには送られません。登録なし・無料。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": {"@type": "Organization", "@id": "https://seadice.win/#organization", "name": "SEADICE", "url": "https://seadice.win/"}, "inLanguage": "ja"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SEADICE", "item": "https://seadice.win/"}, {"@type": "ListItem", "position": 2, "name": "SEADICE CRAFT", "item": "https://seadice.win/kobo/"}, {"@type": "ListItem", "position": 3, "name": "NFCメッセージ", "item": "https://seadice.win/kobo/nfc-message/"}]}]}</script>
 <style>*{box-sizing:border-box;margin:0;padding:0}body{background:#05050C;color:#e2e8f0;font-family:-apple-system,'Helvetica Neue','Hiragino Sans',sans-serif;line-height:1.8}
 nav{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 var(--sd-g,16px);border-bottom:1px solid #1a1a2e}
 nav a{color:#7c8aa0;text-decoration:none;font-size:13px}nav .nav-logo{font-weight:800;letter-spacing:.15em;font-size:15px}
@@ -62,10 +62,10 @@ footer{border-top:1px solid #1a1a2e;padding:24px;text-align:center;font-size:12p
 <body class="t-use">
 <nav>
   <a href="/" class="nav-logo">SEADICE</a>
-  <a href="/kobo/">SEADICE 工房</a>
+  <a href="/kobo/">SEADICE CRAFT</a>
 </nav>
 <main>
-  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / NFCメッセージ</p>
+  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / NFCメッセージ</p>
   <h1>かざすとメッセージが出るNFCタグ</h1>
   <p class="lead">言葉を入れると、NFCタグに書き込むURLができます。</p>
 <div class="sd-tool"><label for="t">かざした人に見せたい言葉</label><textarea id="t" maxlength="300" placeholder="いつもありがとう"></textarea><output id="o" aria-live="polite"></output><button type="button" id="c">URLをコピー</button><ul class="fit" id="fit" aria-label="タグに入るか"></ul></div>
@@ -80,6 +80,6 @@ function enc(s){var u=new TextEncoder().encode(s),x='';for(var i=0;i<u.length;i+
 function up(){var s=t.value.trim();if(!s){o.textContent='';f.innerHTML='';return;}var url=base+enc(s);o.textContent='https://'+url;
 var n=new TextEncoder().encode(url).length;f.innerHTML=cap.map(function(c){var ok=n<=c[1];return '<li><span>'+c[0]+'</span><span class="'+(ok?'ok':'ng')+'">'+(ok?'入る':'入らない')+'（'+n+'/'+c[1]+'）</span></li>';}).join('');}
 t.addEventListener('input',up);b.addEventListener('click',function(){if(!o.textContent)return;navigator.clipboard.writeText(o.textContent).then(function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='URLをコピー';},1500);});});up();})();
-</script><footer><p><a href="/kobo/">工房</a> | <a href="/kobo/data/">実測の表</a> | <a href="/kobo/nfc-message/">NFCメッセージ</a> | <a href="/about/">運営者情報</a> | <a href="/promise/">七ヶ条</a> | &copy; SEADICE</p></footer>
+</script><footer><p><a href="/kobo/">SEADICE CRAFT</a> | <a href="/kobo/data/">実測の表</a> | <a href="/kobo/nfc-message/">NFCメッセージ</a> | <a href="/about/">運営者情報</a> | <a href="/promise/">七ヶ条</a> | &copy; SEADICE</p></footer>
 <script id="sd-motion">(function(){if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var Q='.sd-stats li,.sd-bars li,.sd-icards li,.sd-lines li,.sd-ba,.card,.app,.feature,.faq-item,.sd-draw,.body>h2';var vh=innerHeight,els=[].slice.call(document.querySelectorAll(Q)).filter(function(e){return e.getBoundingClientRect().top>vh});if(!els.length)return;document.documentElement.classList.add('sd-m');var count=function(b){var m=/^([\d,]+)$/.exec(b.textContent.trim());if(!m)return;var to=+m[1].replace(/,/g,''),comma=m[1].indexOf(',')>=0,t0=0;if(to<10)return;var f=function(t){t0=t0||t;var p=Math.min((t-t0)/900,1),v=Math.round(to*(1-Math.pow(1-p,3)));b.textContent=comma?v.toLocaleString('en-US'):v;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('sd-in');io.unobserve(el);if(el.closest('.sd-stats'))el.querySelectorAll('b').forEach(count);})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){var s=e.parentNode,i=0;if(s)for(var c=s.firstElementChild;c&&c!==e;c=c.nextElementSibling)if(c.matches(Q))i++;e.style.setProperty('--i',Math.min(i,6));e.classList.add('sd-r');io.observe(e);});})();</script></body>
 </html>

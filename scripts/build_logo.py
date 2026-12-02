@@ -76,12 +76,13 @@ def build(font):
         _, tw = text_path(font, cap, 0, 0)
         w = max(240, tw)
         d, _ = text_path(font, cap, (w - tw) / 2, 240 + 56 + cap)
-        files[f"seadice-logo-stacked{suffix}.svg"] = svg(w, 240 + 56 + cap,
+        files[f"seadice-logo-stacked{suffix}.svg"] = svg(w, 240 + 56 + cap + 4,  # S・C の丸みが下に出る分 +4
+           
             mark((w - 240) / 2, 0, up_c, low_c) + f'<path fill="{text_c}" d="{d}"/>')
         # 文字だけ（マークと並べられない細長い場所用）
         cap = 96
-        d, tw = text_path(font, cap, 0, cap)
-        files[f"seadice-wordmark{suffix}.svg"] = svg(tw, cap, f'<path fill="{text_c}" d="{d}"/>')
+        d, tw = text_path(font, cap, 0, cap + 3)  # 丸みが上下に出る分 3 ずつ
+        files[f"seadice-wordmark{suffix}.svg"] = svg(tw, cap + 6, f'<path fill="{text_c}" d="{d}"/>')
     return files
 
 

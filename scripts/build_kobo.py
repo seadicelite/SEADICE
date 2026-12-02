@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SEADICE 工房（seadice.win/kobo/）を kobo/posts.json から作る。
+"""SEADICE CRAFT（3Dプリントの工房、seadice.win/kobo/）を kobo/posts.json から作る。
 
 使い方: python3 scripts/build_kobo.py
 - 記事を足すときは kobo/posts.json の先頭に1件足して実行する
@@ -19,7 +19,7 @@ ITEMS = ROOT / "kobo/items.json"
 DESIGNS = ROOT / "kobo/designs/out"
 OUT = ROOT / "p/kobo"
 URL = "https://seadice.win/kobo/"
-NAME = "SEADICE 工房"
+NAME = "SEADICE CRAFT"
 TAGLINE = "作って、測って、書く。"
 LEAD = "3Dプリンターとアプリで物を作る、SEADICE の開発ブログ。印刷のたびに、時間・グラム・素材代と失敗をそのまま残します。"
 MACHINE = "Bambu Lab A1 mini Combo"
@@ -89,7 +89,7 @@ def head(title, desc, url, ld, typ="article"):
 
 
 NAV = f'<nav>\n  <a href="/" class="nav-logo">SEADICE</a>\n  <a href="/kobo/">{NAME}</a>\n</nav>\n'
-FOOT = ('<footer><p><a href="/kobo/">工房</a> | <a href="/kobo/data/">実測の表</a> | <a href="/kobo/nfc-message/">NFCメッセージ</a> | '
+FOOT = ('<footer><p><a href="/kobo/">SEADICE CRAFT</a> | <a href="/kobo/data/">実測の表</a> | <a href="/kobo/nfc-message/">NFCメッセージ</a> | '
         '<a href="/about/">運営者情報</a> | <a href="/promise/">七ヶ条</a> | &copy; SEADICE</p></footer>\n</body>\n</html>\n')
 
 
@@ -172,10 +172,10 @@ def build_post(p):
         src = '<h2>出典</h2><ul class="src">' + "".join(
             f'<li><a href="{e(s["url"], quote=True)}" rel="noopener">{e(s["title"])}</a>（{e(s.get("checked", p["date"]))}確認）</li>' for s in p["sources"]) + "</ul>"
     body = (head(f"{p['title']} | {NAME}", p["summary"], url, ld) + '<body>\n' + NAV +
-            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / {e(p["title"])}</p>\n'
+            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / {e(p["title"])}</p>\n'
             f'  <span class="tag">{e(p.get("tag", "開発"))}</span>\n  <h1>{e(p["title"])}</h1>\n'
             f'  <p class="meta"><time datetime="{p["date"]}">{p["date"]}</time> · SEADICE</p>\n'
-            f'  <div class="body">\n{p["body"]}\n{data_block(p)}\n{src}\n    <a class="back" href="/kobo/">← 工房の記事一覧へ</a>\n  </div>\n</article>\n' + FOOT)
+            f'  <div class="body">\n{p["body"]}\n{data_block(p)}\n{src}\n    <a class="back" href="/kobo/">← SEADICE CRAFT の記事一覧へ</a>\n  </div>\n</article>\n' + FOOT)
     return write(OUT / p["slug"] / "index.html", body)
 
 
@@ -225,7 +225,7 @@ def buy_box(it):
 def build_shop(items):
     """お買い物について（支払い・配送・返品・表示）。出品している物があるときだけリンクする。"""
     url = f"{URL}shop/"
-    desc = "SEADICE 工房で作った物の買い方。支払いと配送は匿名配送のある外部の店で行い、SEADICE は住所や支払いの情報を受け取りません。返品・不良品の扱いも書いています。"
+    desc = "SEADICE CRAFT で作った物の買い方。支払いと配送は匿名配送のある外部の店で行い、SEADICE は住所や支払いの情報を受け取りません。返品・不良品の扱いも書いています。"
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "お買い物について", "url": url, "description": desc, "publisher": PUB},
                                                         crumbs((NAME, URL), ("お買い物について", url))]}
     rows = [("支払い", "出品先の店（メルカリShops など）で行います。SEADICE はカード番号などを受け取りません。"),
@@ -237,8 +237,8 @@ def build_shop(items):
             ("事業者の表示", "特定商取引法にもとづく表示は、出品先の店のページに載せています。")]
     tbl = '<div class="tbl"><table><tbody>' + "".join(f"<tr><th>{e(a)}</th><td style=\"white-space:normal\">{e(b)}</td></tr>" for a, b in rows) + "</tbody></table></div>"
     body = (head(f"お買い物について | {NAME}", desc, url, ld, "website") + "<body>\n" + NAV +
-            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / お買い物について</p>\n  <h1>お買い物について</h1>\n'
-            f'  <div class="body">\n{tbl}\n<p>売り方の約束は <a href="/promise/">七ヶ条</a> に書いています。</p>\n    <a class="back" href="/kobo/">← 工房へ</a>\n  </div>\n</article>\n' + FOOT)
+            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / お買い物について</p>\n  <h1>お買い物について</h1>\n'
+            f'  <div class="body">\n{tbl}\n<p>売り方の約束は <a href="/promise/">七ヶ条</a> に書いています。</p>\n    <a class="back" href="/kobo/">← SEADICE CRAFT へ</a>\n  </div>\n</article>\n' + FOOT)
     return write(OUT / "shop" / "index.html", body)
 
 
@@ -281,12 +281,12 @@ def build_item(it, posts, rows):
     rel = [p for p in posts if any(r.get("item") == it["id"] for r in p.get("prints", []))]
     rel_html = ('<h2>この物の記事</h2><div class="kb-list">' + "".join(card(p) for p in rel) + "</div>") if rel else ""
     body = (head(f"{it['name']}（STL無料） | {NAME}", desc, url, ld) + "<body>\n" + NAV +
-            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / {e(it["name"])}</p>\n'
+            f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / {e(it["name"])}</p>\n'
             f'  <span class="tag">設計図</span>{status}\n  <h1>{e(it["name"])}</h1>\n  <p class="lead">{e(it["oneline"])}</p>\n'
             f'  <div class="body">\n<img class="fig" src="/kobo/img/{it["id"]}.webp" width="480" height="480" alt="{e(it["name"], quote=True)}の設計図">\n'
             f'{buy}{spec}\n{gal}{data}'
             f'<h2>印刷のこつ</h2>\n{tips}\n{"<h2>実測</h2>" + chr(10) + meas + chr(10) if meas else ""}{cred}{rel_html}\n'
-            f'    <a class="back" href="/kobo/">← 工房へ</a>\n  </div>\n</article>\n' + FOOT)
+            f'    <a class="back" href="/kobo/">← SEADICE CRAFT へ</a>\n  </div>\n</article>\n' + FOOT)
     return write(OUT / "mono" / it["id"] / "index.html", body)
 
 
@@ -322,7 +322,7 @@ def build_tools():
             '<output id="o" aria-live="polite"></output><button type="button" id="c">URLをコピー</button>'
             '<ul class="fit" id="fit" aria-label="タグに入るか"></ul></div>')
     body = (head(f"NFCメッセージのURLを作る | {NAME}", desc, url, ld, "website") + "<body>\n" + NAV +
-            f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / NFCメッセージ</p>\n'
+            f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / NFCメッセージ</p>\n'
             f'  <h1>かざすとメッセージが出るNFCタグ</h1>\n  <p class="lead">言葉を入れると、NFCタグに書き込むURLができます。</p>\n{tool}\n'
             '  <div class="body">\n<h2>使い方</h2><ol><li>上に言葉を入れて、URLをコピーする</li><li>NFCタグに書き込めるアプリで「URL」として書き込む（iPhone の標準機能だけでは書き込めません）</li>'
             '<li>かざすと、そのURLが開いて言葉が大きく出る</li></ol>'
@@ -336,7 +336,7 @@ def build_tools():
     show = (head(f"メッセージ | {NAME}", "NFCタグから開くメッセージのページ。", murl, {"@context": "https://schema.org", "@type": "WebPage", "name": "メッセージ", "url": murl}, "website")
             .replace("<style>", '<meta name="robots" content="noindex">\n<style>', 1) + "<body>\n" + NAV +
             '<article>\n  <p class="msg" id="m" hidden></p>\n  <p class="empty" id="none">メッセージが入っていません。NFCタグに書き込んだURLから開くと、ここに言葉が出ます。</p>\n'
-            '  <p class="lead">このタグは <a href="/kobo/">SEADICE 工房</a> で作りました。言葉はURLの中だけにあり、どこにも送られていません。</p>\n'
+            '  <p class="lead">このタグは <a href="/kobo/">SEADICE CRAFT</a> で作りました。言葉はURLの中だけにあり、どこにも送られていません。</p>\n'
             '  <p><a class="more" href="/kobo/nfc-message/">自分でも作る →</a></p>\n</article>\n' + SHOW_JS + FOOT)
     made.append(("read", write(OUT / "m" / "index.html", show)))
     return made
@@ -364,7 +364,7 @@ def build_index(posts, rows, items):
     rules_html = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[i]}</svg>{t}</li>' for i, t in rules)
     lst = "".join(card(p) for p in posts) or '<p class="empty">最初の記事を準備中です。</p>'
     out = (head(f"{NAME} | 3Dプリンターとアプリの開発ブログ", LEAD, URL, ld, "website") + '<body>\n' + NAV +
-           f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / 工房</p>\n  <h1>{NAME}</h1>\n  <p class="lead">{TAGLINE} {LEAD}</p>\n'
+           f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / SEADICE CRAFT</p>\n  <h1>{NAME}</h1>\n  <p class="lead">{TAGLINE} {LEAD}</p>\n'
            f'  <ul class="kb-rules">{rules_html}</ul>\n'
            f'  <h2 class="sec">設計図（STL 無料）</h2>\n  <div class="kb-items">{"".join(item_card(it, rows) for it in items)}</div>\n'
            f'  <a class="more" href="/kobo/nfc-message/">かざすとメッセージが出るNFCタグを作る →</a>\n'
@@ -399,10 +399,10 @@ def build_data(posts, rows):
         table = '<p class="empty">印刷した記録が、ここに1行ずつ増えていきます。</p>'
     desc = f"{MACHINE} で印刷した1回ごとの時間・重さ・素材代・成功か失敗かの表。1台で測った記録で、失敗も消さずに残しています。"
     out = (head(f"3Dプリントの実測の表 | {NAME}", desc, url, ld, "website") + '<body>\n' + NAV +
-           f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">工房</a> / 実測の表</p>\n  <h1>3Dプリントの実測の表</h1>\n'
+           f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / 実測の表</p>\n  <h1>3Dプリントの実測の表</h1>\n'
            f'  <p class="meta">{e(MACHINE)} · ノズル0.4mm · 更新 {upd or "—"}</p>\n  <div class="body">\n'
            f'<p>印刷した1回ごとの記録です。1台・1人で測った数字なので、他の機械や設定では変わります。素材代は、使ったグラム数×買った値段で計算しています。</p>\n'
-           f'{table}\n    <a class="back" href="/kobo/">← 工房へ</a>\n  </div>\n</article>\n' + FOOT)
+           f'{table}\n    <a class="back" href="/kobo/">← SEADICE CRAFT へ</a>\n  </div>\n</article>\n' + FOOT)
     return write(OUT / "data" / "index.html", out)
 
 

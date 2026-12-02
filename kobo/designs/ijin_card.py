@@ -12,13 +12,13 @@ import unicodedata
 
 import numpy as np
 from manifold3d import Manifold
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from common import OUT, export, rounded_rect
 from ijin_light import APP, MINCHO, PX, heightfield
 
-SERIF = "/System/Library/Fonts/Optima.ttc"   # 太字（index=1）。Didot は細い線が0.4mmノズルで消える
-GOTHIC = "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"
+SERIF = "/System/Library/Fonts/Optima.ttc"   # ExtraBlack（index=4）。Bold でも細い所が4割0.6mm未満で欠けた
+GOTHIC = "/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc"   # W6 は線がほぼ全部0.6mm未満だった
 
 CW, CH = 55.0, 91.0
 T_LO, T_HI, T_BG = 0.6, 1.6, 0.8
@@ -40,9 +40,14 @@ def people():
 SHORT_LATIN = {"davinci": "da Vinci", "marcus": "Aurelius"}
 
 
+ENGLISH = {"socrates", "plato", "aristotle", "epictetus", "epicurus"}   # ギリシャ語読みでなく英語のつづり
+NAME_MM, NAME_SP, NAME_W = 4.6, 0.35, 41.5   # 名前は全員同じ大きさ（ExtraBlack は幅が広い）。内枠との余白2.7mm以上
+
+
 def short_latin(pid, latin):
-    """欧文は姓だけ（大きく出すため）。"""
-    return SHORT_LATIN.get(pid, latin.split()[-1])
+    """欧文は姓だけ。アクセント記号は外す（PLÁTON → PLATO）。"""
+    t = pid.capitalize() if pid in ENGLISH else SHORT_LATIN.get(pid, latin.split()[-1])
+    return "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
 
 
 def short_name(name):
@@ -55,7 +60,7 @@ def p(v):
 
 
 def font(path, size_mm):
-    return ImageFont.truetype(path, round(p(size_mm)), index=1 if path == SERIF else 0)
+    return ImageFont.truetype(path, round(p(size_mm)), index=4 if path == SERIF else 0)
 
 
 def fit(draw, text, path, size_mm, max_w, spacing=0.0):
@@ -100,7 +105,9 @@ def picture(no, total, pid, name, latin, era):
     d.rounded_rectangle([p(2.0), p(2.0), W - p(2.0), H - p(2.0)], radius=p(2.0), outline=0, width=lw)
     d.rounded_rectangle([p(3.4), p(3.4), W - p(3.4), H - p(3.4)], radius=p(1.2), outline=0, width=lw)
     # 上の段: 番号と IJIN
-    top = font(SERIF, 4.8)   # 小さい文字は印刷でつぶれるので 3.2mm 未満の文字は置かない
+    lat = Image.new("L", (W, H), 255)   # 名前のローマ字は別の層に書いて、あとで線を太らせる（番号は穴がつぶれるので太らせない）
+    ld = ImageDraw.Draw(lat)
+    top = font(SERIF, 4.4)   # 小さい文字は印刷でつぶれるので 3.2mm 未満の文字は置かない
     d.text((p(WX0 - 1.0), p(7.0)), f"No.{no:02d}", font=top, fill=0, anchor="lm")
     d.text((p(WX1 + 1.0), p(7.0)), "IJIN", font=top, fill=0, anchor="rm")
     # 肖像（アーチの中）
@@ -122,10 +129,16 @@ def picture(no, total, pid, name, latin, era):
     if NAME_STYLE == "kana":   # 日本語の名前だけを大きく1行
         d.text((cx, p(77.0)), jp, font=fit(d, jp, GOTHIC, 6.5, WX1 - WX0 + 2), fill=0, anchor="mm")
     else:                      # 欧文（姓）＋日本語
-        up = unicodedata.normalize("NFC", unicodedata.normalize("NFD", short_latin(pid, latin).upper()).replace("\u0304", ""))
-        spaced(d, cx, p(70.8), up, fit(d, up, SERIF, 7.0, WX1 - WX0 + 4, 0.5), 0.5)
-        d.text((cx, p(80.6)), jp, font=fit(d, jp, GOTHIC, 4.2, WX1 - WX0), fill=0, anchor="mm")
+        up = short_latin(pid, latin).upper()
+        f = font(SERIF, NAME_MM)
+        sp = NAME_SP   # 長い名前は字間だけ詰める（大きさはそろえたまま）
+        while sp > 0 and d.textlength(up, font=f) * PX + sp * (len(up) - 1) > NAME_W:
+            sp = round(sp - 0.05, 2)
+        spaced(ld, cx, p(70.4), up, f, sp)
+        d.text((cx, p(79.8)), jp, font=fit(d, jp, GOTHIC, 5.2, NAME_W), fill=0, anchor="mm")   # W8・5.2mm（長い名前だけ縮む）
 
+    # ローマ字の線を片側1画素（0.125mm）太らせる。0.45mm未満の細い所が約4割→約1%
+    ink = ImageChops.darker(ink, lat.filter(ImageFilter.MinFilter(3)))
     z = T_BG + (1.0 - np.asarray(ink, float) / 255.0) * (T_HI - T_BG)
     fz = np.full((H, W), T_BG)
     fz[round(p(WY0)):round(p(WY0)) + size[1], round(p(WX0)):round(p(WX0)) + size[0]] = \

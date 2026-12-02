@@ -5,7 +5,7 @@
 
 アイコンの画像を色ごとに分けて、表の0.6mmに埋め込む。土台の色は地の色、ほかの色は PRESETS で決める。
 名前を省くと全部作る。新しいアプリは PRESETS に1つ足す（画像・色分けの決まり・URL）。
-印刷: 表を上に。高さ POCKET_TOP の層の後に一時停止してシールを貼る。
+印刷: 表を上に。途中で止めない。刷り上がったら裏のくぼみにシールを貼る。
 """
 import sys
 from pathlib import Path
@@ -40,7 +40,7 @@ W = 56.0                 # 一辺
 R = W * 0.2237           # 角の丸み（iPhone のアイコンに近い比）
 H = 4.0
 TAG_D = 25.0
-POCKET_BOTTOM, POCKET_TOP = 1.0, 2.0
+POCKET_BOTTOM, POCKET_TOP = 0.0, 0.6   # 0 = 裏に開いたくぼみ（一時停止なし・刷った後に貼る）。中に閉じこめるなら元の 1.0, 2.0 で一時停止
 INLAY = 0.6
 MIN = 0.45               # これより細い線・点は消す（ノズル0.4mm）
 PX = 512
@@ -155,7 +155,7 @@ def to_cs(mask):
 
 
 COASTER_D, COASTER_H, CHAMFER = 95.0, 3.0, 0.6
-COASTER_POCKET = (0.6, 1.2)   # シールのくぼみ（底・上）。上の層の後で一時停止
+COASTER_POCKET = (0.0, 0.6)   # シールのくぼみ（底・上）。0 = 裏に開く（一時停止なし）。閉じこめるなら (0.6, 1.2)
 RING_IN, RING_W = 4.0, 1.2   # 縁の輪（外から4mm内側・幅1.2mm）
 LIP_W, LIP_H = 2.4, 2.0      # 一番外側の高い縁（幅・表から上の高さ）。水滴を受ける。0で平ら
 
@@ -227,4 +227,5 @@ if __name__ == "__main__":
         draw(out, [(outline(coaster), cols.get("base", "#262626"))] + [(cs, cols.get(n, col)) for n, col, cs in shapes],
              f"{key}（中央の下にNFC） " + (f"直径{COASTER_D:.0f}×{COASTER_H}mm（縁{COASTER_H + LIP_H:.1f}mm）" if coaster else f"{W:.0f}×{W:.0f}×{H:.0f}mm"))
         pt = COASTER_POCKET[1] if coaster else POCKET_TOP
-        print(f"  シールのURL: {p['url']}  一時停止: {pt:.1f}mm（{round(pt / 0.2)}層目）の後")
+        pb = COASTER_POCKET[0] if coaster else POCKET_BOTTOM
+        print(f"  シールのURL: {p['url']}  " + (f"一時停止: {pt:.1f}mm（{round(pt / 0.2)}層目）の後" if pb > 0 else "一時停止なし（刷った後に裏へ貼る）"))

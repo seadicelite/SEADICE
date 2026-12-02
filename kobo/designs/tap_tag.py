@@ -4,7 +4,7 @@
 鍵・かばん・ペットの首輪に付ける丸いタグ。拾った人がスマホをかざすと、
 持ち主が書いたメッセージ（/kobo/m/ のページ、文字はURLの#以降でサーバーに送らない）が出る。
 部品: base（土台）/ mark（表の「かざす」印）
-印刷: 平らに。高さ POCKET_TOP の層の後に一時停止してシールを貼る。輪に丸カンを通す。
+印刷: 平らに。途中で止めない。刷り上がったら裏のくぼみにシールを貼る（上から透明テープで保護）。輪に丸カンを通す。
 """
 from common import CrossSection, Manifold, SEG, draw, export, nfc_pocket, preview, rounded_rect, tap_icon
 
@@ -14,7 +14,7 @@ D = 33.0          # 丸の直径（25mmシール＋縁3.5mm）
 H = 3.2           # 厚さ（0.2mm × 16層）
 CHAMFER = 0.6
 TAG_D = 25.0
-POCKET_BOTTOM, POCKET_TOP = 1.0, 1.8
+POCKET_BOTTOM, POCKET_TOP = 0.0, 0.6   # 0 = 裏に開いたくぼみ（一時停止なし・刷った後に貼る）。中に閉じこめるなら元の 1.0, 1.8 で一時停止
 LOOP_OUT, LOOP_IN = 5.0, 2.4   # つまみの輪（外の半径・穴の半径）
 ICON_W, INLAY = 15.0, 0.6
 
@@ -44,4 +44,7 @@ if __name__ == "__main__":
     cy = D / 2 + LOOP_IN + 0.4
     out = (CrossSection.circle(D / 2, SEG) + CrossSection.circle(LOOP_OUT, SEG).translate((0, cy)) + CrossSection.square((LOOP_OUT * 2, cy)).translate((-LOOP_OUT, 0))) - CrossSection.circle(LOOP_IN, SEG).translate((0, cy))
     draw("tap-tag", [(out, "base"), (ring, "#00a090"), (tap_icon(ICON_W).translate((0, -0.5)), "dots")], f"上から（緑の輪の下にNFC） 直径{D:.0f}mm")
-    print(f"一時停止: 高さ {POCKET_TOP:.1f}mm（{round(POCKET_TOP / 0.2)}層目）を印刷し終えたところ")
+    if POCKET_BOTTOM > 0:
+        print(f"一時停止: 高さ {POCKET_TOP:.1f}mm（{round(POCKET_TOP / 0.2)}層目）を印刷し終えたところ")
+    else:
+        print(f"一時停止なし: 刷り上がったら裏のくぼみ（深さ{POCKET_TOP:.1f}mm）にシールを貼る")

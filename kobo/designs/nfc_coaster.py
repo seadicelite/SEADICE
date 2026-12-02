@@ -3,7 +3,7 @@
 
 部品: base（白・中にNFCタグのくぼみ）/ lines（マークの上・黒）/ dots（マークの下・青）
 印刷: 3つを「1つの物の部品」として読み込み、色を割り当てる。積層0.2mmで、
-      高さ POCKET_TOP の層の上に一時停止を入れ、止まったらタグを貼って再開する。
+      途中で止めない。刷り上がったら裏のくぼみにタグを貼る（中に閉じこめたいときは POCKET_BOTTOM=1.0 で一時停止）。
 冷たい飲み物用（PLA は60℃前後でやわらかくなる）。
 """
 from common import CrossSection, Manifold, SEG, draw, export, logo
@@ -13,8 +13,8 @@ H = 4.4             # 厚さ（0.2mm × 22層）
 CHAMFER = 0.6       # 上の角の面取り
 TAG_D = 25.0        # NFCタグの直径
 TAG_CLEAR = 1.0     # タグの周りのすき間（直径に足す）
-POCKET_BOTTOM = 1.0 # くぼみの底の高さ
-POCKET_TOP = 2.0    # くぼみの上の高さ = ここで一時停止
+POCKET_BOTTOM = 0.0 # くぼみの底の高さ。0 = 裏に開いたくぼみ（一時停止なし・刷った後に貼る）。1.0 にすると中に閉じこめる
+POCKET_TOP = 0.6    # くぼみの上の高さ（POCKET_BOTTOM>0 のときはここで一時停止）
 LOGO_W = 56.0       # マークの幅
 INLAY = 0.6         # 色を埋め込む深さ（3層）
 
@@ -36,4 +36,7 @@ if __name__ == "__main__":
     pr = (TAG_D + TAG_CLEAR) / 2
     tag = CrossSection.circle(pr, 96) - CrossSection.circle(pr - 0.6, 96)
     draw("coaster", [(CrossSection.circle(D / 2, SEG), "base"), (tag, "#00a090"), (l, "lines"), (d, "dots")], f"上から（緑の輪の下にNFCタグ） 直径{D:.0f}mm")
-    print(f"一時停止: 高さ {POCKET_TOP:.1f}mm（{round(POCKET_TOP / 0.2)}層目）を印刷し終えたところ")
+    if POCKET_BOTTOM > 0:
+        print(f"一時停止: 高さ {POCKET_TOP:.1f}mm（{round(POCKET_TOP / 0.2)}層目）を印刷し終えたところ")
+    else:
+        print(f"一時停止なし: 刷り上がったら裏のくぼみ（深さ{POCKET_TOP:.1f}mm）にシールを貼る")
