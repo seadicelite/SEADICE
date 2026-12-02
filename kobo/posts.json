@@ -1,5 +1,13 @@
 [
   {
+    "slug": "seadice-craft",
+    "date": "2026-12-03",
+    "tag": "開発",
+    "title": "SEADICE 工房は SEADICE CRAFT になりました。途中で止めずに刷り切れる形にそろえた理由",
+    "summary": "世界とつながるために呼び名を1つにしました。URL はそのまま。NFCシールと磁石は刷った後に裏へ貼る形に変え、しおり・マグネット・バッジ・マークの置物を足しました。",
+    "body": "<p>一言で: 「SEADICE 工房」は今日から「SEADICE CRAFT」になりました。中身とURL（/kobo/）は同じです。あわせて、作る物を「途中で止めずに刷り切れる形」にそろえました。</p>\n<h2>名前を変えた理由</h2>\n<p>SEADICE は、日本の中だけでなく世界とつながれる場所にしていきます。トップページは英語を軸にし、印刷のタイムラプスを上げる YouTube も英語を基本にした SEADICE CRAFT という名前で始めます。サイト・動画・SNSで呼び名が違うと、同じ場所だと伝わりません。そこで呼び名を1つにしました。</p>\n<p>URL は /kobo/ のまま残しています。すでに刷った NFC タグや QR がこの URL を開くので、変えるとそれが切れてしまうためです。</p>\n<h2>途中で止めない形にした</h2>\n<div class=\"tbl\"><table><thead><tr><th></th><th>前</th><th>今</th></tr></thead><tbody>\n<tr><td>NFCシール</td><td>印刷の途中で一時停止して、中に埋める</td><td>刷り上がってから、裏のくぼみ（深さ0.6mm）に貼る</td></tr>\n<tr><td>磁石</td><td>同じく途中で止めて埋める</td><td>刷った後に裏へ貼る</td></tr>\n<tr><td>印刷中</td><td>止める層の時刻にプリンターの前にいる必要がある</td><td>最後まで放っておける</td></tr>\n</tbody></table></div>\n<p>途中で止める作り方は、止めるのを忘れると刷り直しになります。付きっきりにならずに済む形のほうが失敗が少なく、作り方を真似する人にも易しいと考えました。中に閉じこめる版は、選びたい人のために設計の設定として残しています。</p>\n<h2>増えた物</h2>\n<div class=\"tbl\"><table><thead><tr><th>物</th><th>中身</th></tr></thead><tbody>\n<tr><td><a href=\"/kobo/mono/bookmark/\">しおり</a></td><td>SEADICE のマークのしおり</td></tr>\n<tr><td><a href=\"/kobo/mono/magnet/\">マグネット</a></td><td>マークのマグネット。磁石は刷った後に貼る</td></tr>\n<tr><td><a href=\"/kobo/mono/badge/\">バッジ</a></td><td>マークのバッジ</td></tr>\n<tr><td><a href=\"/kobo/mono/mark-block/\">マークの置物</a></td><td>上と下の2つに分かれる、ロゴの形の置物</td></tr>\n</tbody></table></div>\n<p>これで設計図（STL・無料）は21点になりました。新しいロゴに合わせて、ほかの物の STL と画像も作り直しています。</p>\n<h2>まだできていないこと</h2>\n<ul>\n<li>新しく足した4点は、まだ試し刷りの記録がありません。刷ったら、かかった時間と使った量を実測の表に足します</li>\n<li>YouTube の SEADICE CRAFT は、録画から動画を作る道具ができた段階です。最初の1本はこれから上げます</li>\n</ul>"
+  },
+  {
     "slug": "start-a1-mini-combo",
     "date": "2026-11-22",
     "tag": "開発",
@@ -8,12 +16,36 @@
     "body": "<p>一言で: 1台目の3Dプリンターに、Bambu Lab A1 mini Combo（AMS lite 付き）を選びました。公式ストアのセールで 46,000円でした（2026年11月22日時点の表示）。</p>\n<h2>なぜ3Dプリンターか</h2>\n<p>SEADICE はこれまで画面の中のアプリを作ってきました。画面の記録は消えますが、手に取れる物は残ります。NFCタグを入れた置き物にスマホをかざすとアプリが動く、というような「モノとアプリをつなぐ」物を、自分で作って試すために買いました。</p>\n<h2>条件</h2>\n<div class=\"tbl\"><table><thead><tr><th>項目</th><th>条件</th></tr></thead><tbody>\n<tr><td>予算</td><td>5万円まで</td></tr>\n<tr><td>経験</td><td>初めての1台</td></tr>\n<tr><td>作る物</td><td>NFC・QRを入れた置き物、グッズの見本、小さな実用品</td></tr>\n<tr><td>置き場所</td><td>別室</td></tr>\n<tr><td>大きさ</td><td>小さくてよい</td></tr>\n</tbody></table></div>\n<h2>比べた機種と、外した理由</h2>\n<div class=\"tbl\"><table><thead><tr><th>機種</th><th>判断</th><th>理由</th></tr></thead><tbody>\n<tr><td>Bambu Lab A1 mini Combo</td><td class=\"ok\">選んだ</td><td>予算内で4色まで自動で切り替えられる。調整がほぼ自動</td></tr>\n<tr><td>Bambu Lab A1</td><td>外した</td><td>25.6cm角まで作れるが、多色にすると予算を超える。小さい物が中心なので大きさは要らなかった</td></tr>\n<tr><td>Elegoo Centauri Carbon</td><td>外した</td><td>囲い付きで素材の幅は広いが、ソフトの不具合や待機中の通信が多いという報告があった</td></tr>\n<tr><td>Elegoo Neptune 4 Pro</td><td>外した</td><td>囲いなし・真鍮ノズルで、素材を広げるには追加の部品が要る。調整の手間も多い</td></tr>\n<tr><td>XYZprinting（ダヴィンチ）</td><td>外した</td><td>メーカーが2023年に3Dプリンター事業から撤退している</td></tr>\n</tbody></table></div>\n<p>比較記事の「おすすめ1位」は使っていません。多くは購入リンクから手数料が入る記事だったためです。値段はメーカーの公式ストア、不具合は持ち主の書き込みと、不具合を具体的に書いたレビューで見ました。</p>\n<h2>わかっている弱いところ</h2>\n<ul>\n<li>多色にする装置（AMS lite）は、いちばん詰まりやすい部分だという持ち主の声がある。シルクやマットの素材は特に</li>\n<li>囲いがないので、ABS・ASA（熱や日光に強い素材）は使えない</li>\n<li>作れる大きさは18cm角まで</li>\n</ul>\n<h2>一緒に買った物</h2>\n<ul>\n<li>PLA Basic 4巻（白・黒・明るいシアン・グレー）。最初は詰まりにくい普通の PLA だけにした</li>\n</ul>\n<h2>次にやること</h2>\n<p>届いたら、開封から最初の印刷までを記録します。最初に作るのは、NFCタグを中に入れたコースターの予定です。</p>",
     "prints": [],
     "sources": [
-      {"title": "Bambu Lab 日本公式ストア A1 mini", "url": "https://jp.store.bambulab.com/products/a1-mini", "checked": "2026-11-22"},
-      {"title": "MONOist: XYZプリンティング 3Dプリンタ事業から撤退", "url": "https://monoist.itmedia.co.jp/mn/articles/2307/10/news048.html", "checked": "2026-11-22"},
-      {"title": "Hackster.io: Elegoo Centauri Carbon レビュー", "url": "https://www.hackster.io/news/elegoo-centauri-carbon-3d-printer-review-c57caab085e1", "checked": "2026-11-22"},
-      {"title": "VoxelMatters: Elegoo Centauri Carbon レビュー", "url": "https://www.voxelmatters.com/elegoo-centauri-carbon-review-fast-capable-slightly-unfinished/", "checked": "2026-11-22"},
-      {"title": "Bambu Lab フォーラム: P1S AMS と AMS lite の利用者比較", "url": "https://forum.bambulab.com/t/p1s-ams-vs-a1-a1-mini-ams-lite-honest-user-comparison/183547", "checked": "2026-11-22"},
-      {"title": "Elegoo 公式: Neptune 4 Pro", "url": "https://us.elegoo.com/collections/saturn-series/products/elegoo-neptune-4-pro-fdm-3d-printer", "checked": "2026-11-22"}
+      {
+        "title": "Bambu Lab 日本公式ストア A1 mini",
+        "url": "https://jp.store.bambulab.com/products/a1-mini",
+        "checked": "2026-11-22"
+      },
+      {
+        "title": "MONOist: XYZプリンティング 3Dプリンタ事業から撤退",
+        "url": "https://monoist.itmedia.co.jp/mn/articles/2307/10/news048.html",
+        "checked": "2026-11-22"
+      },
+      {
+        "title": "Hackster.io: Elegoo Centauri Carbon レビュー",
+        "url": "https://www.hackster.io/news/elegoo-centauri-carbon-3d-printer-review-c57caab085e1",
+        "checked": "2026-11-22"
+      },
+      {
+        "title": "VoxelMatters: Elegoo Centauri Carbon レビュー",
+        "url": "https://www.voxelmatters.com/elegoo-centauri-carbon-review-fast-capable-slightly-unfinished/",
+        "checked": "2026-11-22"
+      },
+      {
+        "title": "Bambu Lab フォーラム: P1S AMS と AMS lite の利用者比較",
+        "url": "https://forum.bambulab.com/t/p1s-ams-vs-a1-a1-mini-ams-lite-honest-user-comparison/183547",
+        "checked": "2026-11-22"
+      },
+      {
+        "title": "Elegoo 公式: Neptune 4 Pro",
+        "url": "https://us.elegoo.com/collections/saturn-series/products/elegoo-neptune-4-pro-fdm-3d-printer",
+        "checked": "2026-11-22"
+      }
     ]
   }
 ]
