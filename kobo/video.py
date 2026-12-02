@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """工房の印刷の録画1本から、YouTube に出すもの一式を作る（2026-12-02）。
 
-  python3 kobo/video.py 録画.mov --name "SEADICE の新しいマーク" [--slug mark] [--oneline "1行の説明"]
+  python3 kobo/video.py 録画.mov --name "New SEADICE mark" --name-ja "SEADICE の新しいマーク" [--slug mark] \
+      [--oneline "One line in English"] [--oneline-ja "日本語の1行"]
+  動画の中の文字・タイトル・説明は英語が基本。日本語は YouTube の翻訳として入れ、日本の人には日本語で出る
   python3 kobo/video.py --upload ~/Movies/kobo/2026-12-01-mark [--privacy public]
 
 作るもの（~/Movies/kobo/{録画の日付}-{slug}/）:
@@ -24,6 +26,7 @@ FONT = ROOT / "assets/fonts/NotoSansJP-VariableFont_wght.ttf"
 BRAND_BLUE = (47, 123, 255)
 OUT_BASE = Path.home() / "Movies/kobo"
 YT = Path.home() / "Developer/youtube-auto"
+LABEL = "SEADICE CRAFT"  # 動画での名前（2026-12-02 ユーザー）
 LONG_SEC, SHORT_SEC, HOOK = 180, 20, 1.5
 
 
@@ -58,18 +61,18 @@ def pill(draw, xy, text, f, pad=(22, 10), fill=(0, 0, 0, 150), color=(255, 255, 
 def overlay_long(path, minutes, out_min):
     im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    pill(d, (60, 56), "SEADICE 工房", font(40))
-    pill(d, (1860, 1024), f"{minutes}分を{out_min}分で", font(36, False), anchor="rd")
+    pill(d, (60, 56), LABEL, font(40))
+    pill(d, (1860, 1024), f"{minutes} min → {out_min} min", font(36, False), anchor="rd")
     im.save(path)
 
 
 def overlay_short(path, minutes, name=None):
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    pill(d, (540, 170), "SEADICE 工房", font(46), anchor="mt")
+    pill(d, (540, 170), LABEL, font(46), anchor="mt")
     if name:  # 最初の1.5秒（仕上がり）にだけ出す
         pill(d, (540, 1560), name, font(64), anchor="mm", fill=(0, 0, 0, 170))
-    pill(d, (540, 1700), f"{minutes}分を{SHORT_SEC}秒で", font(48, False), anchor="mm")
+    pill(d, (540, 1700), f"{minutes} min → {SHORT_SEC} sec", font(48, False), anchor="mm")
     im.save(path)
 
 
@@ -82,12 +85,12 @@ def thumbnail(frame, path, name, minutes):
     while d.textlength(name, font=f) > 1180 and f.size > 36:
         f = font(f.size - 4)
     d.text((52, 560), name, font=f, fill="white")
-    d.text((52, 650), f"3Dプリンターで {minutes}分", font=font(38, False), fill=(220, 225, 235))
-    pill(d, (1240, 40), "SEADICE 工房", font(34), anchor="ra", fill=(5, 5, 12, 190))
+    d.text((52, 650), f"{minutes} min of 3D printing", font=font(38, False), fill=(220, 225, 235))
+    pill(d, (1240, 40), LABEL, font(34), anchor="ra", fill=(5, 5, 12, 190))
     im.save(path, quality=90)
 
 
-def make(src, name, slug, oneline):
+def make(src, name, slug, oneline, name_ja, oneline_ja):
     dur, w, h = probe(src)
     minutes = round(dur / 60)
     m = re.search(r"(\d{4}-\d{2}-\d{2})", src.name)
@@ -128,21 +131,34 @@ def make(src, name, slug, oneline):
 
     speed = round(dur / (long_sec - 2))
     kobo = "https://seadice.win/kobo/"
+    # 英語が基本、日本語は YouTube の翻訳（localizations）で出す（2026-12-02 ユーザー: 海外にも届ける）
     desc = "\n".join(([oneline] if oneline else []) + [
+        f"A {minutes}-minute print on a Bambu Lab A1 mini, sped up {speed}x.",
+        "",
+        "Designs and STL files:",
+        kobo,
+        "",
+        "SEADICE is a one-person studio making apps and websites in Japan.",
+        "https://seadice.win/",
+    ])
+    desc_ja = "\n".join(([oneline_ja] if oneline_ja else []) + [
         f"Bambu Lab A1 mini で {minutes}分かかった印刷を、{speed}倍の早送りにしました。",
         "",
-        "設計と STL は SEADICE 工房で公開しています。",
+        "設計と STL はサイトで公開しています。",
         kobo,
         "",
         "SEADICE（シーダイス）は、個人でアプリとサイトを作っているスタジオです。",
         "https://seadice.win/",
     ])
-    tags = ["3Dプリンター", "3Dプリント", "Bambu Lab", "A1 mini", "タイムラプス", "SEADICE", name]
+    nj = name_ja or name
+    tags = ["3D printing", "Bambu Lab", "A1 mini", "timelapse", "SEADICE", name, "3Dプリンター", "タイムラプス", nj]
     meta = {
-        "long": {"file": "long.mp4", "title": f"{name}を3Dプリンターで刷る（{minutes}分を{out_min}分で）| SEADICE 工房",
-                 "description": desc, "tags": tags},
-        "short": {"file": "short.mp4", "title": f"{name}、{minutes}分の印刷を{SHORT_SEC}秒で #Shorts",
-                  "description": desc, "tags": tags},
+        "long": {"file": "long.mp4", "title": f"{name} | {minutes}-min 3D print in {out_min} min | {LABEL}",
+                 "description": desc, "tags": tags,
+                 "ja": {"title": f"{nj}を3Dプリンターで刷る（{minutes}分を{out_min}分で）| {LABEL}", "description": desc_ja}},
+        "short": {"file": "short.mp4", "title": f"{name}: {minutes}-min 3D print in {SHORT_SEC} sec #Shorts",
+                  "description": desc, "tags": tags,
+                 "ja": {"title": f"{nj}、{minutes}分の印刷を{SHORT_SEC}秒で #Shorts", "description": desc_ja}},
         "thumbnail": "thumb.jpg",
     }
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
@@ -166,9 +182,11 @@ def upload(out, privacy):
             print(key, "上げ済み", done[key]); continue
         m = meta[key]
         body = {"snippet": {"title": m["title"][:100], "description": m["description"], "tags": m["tags"],
-                            "categoryId": "26", "defaultLanguage": "ja"},
+                            "categoryId": "26", "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},
                 "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
-        r = yt.videos().insert(part="snippet,status", body=body,
+        if m.get("ja"):
+            body["localizations"] = {"ja": {"title": m["ja"]["title"][:100], "description": m["ja"]["description"]}}
+        r = yt.videos().insert(part="snippet,status,localizations" if m.get("ja") else "snippet,status", body=body,
                                media_body=MediaFileUpload(str(out / m["file"]), resumable=True)).execute()
         vid = r["id"]
         if key == "long":
@@ -188,12 +206,14 @@ if __name__ == "__main__":
     ap.add_argument("--name")
     ap.add_argument("--slug", default="print")
     ap.add_argument("--oneline", default="")
+    ap.add_argument("--name-ja", default="")
+    ap.add_argument("--oneline-ja", default="")
     ap.add_argument("--upload", type=Path)
     ap.add_argument("--privacy", default="private", choices=["private", "unlisted", "public"])
     a = ap.parse_args()
     if a.upload:
         upload(a.upload.expanduser(), a.privacy)
     elif a.src and a.name:
-        make(Path(a.src).expanduser(), a.name, a.slug, a.oneline)
+        make(Path(a.src).expanduser(), a.name, a.slug, a.oneline, a.name_ja, a.oneline_ja)
     else:
         ap.error("録画と --name、または --upload フォルダ")
