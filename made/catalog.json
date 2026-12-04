@@ -1,0 +1,296 @@
+[
+  {
+    "id": "review-qr",
+    "name": "口コミQRプレート",
+    "scene": "レジ横",
+    "how": "読むと口コミのページが開く",
+    "size": "46 × 58mm・厚さ2.4mm",
+    "shape": "plate",
+    "colors": [
+      "白地に黒"
+    ],
+    "fields": [
+      {
+        "key": "url",
+        "type": "url",
+        "label": "開くページのURL",
+        "placeholder": "https://g.page/r/…/review",
+        "required": true
+      },
+      {
+        "key": "text",
+        "type": "text",
+        "label": "店名",
+        "max": 12,
+        "placeholder": "CAFE MORI",
+        "required": true
+      }
+    ],
+    "sample": {
+      "url": "https://seadice.win/made/",
+      "text": "CAFE MORI"
+    },
+    "template": "qr_plate.py",
+    "note": "口コミのお願いに、割引や景品などの見返りを付けないでください（Google のポリシーで禁止）",
+    "designs": [
+      {
+        "id": "simple",
+        "name": "シンプル"
+      },
+      {
+        "id": "top",
+        "name": "店名が上"
+      },
+      {
+        "id": "frame",
+        "name": "太い枠"
+      }
+    ]
+  },
+  {
+    "id": "nfc-coaster",
+    "name": "NFCコースター",
+    "scene": "カフェ",
+    "how": "かざすとページが開く",
+    "size": "直径95mm・厚さ4.4mm",
+    "shape": "coaster",
+    "colors": [
+      "白",
+      "黒",
+      "青"
+    ],
+    "fields": [
+      {
+        "key": "url",
+        "type": "url",
+        "label": "かざすと開くページのURL",
+        "placeholder": "https://instagram.com/…",
+        "required": true,
+        "nfc": true
+      },
+      {
+        "key": "text",
+        "type": "text",
+        "label": "店名",
+        "max": 10,
+        "placeholder": "CAFE MORI",
+        "required": true
+      }
+    ],
+    "sample": {
+      "url": "https://seadice.win/made/",
+      "text": "CAFE MORI"
+    },
+    "template": "nfc_coaster.py",
+    "note": "冷たい飲み物用です。PLA は60℃前後でやわらかくなるので、熱いマグは置かないでください",
+    "designs": [
+      {
+        "id": "mark",
+        "name": "マーク中央"
+      },
+      {
+        "id": "big",
+        "name": "店名を大きく"
+      },
+      {
+        "id": "ring",
+        "name": "二重の輪"
+      }
+    ]
+  },
+  {
+    "id": "shop-sign",
+    "name": "店名の立体サイン",
+    "scene": "受付",
+    "how": "店名を立体の文字で立てる",
+    "size": "幅120mm前後・高さ30mm",
+    "shape": "sign",
+    "colors": [
+      "白",
+      "黒",
+      "青",
+      "グレー"
+    ],
+    "fields": [
+      {
+        "key": "text",
+        "type": "text",
+        "label": "店名",
+        "max": 10,
+        "placeholder": "CAFE MORI",
+        "required": true
+      }
+    ],
+    "sample": {
+      "text": "CAFE MORI"
+    },
+    "template": "word_art.py",
+    "note": "文字は太めのゴシック体で刷ります。細かい飾り文字は再現できません",
+    "designs": [
+      {
+        "id": "base",
+        "name": "台つき"
+      },
+      {
+        "id": "plain",
+        "name": "文字だけ"
+      },
+      {
+        "id": "plate",
+        "name": "板に浮き出し"
+      }
+    ]
+  },
+  {
+    "id": "nfc-card",
+    "name": "NFCショップカード",
+    "scene": "名刺",
+    "how": "かざすか読むとページが開くカード",
+    "size": "91 × 55mm・厚さ1mm",
+    "shape": "card",
+    "colors": [
+      "白",
+      "黒"
+    ],
+    "fields": [
+      {
+        "key": "text",
+        "type": "text",
+        "label": "店名",
+        "max": 12,
+        "placeholder": "CAFE MORI",
+        "required": true
+      },
+      {
+        "key": "text2",
+        "type": "text",
+        "label": "ひとこと",
+        "max": 20,
+        "placeholder": "自家焙煎のコーヒー",
+        "required": false
+      },
+      {
+        "key": "url",
+        "type": "url",
+        "label": "開くページのURL",
+        "placeholder": "https://…",
+        "required": true,
+        "nfc": true
+      }
+    ],
+    "sample": {
+      "text": "CAFE MORI",
+      "text2": "自家焙煎のコーヒー",
+      "url": "https://seadice.win/made/"
+    },
+    "template": "seadice_card.py",
+    "note": "個人の電話番号や住所は入れないでください。カードを受け取った人は誰でも読めます",
+    "designs": [
+      {
+        "id": "right",
+        "name": "QRが右"
+      },
+      {
+        "id": "left",
+        "name": "QRが左"
+      },
+      {
+        "id": "center",
+        "name": "真ん中にそろえる"
+      }
+    ]
+  },
+  {
+    "id": "open-sign",
+    "name": "営業中／準備中の札",
+    "scene": "玄関",
+    "how": "裏返して使う両面の札",
+    "size": "60 × 60mm・厚さ4mm",
+    "shape": "door",
+    "colors": [
+      "白",
+      "黒",
+      "青"
+    ],
+    "fields": [
+      {
+        "key": "text",
+        "type": "text",
+        "label": "表の言葉",
+        "max": 6,
+        "placeholder": "営業中",
+        "required": true
+      },
+      {
+        "key": "text2",
+        "type": "text",
+        "label": "裏の言葉",
+        "max": 6,
+        "placeholder": "準備中",
+        "required": true
+      }
+    ],
+    "sample": {
+      "text": "OPEN",
+      "text2": "CLOSED"
+    },
+    "template": "door_tile.py",
+    "note": "屋外の直射日光が当たる所では、色があせたり反ったりします。室内か軒下で使ってください",
+    "designs": [
+      {
+        "id": "plain",
+        "name": "文字だけ"
+      },
+      {
+        "id": "frame",
+        "name": "枠つき"
+      },
+      {
+        "id": "round",
+        "name": "丸い札"
+      }
+    ]
+  },
+  {
+    "id": "tap-tag",
+    "name": "かざすタグ",
+    "scene": "持ち歩き",
+    "how": "かばんや鍵に付けて、かざすとページが開く",
+    "size": "直径33mm・輪つき",
+    "shape": "tag",
+    "colors": [
+      "白",
+      "黒",
+      "青"
+    ],
+    "fields": [
+      {
+        "key": "url",
+        "type": "url",
+        "label": "かざすと開くページのURL",
+        "placeholder": "https://…",
+        "required": true,
+        "nfc": true
+      }
+    ],
+    "sample": {
+      "url": "https://seadice.win/made/"
+    },
+    "template": "tap_tag.py",
+    "note": "拾った人も読めます。名札に書いてもいいページだけにしてください",
+    "designs": [
+      {
+        "id": "round",
+        "name": "丸"
+      },
+      {
+        "id": "square",
+        "name": "四角"
+      },
+      {
+        "id": "drop",
+        "name": "しずく"
+      }
+    ]
+  }
+]

@@ -217,8 +217,8 @@ def buy_box(it):
     return (f'<section class="buy"><p class="price">{s["price"]:,}円<small>税込・送料込</small></p>'
             f'<ul class="buy-facts"><li>{e(s.get("days", "受注生産"))}</li><li>匿名配送（住所は SEADICE に届きません）</li>'
             f'<li>届いた物に問題があれば、作り直すか返金します</li></ul>'
-            f'<a class="buy-btn" href="{e(s["url"], quote=True)}" rel="noopener" target="_blank">{e(s.get("shop", "メルカリShops"))}で購入する</a>'
-            f'<p class="buy-note">支払いは{e(s.get("shop", "メルカリShops"))}で行います。<a href="/kobo/shop/">お買い物について</a></p>'
+            f'<a class="buy-btn" href="{e(s["url"], quote=True)}" rel="noopener" target="_blank">{e(s.get("shop", "メルカリ"))}で購入する</a>'
+            f'<p class="buy-note">支払いは{e(s.get("shop", "メルカリ"))}で行います。<a href="/kobo/shop/">お買い物について</a></p>'
             f'{"<div class=photos>" + photos + "</div>" if photos else ""}</section>\n')
 
 
@@ -228,13 +228,13 @@ def build_shop(items):
     desc = "SEADICE CRAFT で作った物の買い方。支払いと配送は匿名配送のある外部の店で行い、SEADICE は住所や支払いの情報を受け取りません。返品・不良品の扱いも書いています。"
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "お買い物について", "url": url, "description": desc, "publisher": PUB},
                                                         crumbs((NAME, URL), ("お買い物について", url))]}
-    rows = [("支払い", "出品先の店（メルカリShops など）で行います。SEADICE はカード番号などを受け取りません。"),
+    rows = [("支払い", "メルカリ（SEADICE CRAFT の個人アカウント）で行います。SEADICE はカード番号などを受け取りません。"),
             ("配送", "匿名配送です。お届け先の住所は SEADICE に届きません。"),
             ("作り方", "注文を受けてから、1つずつ3Dプリンターで作ります（受注生産）。発送までの日数は商品ごとに書いています。"),
             ("見た目", "3Dプリンターで作るので、表面に細い線が見えます。写真は加工していない実物です。"),
             ("届いた物に問題があったら", "割れ・色の間違い・大きさの違いなど、こちらの作りの問題は、作り直すか返金します。出品先の取引メッセージで知らせてください。"),
             ("使うときの注意", "素材は PLA（植物由来のプラスチック）です。60℃前後でやわらかくなるので、夏の車の中や熱い物の近くに置かないでください。小さい部品は、小さな子どもの手の届かない所へ。"),
-            ("事業者の表示", "特定商取引法にもとづく表示は、出品先の店のページに載せています。")]
+            ("事業者の表示", "特定商取引法にもとづく表示（事業者の名前・住所・電話番号）は、請求があれば遅滞なくお知らせします。メルカリの取引メッセージか hi@seadice.win へご連絡ください。")]
     tbl = '<div class="tbl"><table><tbody>' + "".join(f"<tr><th>{e(a)}</th><td style=\"white-space:normal\">{e(b)}</td></tr>" for a, b in rows) + "</tbody></table></div>"
     body = (head(f"お買い物について | {NAME}", desc, url, ld, "website") + "<body>\n" + NAV +
             f'<article>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/kobo/">SEADICE CRAFT</a> / お買い物について</p>\n  <h1>お買い物について</h1>\n'
@@ -365,6 +365,7 @@ def build_index(posts, rows, items):
     lst = "".join(card(p) for p in posts) or '<p class="empty">最初の記事を準備中です。</p>'
     out = (head(f"{NAME} | 3Dプリンターとアプリの開発ブログ", LEAD, URL, ld, "website") + '<body>\n' + NAV +
            f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / SEADICE CRAFT</p>\n  <h1>{NAME}</h1>\n  <p class="lead">{TAGLINE} {LEAD}</p>\n'
+           '  <a class="buy-btn" style="margin:20px 0 0;max-width:420px" href="/made/">MADE IN SEADICE：自分の店のグッズを作る（準備中）→</a>\n'
            f'  <ul class="kb-rules">{rules_html}</ul>\n'
            f'  <h2 class="sec">設計図（STL 無料）</h2>\n  <div class="kb-items">{"".join(item_card(it, rows) for it in items)}</div>\n'
            f'  <a class="more" href="/kobo/nfc-message/">かざすとメッセージが出るNFCタグを作る →</a>\n'
@@ -405,6 +406,8 @@ def build_data(posts, rows):
            f'{table}\n    <a class="back" href="/kobo/">← SEADICE CRAFT へ</a>\n  </div>\n</article>\n' + FOOT)
     return write(OUT / "data" / "index.html", out)
 
+
+# 注文は MADE IN SEADICE（scripts/build_made.py・seadice.win/made/）に移した（2026-12-04）
 
 def main():
     posts = json.loads(SRC.read_text())
