@@ -82,7 +82,8 @@ def font(weight, size):
     if FACE["app"]:
         f = ImageFont.truetype(str(FACE["app"]), size)
         try:
-            f.set_variation_by_axes([700 if bold else 400])
+            # 見出し(W7・W8)はいちばん太く、補足(W6)は太字、ほかは標準（文字で目を留める、docs/mockup.md「デザインの方針」）
+            f.set_variation_by_axes([900 if weight in ("W7", "W8") else 700 if bold else 400])
         except Exception:
             pass  # 可変フォントでなければそのまま
         return f
