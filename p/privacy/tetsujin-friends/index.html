@@ -21,7 +21,7 @@
 </nav>
 <main>
   <h1>プライバシーポリシー</h1>
-  <p class="updated">最終更新日: 2026年12月3日 / 対象アプリ: IJIN（旧名 哲人フレンド） / <a href="#en" lang="en">English</a></p>
+  <p class="updated">最終更新日: 2026年12月5日 / 対象アプリ: IJIN（旧名 哲人フレンド） / <a href="#en" lang="en">English</a></p>
 
   <p>SEADICE（以下「開発者」）が提供するアプリ「IJIN」（旧名「哲人フレンド」。以下「本アプリ」）における、ユーザーの個人情報の取り扱いについて説明します。</p>
 
@@ -40,12 +40,15 @@
 
   <h2>第三者AIサービス（Anthropic Claude API）への送信</h2>
   <div class="highlight">
-    <p><strong>送信する内容:</strong> ユーザーがチャットや円卓に入力したメッセージ本文、同じ哲学者との直近の会話履歴（バージョン1.2.0以降は最大8件程度）、および「自分との対話」「円卓」を使う場合に限り、ご自身が登録した名前・信条・座右の銘と、問いの手帳に保存した直近の問い・立場・気づき。バージョン1.5.0以降、IJIN Plus で写真を送ったときは、その回に送った写真1枚（長い辺1024ピクセルに縮小・撮影場所などの付加情報なし）も送ります。それより前に送った写真は、「写真を送りました」という文字に置き換え、画像そのものは送りません。また、「偉人をつくる」（バージョン1.5.0から）で偉人にするときは、入力した呼び名・関係（友達・家族など）と質問への答え（選んだ項目と、任意で書いた短い文）を1回だけ送り、できたプロフィールと答えは端末内にだけ保存します。誰かを偉人にするときは、本名・住所など、その人だとわかることを書かないよう画面で案内しています。作った偉人に付けるプロフィール写真は端末内にだけ保存し、どこにも送りません。写真を選ぶとき・撮るときだけ、写真ライブラリ・カメラへのアクセスを求めます（選んだ1枚以外は読み取りません）。</p>
+    <p><strong>送信する内容:</strong> ユーザーがチャットや円卓に入力したメッセージ本文、同じ哲学者との直近の会話履歴（バージョン1.2.0以降は最大8件程度）、および「自分との対話」「円卓」を使う場合に限り、ご自身が登録した名前・信条・座右の銘と、問いの手帳に保存した直近の問い・立場・気づき。バージョン1.5.0以降、IJIN Plus で写真を送ったときは、その回に送った写真1枚（長い辺1024ピクセルに縮小・撮影場所などの付加情報なし）も送ります。それより前に送った写真は、「写真を送りました」という文字に置き換え、画像そのものは送りません。また、「偉人をつくる」（バージョン1.5.0から）で偉人にするときは、入力した呼び名・関係（友達・家族など）と質問への答え（選んだ項目と、任意で書いた短い文）を1回送り、できたプロフィールと答えは端末内にだけ保存します。バージョン1.7.0以降、アプリの言語を切り替えたときは、作った偉人のプロフィール（異名・思想・名言・年表など、AIが作った文）をその言語に訳すため、もう1回送ります（AIへの送信に同意している場合だけ）。誰かを偉人にするときは、本名・住所など、その人だとわかることを書かないよう画面で案内しています。作った偉人に付けるプロフィール写真は端末内にだけ保存し、どこにも送りません。写真を選ぶとき・撮るときだけ、写真ライブラリ・カメラへのアクセスを求めます（選んだ1枚以外は読み取りません）。</p>
     <p style="margin-top:8px"><strong>送信先:</strong> 開発者が運用するCloudflare Workersプロキシ（<code>claude-proxy.seadice-lite.workers.dev</code>）を経由し、米国Anthropic, PBC社が提供するClaude APIに送信されます。</p>
     <p style="margin-top:8px"><strong>利用目的:</strong> 選択した哲学者になりきった返信文を生成するためだけに使用されます。</p>
     <p style="margin-top:8px"><strong>同意の取得:</strong> チャット機能を初めて利用する際、送信内容・送信先を明示したダイアログを表示し、ユーザーが「同意して会話を始める」を選択した場合のみメッセージを送信します。同意しない場合も、返事ボタン（わかる・ありがとう など）での会話は使えます。</p>
     <p style="margin-top:8px"><strong>哲学者からのメッセージと返事候補:</strong> バージョン1.2.0以降、友達に追加した哲学者が話しかけてくるメッセージは、アプリに同梱した文から端末内で選ぶため、通信は一切行いません（1.1.0以前は、その哲学者の名前と思想の説明だけを同じ経路で送信して作っていました。ユーザーの入力内容や会話履歴は含みません）。返事候補のうち「わかる」「今日はちょっと疲れてる」「ありがとう」「またね」への返事も同梱の文で、送信しません。メッセージは端末内のローカル通知として予約され、開発者のサーバーからプッシュ通知を送ることはありません。</p>
   </div>
+  <h2>ウィジェット</h2>
+  <p>バージョン1.7.0以降、ホーム画面・ロック画面のウィジェットを使えます。ウィジェットに表示するもの（偉人から届いたひとこと・今日の言葉・偉人の人となり・友達の名前、IJIN Plus の場合は問いの手帳の問い）の写しを、アプリが端末内の共有領域（App Group）に保存し、ウィジェットはそれを読むだけです。ウィジェットは通信せず、どこにも送りません。AIとの会話の返事はウィジェットに表示しません。ロック画面に置いた場合、偉人から届いたひとことがロック中の画面に表示されます。</p>
+
   <h2>アップデートの確認</h2>
   <p>新しいバージョンがあるかを確認するため、起動時にApple社の公開API（iTunes Search API）へ本アプリのBundle IDを問い合わせます。個人を特定する情報は送信しません。</p>
   <p style="margin-top:12px">送信される情報には氏名・メールアドレス等の個人を特定する情報は含まれません。送信内容はAnthropic社のプライバシーポリシー（<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">https://www.anthropic.com/legal/privacy</a>）に基づき処理され、取り扱いは同社の規約に従います。開発者が送信内容をほかの目的に使うことはありません。開発者はAPIキーをアプリ内に保持せず、プロキシ側でのみ管理しています。</p>
@@ -69,7 +72,7 @@
 
   <section id="en" lang="en" style="margin-top:72px;padding-top:24px;border-top:1px solid var(--border)">
   <h1>Privacy Policy (English)</h1>
-  <p class="updated">Last updated: December 3, 2026 / App: IJIN</p>
+  <p class="updated">Last updated: December 5, 2026 / App: IJIN</p>
   <p>This policy explains how SEADICE (“the developer”) handles your information in the app “IJIN” (“the app”). If there is any difference from the Japanese version above, the Japanese version prevails.</p>
   <h2>Developer and contact</h2>
   <p>Developer: SEADICE<br>Contact: hi@seadice.win</p>
@@ -84,13 +87,16 @@
   <p>The app does not collect your name, email address, location or other information that directly identifies you. Chat history, friends and usage counts are stored only on your device and are not stored on the developer's servers. There is no account.</p>
   <h2>Sending to a third-party AI service (Anthropic Claude API)</h2>
   <ul>
-    <li><strong>What is sent:</strong> the message you write, up to about 8 recent messages of the same conversation, and—only when you use “your other self” or the Round Table—the name, beliefs and motto you registered and recent entries from your Question Notebook. With IJIN Plus, the one photo you send in that turn (resized, with location and other metadata removed); earlier photos are replaced by the text “sent a photo.” When you use Create, the nickname, relationship and answers you enter are sent once to make the profile; the result stays only on your device. Profile photos for created great minds are never sent.</li>
+    <li><strong>What is sent:</strong> the message you write, up to about 8 recent messages of the same conversation, and—only when you use “your other self” or the Round Table—the name, beliefs and motto you registered and recent entries from your Question Notebook. With IJIN Plus, the one photo you send in that turn (resized, with location and other metadata removed); earlier photos are replaced by the text “sent a photo.” When you use Create, the nickname, relationship and answers you enter are sent once to make the profile; the result stays only on your device. From version 1.7.0, if you change the app's language, the generated profile text of great minds you created is sent once more to translate it (only if you have agreed to sending to AI). Profile photos for created great minds are never sent.</li>
     <li><strong>Where it goes:</strong> through a Cloudflare Workers proxy run by the developer to the Claude API provided by Anthropic, PBC (USA). The developer does not store the content.</li>
     <li><strong>Purpose:</strong> only to generate replies in the voice of the great mind you chose, and to create profiles in Create.</li>
     <li><strong>Consent:</strong> before anything is sent for the first time, the app shows what is sent and where, and sends only if you choose to agree. Without consent you can still chat using the quick-reply buttons.</li>
     <li><strong>Messages from great minds and quick replies:</strong> chosen on your device from text bundled with the app. Nothing is sent. They are delivered as local notifications; the developer does not send push notifications.</li>
   </ul>
   <p>Sent content is processed under Anthropic's privacy policy (https://www.anthropic.com/legal/privacy). The developer does not use it for any other purpose. The API key is kept only on the proxy, not in the app.</p>
+  <h2>Widgets</h2>
+  <p>From version 1.7.0 you can use Home Screen and Lock Screen widgets. The app saves a copy of what the widgets show (messages from great minds, Today's words, facts about them, your friends' names, and—with IJIN Plus—questions from your notebook) in a shared area on your device (App Group), and the widgets only read it. Widgets do not connect to the internet or send anything. AI chat replies are not shown in widgets. If you add a widget to the Lock Screen, messages from great minds appear there while the device is locked.</p>
+
   <h2>Update check</h2>
   <p>At launch, the app asks Apple's public iTunes Search API about its own Bundle ID to see if a new version exists. No personal information is sent.</p>
   <h2>Feedback form</h2>
