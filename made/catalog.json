@@ -45,7 +45,10 @@
         "id": "frame",
         "name": "太い枠"
       }
-    ]
+    ],
+    "price": null,
+    "mercari": "",
+    "ship": "ネコポス"
   },
   {
     "id": "nfc-coaster",
@@ -75,6 +78,12 @@
         "max": 10,
         "placeholder": "CAFE MORI",
         "required": true
+      },
+      {
+        "key": "logo",
+        "type": "logo",
+        "label": "ロゴ（画像）",
+        "required": false
       }
     ],
     "sample": {
@@ -96,7 +105,10 @@
         "id": "ring",
         "name": "二重の輪"
       }
-    ]
+    ],
+    "price": null,
+    "mercari": "",
+    "ship": "ネコポス"
   },
   {
     "id": "shop-sign",
@@ -139,7 +151,10 @@
         "id": "plate",
         "name": "板に浮き出し"
       }
-    ]
+    ],
+    "price": null,
+    "mercari": "",
+    "ship": "ネコポス"
   },
   {
     "id": "nfc-card",
@@ -176,6 +191,12 @@
         "placeholder": "https://…",
         "required": true,
         "nfc": true
+      },
+      {
+        "key": "logo",
+        "type": "logo",
+        "label": "ロゴ（画像）",
+        "required": false
       }
     ],
     "sample": {
@@ -198,7 +219,10 @@
         "id": "center",
         "name": "真ん中にそろえる"
       }
-    ]
+    ],
+    "price": null,
+    "mercari": "",
+    "ship": "ネコポス"
   },
   {
     "id": "open-sign",
@@ -249,7 +273,10 @@
         "id": "round",
         "name": "丸い札"
       }
-    ]
+    ],
+    "price": null,
+    "mercari": "",
+    "ship": "ネコポス"
   },
   {
     "id": "tap-tag",
@@ -271,6 +298,12 @@
         "placeholder": "https://…",
         "required": true,
         "nfc": true
+      },
+      {
+        "key": "logo",
+        "type": "logo",
+        "label": "ロゴ（画像）",
+        "required": false
       }
     ],
     "sample": {
@@ -291,6 +324,9 @@
         "id": "drop",
         "name": "しずく"
       }
-    ]
+    ],
+    "price": null,
+    "mercari": "",
+    "ship": "ネコポス"
   }
 ]

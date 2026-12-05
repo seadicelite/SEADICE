@@ -39,7 +39,16 @@ def main():
     for n, x in enumerate(items, 1):
         print(f"\n{n}. {x['i']} / デザイン: {x.get('d', '-')} / 色: {x['c']} / {x['q']}個 / 用途: {x.get('p', '-')}")
         for k, v in (x.get("f") or {"url": x.get("u", "")}).items():
-            if v:
+            if v and k == "logo":   # 40×40 の1ビット（made.js の logoFrom）。点の絵で見せる
+                bits = base64.urlsafe_b64decode(v + "=" * (-len(v) % 4))
+                print("   logo:")
+                for r in range(0, 40, 2):
+                    row = ""
+                    for c in range(40):
+                        t, u = [(bits[(i) >> 3] >> (7 - (i & 7))) & 1 for i in (r * 40 + c, (r + 1) * 40 + c)]
+                        row += "█" if t and u else "▀" if t else "▄" if u else " "
+                    print("   " + row)
+            elif v:
                 print(f"   {k}: {v}")
         if x["i"] in ("qr-plate", "review-qr") and x.get("u"):
             print(f"   作る: ~/.venv-kobo/bin/python kobo/designs/qr_plate.py '{x['u']}' order-SC-{chk}-{n}")

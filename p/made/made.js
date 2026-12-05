@@ -33,8 +33,35 @@
     return '<text x="' + x + '" y="' + y + '" font-size="' + fit.toFixed(2) + '" fill="' + ink + '" text-anchor="middle" dominant-baseline="central" font-weight="800" font-family="-apple-system,\'Hiragino Sans\',sans-serif">' + esc(t) + '</text>';
   }
 
+  /* ロゴ: 40×40 の1色の点（1ビット・base64url）。注文コードに文字のまま入るので、メルカリの取引メッセージでも届く */
+  var LG = 40;
+  function logo(b64, x, y, s, ink) {
+    if (!b64) return '';
+    var bin = atob(b64.replace(/-/g, '+').replace(/_/g, '/')), m = s / LG, out = '';
+    for (var i = 0; i < LG * LG; i++) if ((bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1)
+      out += 'M' + (x + (i % LG) * m).toFixed(2) + ' ' + (y + Math.floor(i / LG) * m).toFixed(2) + 'h' + m.toFixed(2) + 'v' + m.toFixed(2) + 'h-' + m.toFixed(2) + 'z';
+    return '<path fill="' + ink + '" d="' + out + '"/>';
+  }
+  function mark(v, cx, cy, s, ink) { return v.logo ? logo(v.logo, cx - s * .6, cy - s * .6, s * 1.2, ink) : nfc(cx, cy, s, ink); }
+  function logoFrom(file, cb) {
+    var img = new Image();
+    img.onload = function () {
+      var cv = document.createElement('canvas'); cv.width = cv.height = LG; var g = cv.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, LG, LG);
+      var k = Math.min(LG / img.width, LG / img.height); g.drawImage(img, (LG - img.width * k) / 2, (LG - img.height * k) / 2, img.width * k, img.height * k);
+      var px = g.getImageData(0, 0, LG, LG).data, lum = [], lo = 255, hi = 0;
+      for (var i = 0; i < LG * LG; i++) { var l = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11; lum.push(l); lo = Math.min(lo, l); hi = Math.max(hi, l); }
+      var th = (lo + hi) / 2, inv = lum.filter(function (l) { return l < th; }).length > LG * LG / 2, b = new Uint8Array(LG * LG / 8), x = '';
+      lum.forEach(function (l, i) { if ((l < th) !== inv) b[i >> 3] |= 1 << (7 - (i & 7)); });
+      b.forEach(function (c) { x += String.fromCharCode(c); }); URL.revokeObjectURL(img.src);
+      cb(btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
+    };
+    img.onerror = function () { cb(''); };
+    img.src = URL.createObjectURL(file);
+  }
+
   /* 型の完成図。v は入力（url・text・text2）、color は色の名前、d はデザインの id（無ければ最初のデザイン） */
-  function render(it, v, color, d) {
+  function render(it, v, color, d, solid) {
     var c = COL[color] || COL['白'], bg = c[0], ink = c[1], s = '';
     d = d || (it.designs && it.designs[0].id);
     switch (it.shape) {
@@ -45,11 +72,11 @@
             qr(v.url, fr ? 12 : 10, top ? 22 : (fr ? 12 : 10), fr ? 32 : 36, '#05050C') +
             txt(v.text, 28, top ? 13 : (fr ? 53 : 55), 6, '#05050C', fr ? 34 : 40) + '</svg>'; break;
       case 'coaster':
-        if (d === 'big') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/>' + txt(v.text, 52.5, 50, 18, ink, 64) + nfc(52.5, 76, 12, ink) + '</svg>';
+        if (d === 'big') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/>' + txt(v.text, 52.5, 50, 18, ink, 64) + mark(v, 52.5, 76, 12, ink) + '</svg>';
         else if (d === 'ring') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/><circle cx="52.5" cy="52.5" r="42" fill="none" stroke="' + ink + '" stroke-width="2"/><circle cx="52.5" cy="52.5" r="37" fill="none" stroke="' + ink + '" stroke-width="1"/>' +
-            nfc(52.5, 44, 20, ink) + txt(v.text, 52.5, 66, 8, ink, 54) + '</svg>';
+            mark(v, 52.5, 44, 20, ink) + txt(v.text, 52.5, 66, 8, ink, 54) + '</svg>';
         else s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/><circle cx="52.5" cy="52.5" r="43" fill="none" stroke="' + ink + '" stroke-opacity=".35" stroke-width="1"/>' +
-            nfc(52.5, 42, 26, ink) + txt(v.text, 52.5, 70, 10, ink, 64) + '</svg>';
+            mark(v, 52.5, 42, 26, ink) + txt(v.text, 52.5, 70, 10, ink, 64) + '</svg>';
         break;
       case 'sign':
         var face = txt(v.text, 65, 24, 22, bg, 112), shadow = '<g transform="translate(1.4 1.4)">' + txt(v.text, 65, 24, 22, '#00000066', 112) + '</g>';
@@ -59,23 +86,95 @@
       case 'card':
         var qx = d === 'left' ? 9 : 62, tx = d === 'left' ? 66 : 32;
         if (d === 'center') s = '<svg viewBox="0 0 99 63"><rect x="4" y="4" width="91" height="55" rx="3" fill="' + bg + '"/>' + txt(v.text, 49.5, 17, 7, ink, 80) + txt(v.text2, 49.5, 26, 3.6, ink, 80) +
-            '<rect x="38" y="31" width="23" height="23" rx="1.5" fill="#F2F3F5"/>' + qr(v.url, 39.5, 32.5, 20, '#05050C') + '</svg>';
+            '<rect x="38" y="31" width="23" height="23" rx="1.5" fill="#F2F3F5"/>' + qr(v.url, 39.5, 32.5, 20, '#05050C') + (v.logo ? logo(v.logo, 9, 44, 10, ink) : '') + '</svg>';
         else s = '<svg viewBox="0 0 99 63"><rect x="4" y="4" width="91" height="55" rx="3" fill="' + bg + '"/>' + txt(v.text, tx, 25, 8, ink, 46) + txt(v.text2, tx, 36, 4, ink, 46) +
-            '<rect x="' + qx + '" y="15" width="28" height="28" rx="1.5" fill="#F2F3F5"/>' + qr(v.url, qx + 2, 17, 24, '#05050C') + nfc(d === 'left' ? 84 : 15, 50, 7, ink) + '</svg>';
+            '<rect x="' + qx + '" y="15" width="28" height="28" rx="1.5" fill="#F2F3F5"/>' + qr(v.url, qx + 2, 17, 24, '#05050C') + mark(v, d === 'left' ? 84 : 15, 50, 7, ink) + '</svg>';
         break;
       case 'door':
         var body = d === 'round' ? '<circle cx="35" cy="35" r="30" fill="' + bg + '"/>' : '<rect x="5" y="5" width="60" height="60" rx="5" fill="' + bg + '"/>';
         s = '<svg viewBox="0 0 70 80">' + body + (d === 'frame' ? '<rect x="9" y="9" width="52" height="52" rx="3" fill="none" stroke="' + ink + '" stroke-width="2"/>' : '') +
-            txt(v.text, 35, 35, 14, ink, d === 'round' ? 44 : 48) + txt('裏：' + (v.text2 || ''), 35, 74, 5, '#7c8aa0') + '</svg>'; break;
+            txt(v.text, 35, 35, 14, ink, d === 'round' ? 44 : 48) + (solid ? '' : txt('裏：' + (v.text2 || ''), 35, 74, 5, '#7c8aa0')) + '</svg>'; break;
       case 'tag':
         var shape = d === 'square' ? '<rect x="9" y="18" width="32" height="32" rx="5" fill="' + bg + '"/>' :
                     d === 'drop' ? '<path d="M25 14C36 24 41.5 30 41.5 37A16.5 16.5 0 0 1 8.5 37C8.5 30 14 24 25 14z" fill="' + bg + '"/>' :
                     '<circle cx="25" cy="34" r="16.5" fill="' + bg + '"/>';
-        s = '<svg viewBox="0 0 50 60"><circle cx="25" cy="10" r="5" fill="none" stroke="' + bg + '" stroke-width="3"/>' + shape + nfc(25, d === 'drop' ? 38 : 34, 16, ink) + '</svg>'; break;
+        s = '<svg viewBox="0 0 50 60"><circle cx="25" cy="10" r="5" fill="none" stroke="' + bg + '" stroke-width="3"/>' + shape + mark(v, 25, d === 'drop' ? 38 : 34, 16, ink) + '</svg>'; break;
     }
     return s;
   }
   window.MADE_RENDER = render;
+
+  /* 3Dで見る: three.js は押したときだけ読む。完成図を立体の上面に貼り、横になぞると回る */
+  function three(cb) {
+    if (window.THREE) return cb();
+    var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = cb; sc.onerror = function () { alert('3D を読み込めませんでした。通信を確かめてください'); }; document.head.appendChild(sc);
+  }
+  function rr(x, y, w, h, r) { var s = new THREE.Shape(); y = -y - h;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+  function ci(cx, cy, r) { var s = new THREE.Shape(); s.absarc(cx, -cy, r, 0, Math.PI * 2, false); return s; }
+  function drop() { var s = new THREE.Shape(); s.moveTo(25, -14); s.bezierCurveTo(36, -24, 41.5, -30, 41.5, -37); s.absarc(25, -37, 16.5, 0, Math.PI, true); s.bezierCurveTo(8.5, -30, 14, -24, 25, -14); return s; }
+  function vbox(svg) { return svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number); }
+  function parts(it, v, color, d) {
+    var c = COL[color] || COL['白'], bg = c[0]; d = d || it.designs[0].id;
+    var o = { front: render(it, v, color, d, true), body: [], tilt: -.6 }, B = function (sh, dep, z, col) { o.body.push({ s: sh, d: dep, z: z || 0, c: col || bg }); };
+    switch (it.shape) {
+      case 'plate': B(rr(5, 5, 46, 58, 4), 2.4, 0, '#F2F3F5'); break;
+      case 'coaster': B(ci(52.5, 52.5, 47.5), 4.4); break;
+      case 'card': B(rr(4, 4, 91, 55, 3), 1.2); break;
+      case 'door': B(d === 'round' ? ci(35, 35, 30) : rr(5, 5, 60, 60, 5), 4); o.back = render(it, { text: v.text2 || '' }, color, d, true); break;
+      case 'tag': B(d === 'square' ? rr(9, 18, 32, 32, 5) : d === 'drop' ? drop() : ci(25, 34, 16.5), 3); o.ring = [25, 10]; break;
+      case 'sign': o.tilt = -.12;
+        if (d === 'plate') B(rr(3, 6, 124, 36, 4), 4);
+        else { o.layers = '<svg viewBox="0 0 130 50">' + txt(v.text, 65, 24, 22, bg, 112) + '</svg>'; o.front = null; if (d !== 'plain') B(rr(8, 38, 114, 5, 1.5), 24, -12); }
+        break;
+    }
+    o.vb = vbox(o.front || o.layers); return o;
+  }
+  function tex(svg, cb) {
+    var vb = vbox(svg), img = new Image();
+    img.onload = function () { var k = 1024 / Math.max(vb[2], vb[3]), cv = document.createElement('canvas'); cv.width = Math.round(vb[2] * k); cv.height = Math.round(vb[3] * k);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); var t = new THREE.CanvasTexture(cv); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding; cb(t, vb); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  }
+  function viewer(el) {
+    var R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.outputEncoding = THREE.sRGBEncoding;
+    el.innerHTML = ''; el.appendChild(R.domElement);
+    var S = new THREE.Scene(); S.background = new THREE.Color('#151826');
+    S.add(new THREE.HemisphereLight(0xffffff, 0x445066, .95)); var L = new THREE.DirectionalLight(0xffffff, .75); L.position.set(60, 90, 140); S.add(L);
+    var C = new THREE.PerspectiveCamera(35, 1, 1, 5000), G = new THREE.Group(); S.add(G);
+    var rx = -.6, ry = 0, touched = false, drag = null, fit = 100, gen = 0;
+    function size() { var w = el.clientWidth, h = el.clientHeight; R.setSize(w, h, false); R.domElement.style.width = '100%'; R.domElement.style.height = '100%';
+      C.aspect = w / h; C.updateProjectionMatrix(); C.position.set(0, 0, fit / (2 * Math.tan(17.5 * Math.PI / 180)) / Math.min(1, C.aspect) * .95); }
+    el.addEventListener('pointerdown', function (e) { drag = [e.clientX, ry]; touched = true; });
+    el.addEventListener('pointermove', function (e) { if (drag) ry = drag[1] + (e.clientX - drag[0]) * .012; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, function () { drag = null; }); });
+    window.addEventListener('resize', size);
+    (function loop(t) { if (!el.isConnected) return; if (!touched) ry = Math.sin(t / 1600) * .55; G.rotation.set(rx, ry, 0); if (!el.hidden) R.render(S, C); requestAnimationFrame(loop); })(0);
+    function plane(t, vb, z, flip, col) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(vb[2], vb[3]), new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .4, roughness: .75, color: col || 0xffffff, side: flip ? THREE.BackSide : THREE.FrontSide }));
+      m.position.set(vb[0] + vb[2] / 2, -(vb[1] + vb[3] / 2), z); if (flip) m.scale.x = -1; return m;
+    }
+    return { set: function (list) {
+      var my = ++gen; while (G.children.length) G.remove(G.children[0]);
+      var P = list.map(function (x) { return parts(x.it, x.v, x.c, x.d); }), n = P.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+      var cw = Math.max.apply(null, P.map(function (o) { return o.vb[2]; })) + 10, ch = Math.max.apply(null, P.map(function (o) { return o.vb[3]; })) + 10;
+      fit = Math.max(cols * cw, rows * ch * 1.1); rx = Math.min.apply(null, P.map(function (o) { return o.tilt; })) === -.12 ? -.12 : -.6; size();
+      P.forEach(function (o, k) {
+        var g = new THREE.Group(), cx = (k % cols - (cols - 1) / 2) * cw, cy = -(Math.floor(k / cols) - (rows - 1) / 2) * ch;
+        g.position.set(cx - (o.vb[0] + o.vb[2] / 2), cy + (o.vb[1] + o.vb[3] / 2), 0); G.add(g);
+        var top = 0;
+        o.body.forEach(function (b) { var m = new THREE.Mesh(new THREE.ExtrudeGeometry(b.s, { depth: b.d, bevelEnabled: false, curveSegments: 48 }), new THREE.MeshStandardMaterial({ color: b.c, roughness: .8 }));
+          m.position.z = b.z; g.add(m); if (!b.z) top = Math.max(top, b.d); });
+        if (o.ring) { var tr = new THREE.Mesh(new THREE.TorusGeometry(5, 1.5, 16, 40), new THREE.MeshStandardMaterial({ color: o.body[0].c, roughness: .8 })); tr.position.set(o.ring[0], -o.ring[1], 1.5); g.add(tr); }
+        if (o.front) tex(o.front, function (t, vb) { if (my === gen) g.add(plane(t, vb, top + .05)); });
+        if (o.back) tex(o.back, function (t, vb) { if (my === gen) g.add(plane(t, vb, -.05, true)); });
+        if (o.layers) tex(o.layers, function (t, vb) { if (my !== gen) return; for (var i = 0; i < 16; i++) g.add(plane(t, vb, i * .55, false, i < 15 ? 0x8a8f99 : 0xffffff)); });
+      });
+    } };
+  }
+  function view3d(el, list) { three(function () { if (!el._v) el._v = viewer(el); el._v.set(list); }); }
 
   /* 一覧: 見本の入力で完成図を描く・場面で絞る */
   document.querySelectorAll('[data-preview]').forEach(function (el) {
@@ -94,7 +193,17 @@
     var it = item(form.dataset.id);
     var color = function () { var r = form.querySelector('input[name=color]:checked'); return r ? r.value : it.colors[0]; };
     var design = function () { var r = form.querySelector('input[name=design]:checked'); return r ? r.value : it.designs[0].id; };
-    var vals = function () { var v = {}; it.fields.forEach(function (f) { v[f.key] = $('f-' + f.key).value.trim(); }); return v; };
+    var vals = function () { var v = {}; it.fields.forEach(function (f) { v[f.key] = f.type === 'logo' ? (form.dataset.logo || '') : $('f-' + f.key).value.trim(); }); return v; };
+    var mode3d = false, timer = 0, last = null;
+    var logoIn = $('f-logo');
+    if (logoIn) {
+      logoIn.addEventListener('change', function () { var fl = logoIn.files[0]; if (!fl) return; logoFrom(fl, function (b) { form.dataset.logo = b; $('f-logo-x').hidden = !b; check(); }); });
+      $('f-logo-x').addEventListener('click', function () { form.dataset.logo = ''; logoIn.value = ''; $('f-logo-x').hidden = true; check(); });
+    }
+    document.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () {
+      mode3d = b.dataset.view === '3d'; document.querySelectorAll('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      $('made-pv').hidden = mode3d; $('made-3d').hidden = !mode3d; if (mode3d) view3d($('made-3d'), [last]);
+    }); });
     var check = function () {
       var v = vals(), msg = '', ok = true;
       it.fields.forEach(function (f) {
@@ -106,6 +215,8 @@
       });
       var show = {}; it.fields.forEach(function (f) { show[f.key] = v[f.key] || it.sample[f.key] || ''; });
       $('made-pv').innerHTML = render(it, show, color(), design());
+      last = { it: it, v: show, c: color(), d: design() };
+      if (mode3d) { clearTimeout(timer); timer = setTimeout(function () { view3d($('made-3d'), [last]); }, 250); }
       form.querySelectorAll('[data-dpv]').forEach(function (el) { el.innerHTML = render(it, show, color(), el.dataset.dpv); });
       $('made-warn').textContent = msg; $('made-add').disabled = !ok; return ok;
     };
@@ -128,22 +239,30 @@
     var enc = function (s) { var u = new TextEncoder().encode(s), x = ''; for (var i = 0; i < u.length; i++) x += String.fromCharCode(u[i]); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
     var sum = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('000' + (h % 65536).toString(16).toUpperCase()).slice(-4); };
     var dname = function (t, d) { var m = (t.designs || []).filter(function (y) { return y.id === d; })[0]; return m ? m.name : ''; };
-    var line = function (x) { var t = item(x.i); return t.name + ' / ' + dname(t, x.d) + ' / ' + x.c + ' / ' + x.q + '個' + Object.keys(x.f).map(function (k) { return x.f[k] ? ' / ' + x.f[k] : ''; }).join(''); };
+    var line = function (x) { var t = item(x.i); return t.name + ' / ' + dname(t, x.d) + ' / ' + x.c + ' / ' + x.q + '個' + Object.keys(x.f).map(function (k) { return x.f[k] ? ' / ' + (k === 'logo' ? 'ロゴあり' : x.f[k]) : ''; }).join(''); };
     var draw = function () {
       var cart = load(), n = cart.reduce(function (a, x) { return a + x.q; }, 0);
       list.innerHTML = cart.length ? cart.map(function (x, k) {
         var t = item(x.i); return '<li><div class="pv-s">' + render(t, x.f, x.c, x.d) + '</div><span><b>' + esc(t.name) + '</b> ' + esc(dname(t, x.d)) + ' / ' + esc(x.c) + ' × ' + x.q +
-          '<small>' + Object.keys(x.f).map(function (key) { return esc(x.f[key]); }).filter(Boolean).join(' ・ ') + '</small></span><button type="button" data-k="' + k + '">削除</button></li>';
+          '<small>' + Object.keys(x.f).map(function (key) { return key === 'logo' ? (x.f[key] ? 'ロゴあり' : '') : esc(x.f[key]); }).filter(Boolean).join(' ・ ') + '</small></span><button type="button" data-k="' + k + '">削除</button></li>';
       }).join('') : '<li class="none">まだ入っていません。<a href="/made/">カタログから選ぶ</a></li>';
       $('made-count').textContent = n; $('made-order').disabled = !cart.length; $('made-result').hidden = true;
       list.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { var c = load(); c.splice(+b.dataset.k, 1); save(c); draw(); }); });
+      $('made-3dall').hidden = !cart.length; if (!cart.length) $('made-3d').hidden = true;
+      if (!$('made-3d').hidden) all3d();
     };
+    var all3d = function () { view3d($('made-3d'), load().map(function (x) { return { it: item(x.i), v: x.f, c: x.c, d: x.d }; })); };
+    $('made-3dall').addEventListener('click', function () { $('made-3d').hidden = false; all3d(); $('made-3d').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('made-order').addEventListener('click', function () {
       var cart = load(); if (!cart.length) return;
       var b = enc(JSON.stringify({ v: 3, items: cart })), chk = sum(b), no = 'SC-' + chk;
       var short = cart.map(function (x) { return item(x.i).name + '（' + dname(item(x.i), x.d) + '）' + x.c + ' ×' + x.q; }).join('、') + '（合計' + cart.reduce(function (a, x) { return a + x.q; }, 0) + '個）';
       $('made-no').textContent = no; $('made-lines').textContent = short;
       $('made-code').textContent = '【MADE IN SEADICE 注文】\n注文番号: ' + no + '\n' + cart.map(line).join('\n') + '\n注文コード: SC1.' + b + '.' + chk;
+      var n = cart.reduce(function (a, x) { return a + x.q; }, 0), one = n === 1 && item(cart[0].i).mercari;
+      var yen = cart.every(function (x) { return item(x.i).price; }) ? cart.reduce(function (a, x) { return a + item(x.i).price * x.q; }, 0) : 0;
+      $('made-total').textContent = yen ? (one ? '値段 ' : '目安 ') + yen.toLocaleString() + '円（税込・送料込）' + (one ? '' : '。まとめて送る分、専用出品では送料を安くします') : '値段は準備中です';
+      $('route-one').hidden = !one; $('route-many').hidden = !!one; if (one) $('made-one').href = one;
       $('made-result').hidden = false; $('made-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       try { localStorage.setItem('made_last_order', $('made-code').textContent); } catch (e) {}
     });
