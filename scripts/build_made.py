@@ -30,7 +30,7 @@ URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
 SHOP_URL = ""   # メルカリの「MADE IN SEADICE オーダー受付」の出品 URL。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
-JS_V = 7
+JS_V = 8
 e = html.escape
 
 CSS = """
@@ -210,8 +210,8 @@ def steps_many(shop):
 
 
 FLOW_HTML = '<ol class="flow">' + "".join(f'<li><div class="ic">{ico(i)}</div><b>{t}</b><span>{s}</span></li>' for i, t, s in FLOW) + '</ol>'
-TIERS = ('<div class="tiers"><div><small>2〜4個目</small><b>−200<em>円</em></b></div><div><small>5〜9個目</small><b>−300<em>円</em></b></div>'
-         '<div><small>10個目から</small><b>−350<em>円</em></b></div></div>')
+TIERS = ('<div class="tiers"><div><small>2〜4個目</small><b>−100<em>円</em></b></div><div><small>5〜9個目</small><b>−200<em>円</em></b></div>'
+         '<div><small>10個目から</small><b>−500<em>円</em></b></div></div>')
 
 
 def build_index(cat):
@@ -286,7 +286,7 @@ def build_item(it):
             '<p class="added" id="made-added" hidden>カートに入れました。<a href="/made/#catalog">ほかの品も選ぶ</a> ・ <a href="/made/cart/">カートを見る</a></p></form>')
     spec = [(I_RULER, f'<b>大きさ</b>　{e(it["size"])}'),
             (I_TRUCK, f'<b>届け方</b>　らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）・送料込'),
-            (I_YEN, '<b>まとめ買い</b>　2〜4個目は1つ200円引き・5〜9個目は300円引き・10個目から350円引き'),
+            (I_YEN, '<b>まとめ買い</b>　2〜4個目は1つ100円引き・5〜9個目は200円引き・10個目から500円引き'),
             (I_LOCK, f'<b>お願い</b>　{e(it["note"])}'),
             (I_CUBE, '<b>見た目</b>　3Dプリントなので、表面に細い線が見えます。完成図は目安です')]
     body = (f'<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / <a href="/made/#catalog">カタログ</a> / {e(it["name"])}</p>'
