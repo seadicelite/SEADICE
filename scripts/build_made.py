@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
 """MADE IN SEADICE（seadice.win/made/）を made/catalog.json から作る。日本限定・日本語（2026-12-04 ユーザー決定）。
 
-- 一覧 /made/ … 画像（型の完成図）を並べ、場面で絞る
-- 品 /made/{id}/ … その品に要る入力欄だけ・デザインを選ぶ・その場で変わる完成図・カートへ
-- カート /made/cart/ … 注文コード（SC1.…、読むのは scripts/craft_order.py）→ 1点はその品の出品、2点以上は受付の出品→専用出品
-- 注文の流れ /made/guide/ … メルカリの言葉で流れ・配送・値段・よくある質問
+おしゃれなオンラインのオーダーメイド3Dプリント店（2026-12-06）。サイトの他のページ（暗い見た目）とは分けて、
+明るい店の見た目を自前の CSS で持つ（apply_page_type.py は当てない）。
+言葉: 「スマホからでも簡単に作れる事業用アイテム」「事業をサポート、加速させる半オーダーメイド」。
+
+- 一覧 /made/ … ヒーロー・カタログ（場面で絞る）・購入の流れ・まとめ買いの値引き
+- 品 /made/{id}/ … デザイン・入力欄・色・個数、平面／3Dの完成図、カートへ
+- カート /made/cart/ … まとめて3D・合計（まとめ買い値引き）・注文コード（SC1.…、読むのは scripts/craft_order.py）
+  → 1点はその品のメルカリ出品、2点以上は受付の出品→専用出品
+- 購入の流れ /made/guide/ … メルカリの言葉で流れ・値段・よくある質問
 向きは「サイト → メルカリ」だけ。メルカリの出品文に seadice.win は書かない（外部サイト誘導にしない。2026-12-06）。
-値段は catalog.json の price（税込・送料込・円）。None の間は「準備中」と出す。
-言葉: 事業をサポート、加速させるアイテムを作れる半オーダーメイドサイト（2026-12-06 ユーザー）
+値段は catalog.json の price（税込・送料込・円。利益1つ約500円で決めた）。まとめ買い値引きは made.js の off()。
 入れた内容は端末の中だけで使い、SEADICE のサーバーには送らない（登録・個人情報の収集をしない約束）。
-品を足すときは made/catalog.json に1件足し、kobo/designs/ に型を1本作って実行する。
-完成図・カート・注文コードの動きは p/made/made.js（手で書いたファイル）。
+品を足すときは made/catalog.json に1件足し、kobo/designs/ に型を1本作る。動きは p/made/made.js（手で書いたファイル）。
 """
 import html
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_kobo import CSS, PUB, crumbs, write  # noqa: E402  同じ見た目・同じ書き方にそろえる
+from build_kobo import PUB, crumbs, write  # noqa: E402
 
 CAT = ROOT / "made/catalog.json"
 OUT = ROOT / "p/made"
@@ -28,84 +30,173 @@ URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
 SHOP_URL = ""   # メルカリの「MADE IN SEADICE オーダー受付」の出品 URL。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
+JS_V = 7
 e = html.escape
 
-MCSS = """
-[hidden]{display:none!important}
-.soon{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#2F7BFF;color:#05050C;font-size:14px;font-weight:700;padding:10px var(--sd-g,16px)}.soon b{background:#05050C;color:#fff;border-radius:4px;padding:2px 8px;font-size:13px}
-.m-hero{padding:8px 0 4px}.m-hero h1{font-size:clamp(30px,8vw,48px);letter-spacing:.04em;line-height:1.15}.m-hero h1 span{color:#2F7BFF}
-.m-flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0 8px;counter-reset:f}.m-flow li{counter-increment:f;text-align:center;font-size:12px;color:#b6c0cf;line-height:1.4}
-.m-flow li::before{content:counter(f);display:flex;margin:0 auto 6px;width:28px;height:28px;border-radius:50%;background:#2F7BFF;color:#05050C;font-weight:800;align-items:center;justify-content:center}
-.scenes{display:flex;gap:8px;overflow-x:auto;margin:24px 0 12px;padding-bottom:4px}.scenes button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2a2a44;background:transparent;color:#b6c0cf;font:inherit;font-size:14px;cursor:pointer}
-.scenes button[aria-pressed=true]{background:#2F7BFF;border-color:#2F7BFF;color:#05050C;font-weight:700}
-.m-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(min-width:760px){.m-grid{grid-template-columns:repeat(3,1fr)}}
-.made-item{display:block;border:1px solid #2a2a44;border-radius:10px;overflow:hidden;color:#e2e8f0;text-decoration:none;background:#0C0C1A}.made-item:hover{border-color:#2F7BFF}
-.made-item .pv{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#151826;padding:14%}.made-item .pv svg{width:100%;height:100%}
-.made-item p{padding:10px 12px 12px;font-size:14px;font-weight:700;line-height:1.45}.made-item small{display:block;font-weight:400;font-size:12px;color:#7c8aa0;margin-top:2px}
-.made-item .sc{display:inline-block;font-size:11px;color:#2F7BFF;border:1px solid #2F7BFF;border-radius:4px;padding:0 6px;margin-bottom:4px;font-weight:600}
-.m-cart{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#2F7BFF;color:#05050C;font-weight:800;text-decoration:none;box-shadow:0 6px 20px #0008}
-.m-cart b{background:#05050C;color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px}
-.m-pv{background:#151826;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8%;aspect-ratio:4/3;margin:16px 0}.m-pv svg{width:100%;height:100%}
-.m-form label,.m-form legend{display:block;font-size:14px;margin:16px 0 6px;color:#e2e8f0}.m-form fieldset{border:0}
-.m-form input[type=text],.m-form input[type=url]{width:100%;min-height:48px;font:inherit;font-size:16px;color:#e2e8f0;background:#05050C;border:1px solid #2a2a44;border-radius:6px;padding:0 12px}
-.m-form .hint{font-size:12px;color:#7c8aa0;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #2a2a44;border-radius:999px;cursor:pointer;font-size:14px}
-.chips input{accent-color:#2F7BFF}.chips label:has(input:checked){border-color:#2F7BFF;color:#fff}
-.dz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dz label{margin:0;border:1px solid #2a2a44;border-radius:8px;padding:8px;cursor:pointer;text-align:center;font-size:12px;color:#b6c0cf}
-.dz label:has(input:checked){border-color:#2F7BFF;box-shadow:0 0 0 1px #2F7BFF;color:#fff}.dz input{position:absolute;opacity:0;pointer-events:none}.dz .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#151826;border-radius:6px;margin-bottom:6px;padding:10%}.dz svg{width:100%;height:100%}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:48px;height:48px;border-radius:6px;border:1px solid #2a2a44;background:#05050C;color:#e2e8f0;font-size:20px;cursor:pointer}
-.qty input{width:72px;min-height:48px;text-align:center;font:inherit;font-size:16px;color:#e2e8f0;background:#05050C;border:1px solid #2a2a44;border-radius:6px}
-.m-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:8px;background:#2F7BFF;color:#05050C;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
-.m-btn:disabled{opacity:.4;cursor:default}.m-btn.sub{background:transparent;border:1px solid #2F7BFF;color:#2F7BFF}
-#made-warn{font-size:13px;margin-top:8px}.added{margin-top:10px;font-size:14px}.added a{color:#7dd3fc}
-.m-note{font-size:13px;color:#b6c0cf;border-left:3px solid #2F7BFF;padding:6px 0 6px 12px;margin:20px 0}
-.cartlist{list-style:none;padding:0}.cartlist li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid #1a1a2e;padding:12px 0;font-size:14px}
-.cartlist .pv-s{background:#151826;border-radius:6px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:8%}.cartlist .pv-s svg{width:100%;height:100%}
-.cartlist small{display:block;color:#7c8aa0;font-size:12px;word-break:break-all}.cartlist button{min-height:40px;padding:0 12px;border:1px solid #2a2a44;border-radius:6px;background:transparent;color:#b6c0cf;font:inherit;white-space:nowrap;cursor:pointer}
-.cartlist .none{display:block;color:#7c8aa0}.cartlist .none a{color:#7dd3fc}
-.res{border:1px solid #2F7BFF;border-radius:10px;padding:16px;margin:20px 0}.res .no{font-size:15px}.res .no b{font-size:30px;letter-spacing:.06em;margin-left:6px}
-#made-code,#made-lastcode{display:block;white-space:pre-wrap;word-break:break-all;font-size:13px;color:#b6c0cf;background:#05050C;border:1px solid #1a1a2e;border-radius:6px;padding:10px;margin:10px 0}
-.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0 12px;display:grid;gap:12px}.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:2px 10px;font-size:14px}
-.m-view{display:flex;gap:6px;margin-top:16px}.m-view button{flex:1;min-height:40px;border-radius:999px;border:1px solid #2a2a44;background:transparent;color:#b6c0cf;font:inherit;font-size:14px;cursor:pointer}.m-view button[aria-pressed=true]{background:#2F7BFF;border-color:#2F7BFF;color:#05050C;font-weight:700}
-.m-3d{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#151826;margin:16px 0;touch-action:pan-y;cursor:grab}.m-3d canvas{display:block}
-.logo-in{display:flex;gap:8px;align-items:center}.logo-in input{font-size:14px;color:#b6c0cf;min-height:44px}.logo-in button{min-height:40px;padding:0 12px;border:1px solid #2a2a44;border-radius:6px;background:transparent;color:#b6c0cf;font:inherit;cursor:pointer}
-.price{display:block;font-size:13px;color:#7c8aa0;margin-top:4px;font-weight:400}.price b{color:#e2e8f0;font-size:15px}
-.m-buy{display:grid;gap:6px;border:1px solid #2a2a44;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px}.m-buy .p b{font-size:24px}.m-buy span{color:#b6c0cf;font-size:13px}
-.faq details{border-bottom:1px solid #1a1a2e;padding:12px 0}.faq summary{font-weight:700;cursor:pointer;font-size:15px}.faq p{color:#b6c0cf;font-size:14px;margin-top:8px;line-height:1.8}
-.words{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;margin:12px 0}.words dt{font-weight:700;color:#2F7BFF}.words dd{color:#b6c0cf}
-.steps li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#2F7BFF;color:#05050C;font-weight:800;display:flex;align-items:center;justify-content:center}.steps span{color:#b6c0cf;font-size:13px}.steps a{color:#7dd3fc}
+CSS = """
+:root{--bg:#F6F6F3;--card:#fff;--tile:#ECEDEF;--ink:#0B0B12;--ink2:#474C57;--muted:#8A909C;--line:#E3E4E7;--blue:#2F7BFF;--g:16px;--en:'Unbounded',-apple-system,sans-serif}
+@media(min-width:600px){:root{--g:28px}}@media(min-width:960px){:root{--g:48px}}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif;line-height:1.75;overflow-x:clip}
+a{color:inherit}img,svg{display:block}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--g)}
+.soon{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:7px var(--g);letter-spacing:.04em}.soon b{color:var(--blue);margin-right:8px}
+header{position:sticky;top:0;z-index:30;background:rgba(246,246,243,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--en);font-weight:600;font-size:13px;letter-spacing:.08em;white-space:nowrap}.brand svg{width:26px;height:26px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+header nav a{text-decoration:none;font-size:13px;color:var(--ink2);padding:8px 10px;border-radius:999px}header nav a:hover{color:var(--ink)}
+.cart-ic{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff!important;padding:0!important}
+.cart-ic svg{width:20px;height:20px}.cart-ic b{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:999px;background:var(--blue);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+@media(max-width:480px){header nav .hide-s{display:none}.brand{font-size:11px}}
+.eyebrow{font-family:var(--en);font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+h1,h2{letter-spacing:-.01em;line-height:1.3}
+.hero{display:grid;gap:28px;padding:40px 0 48px}@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:72px 0}}
+.hero h1{font-size:clamp(34px,9vw,64px);font-weight:800;margin:14px 0 16px;line-height:1.2}.hero h1 span{color:var(--blue)}
+.hero p.sub{color:var(--ink2);font-size:15px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.3;cursor:default;transform:none}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.blue{background:var(--blue)}.btn.full{width:100%}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:1}
+.collage div{background:var(--tile);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:14%}.collage div:first-child{grid-row:span 2;padding:12%}
+.collage svg,.tile svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(11,11,18,.16))}
+.points{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}@media(min-width:760px){.points{grid-template-columns:repeat(4,1fr)}}
+.points li{list-style:none;background:var(--bg);display:flex;align-items:center;gap:10px;padding:16px var(--g);font-size:13px;font-weight:600}.points svg{width:22px;height:22px;color:var(--blue);flex:none}
+section{padding:56px 0}.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}.sec-h h2{font-size:clamp(24px,6vw,34px);font-weight:800;margin-top:6px}
+.scenes{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--g)*-1) 18px;padding:0 var(--g) 4px;scrollbar-width:none}
+.scenes button{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
+.scenes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
+.made-item{display:block;text-decoration:none;color:var(--ink)}.made-item .tile{aspect-ratio:1;background:var(--tile);border-radius:18px;display:flex;align-items:center;justify-content:center;padding:16%;transition:transform .25s}
+.made-item:hover .tile{transform:scale(1.015)}.made-item .meta{padding:10px 2px 0}.made-item .sc{font-size:11px;color:var(--muted)}
+.made-item .nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;line-height:1.45}.made-item .nm span{white-space:nowrap}.made-item small{display:block;color:var(--ink2);font-size:12px}
+.price em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400}
+.flow{list-style:none;display:grid;gap:12px;counter-reset:f}@media(min-width:900px){.flow{grid-template-columns:repeat(5,1fr)}}
+.flow li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+@media(min-width:900px){.flow li{grid-template-columns:1fr;align-content:start}}
+.flow .ic{grid-row:span 2;position:relative;width:48px;height:48px;border-radius:14px;background:var(--tile);display:flex;align-items:center;justify-content:center}.flow .ic svg{width:24px;height:24px}
+@media(min-width:900px){.flow .ic{grid-row:auto;margin-bottom:8px}}
+.flow .ic::after{content:counter(f);position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--en)}
+.flow b{font-size:15px}.flow span{font-size:13px;color:var(--ink2);line-height:1.6}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiers div{background:var(--ink);color:#fff;border-radius:18px;padding:18px 14px}.tiers div:nth-child(3){background:var(--blue)}
+.tiers small{display:block;font-size:12px;opacity:.7}.tiers b{font-family:var(--en);font-size:clamp(20px,5vw,30px);font-weight:600}.tiers b em{font-style:normal;font-size:12px;margin-left:2px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}.note a{color:var(--blue)}
+.crumb{font-size:12px;color:var(--muted);padding:18px 0 0}.crumb a{color:var(--muted)}
+.item{display:grid;gap:24px;padding:16px 0 56px}@media(min-width:900px){.item{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}.item .stage{position:sticky;top:80px}}
+.stage .tile,.m-3d{aspect-ratio:1;background:var(--tile);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:12%}
+.m-3d{padding:0;overflow:hidden;touch-action:pan-y;cursor:grab}.m-3d canvas{display:block}
+.m-view{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
+.m-view button{min-height:36px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}.m-view button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.stage .tip{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+.item h1{font-size:clamp(26px,6.5vw,38px);font-weight:800;margin:6px 0 4px}.item .lead{color:var(--ink2);font-size:14px}
+.item .bigprice{font-size:28px;font-weight:600;margin:12px 0 2px;font-family:var(--en)}.item .bigprice em{font-family:-apple-system,sans-serif;font-style:normal;font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+.m-form{margin-top:8px}.m-form fieldset{border:0;margin-top:22px}.m-form legend,.m-form label.lb{display:block;font-size:13px;font-weight:700;margin:22px 0 8px}.m-form fieldset legend{margin-top:0}
+.m-form input[type=text],.m-form input[type=url]{width:100%;min-height:52px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.m-form input:focus{outline:none;border-color:var(--ink)}.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.dz{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dz label{position:relative;cursor:pointer;text-align:center;font-size:12px;color:var(--ink2)}
+.dz input{position:absolute;opacity:0;pointer-events:none}.dz .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--tile);border-radius:14px;margin-bottom:6px;padding:14%;box-shadow:inset 0 0 0 1.5px transparent}
+.dz svg{width:100%;height:100%}.dz label:has(input:checked) .d{box-shadow:inset 0 0 0 2px var(--ink)}.dz label:has(input:checked){color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 10px;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-size:13px}
+.chips input{position:absolute;opacity:0;pointer-events:none}.chips i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.chips label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px}
+.qty button{width:48px;height:48px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}.qty input{width:52px;height:48px;border:0;text-align:center;font:inherit;font-size:16px;background:transparent;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.logo-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.logo-in input{font-size:13px;color:var(--ink2)}.logo-in button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;font-size:13px;cursor:pointer}
+#made-warn{font-size:13px;color:#D33;margin-top:10px}.added{margin-top:12px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.added a{color:var(--blue);font-weight:700}
+.spec{list-style:none;margin-top:26px;border-top:1px solid var(--line)}.spec li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.spec svg{width:20px;height:20px;flex:none;color:var(--ink);margin-top:2px}.spec b{color:var(--ink)}
+.page{padding:16px 0 64px;max-width:760px}.page h1{font-size:clamp(28px,7vw,40px);font-weight:800;margin:8px 0 12px}.page h2{font-size:20px;font-weight:800;margin:40px 0 14px}.page .lead{color:var(--ink2)}
+.cartlist{list-style:none;margin-top:16px}.cartlist li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;font-size:14px}
+.cartlist .pv-s{background:var(--tile);border-radius:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:12%}.cartlist .pv-s svg{width:100%;height:100%}
+.cartlist small{display:block;color:var(--muted);font-size:12px;word-break:break-all}.cartlist button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
+.cartlist li.none{display:block;text-align:center;color:var(--muted);padding:32px}.cartlist .none a{color:var(--blue);font-weight:700}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12px;color:var(--ink2);margin:6px 0 16px}
+.stack{display:grid;gap:10px}.m-3d.wide{aspect-ratio:4/3}
+.res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:24px}.res h2{margin-top:0}.res .no{font-size:14px;color:var(--ink2)}.res .no b{font-family:var(--en);font-weight:600;font-size:28px;color:var(--ink);margin-left:8px}
+#made-total{font-weight:700;font-size:15px;margin:10px 0}
+#made-code,#made-lastcode{display:block;white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--ink2);background:var(--bg);border-radius:12px;padding:12px;margin:12px 0;font-family:ui-monospace,Menlo,monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px;margin:12px 0 16px}.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:2px 12px;font-size:14px}
+.steps li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:var(--en)}.steps span{color:var(--ink2);font-size:13px}
+.words{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}.words dt{font-weight:700}.words dd{color:var(--ink2)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{font-weight:700;cursor:pointer;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--muted)}.faq details[open] summary::after{content:'−'}.faq p{color:var(--ink2);font-size:14px;margin-top:8px}
+footer{background:var(--ink);color:#B8BCC6;font-size:12px;padding:40px 0 48px;margin-top:24px}footer .wrap{display:grid;gap:18px}footer .brand{color:#fff}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer a{text-decoration:none}footer a:hover{color:#fff}
 """
 
+MARK = ('<svg viewBox="30 30 240 240" aria-hidden="true"><path fill="currentColor" d="M58 30H242A28 28 0 0 1 270 58V86H86V159H196V196H30V58A28 28 0 0 1 58 30Z"/>'
+        '<path fill="#2F7BFF" d="M270 104V242A28 28 0 0 1 242 270H58A28 28 0 0 1 30 242V214H214V141H104V104Z"/></svg>')
 
-def head(title, desc, url, ld, typ="website"):
+
+def ico(d):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+I_CART = "M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2M10 20.5h.01M17 20.5h.01"
+I_GRID = "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
+I_EDIT = "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 8h6M9 12h6M9 16h3"
+I_CODE = "M4 7h16M4 12h16M4 17h10M18 15l2 2-2 2"
+I_BAG = "M5 8h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8zM9 8V6a3 3 0 0 1 6 0v2"
+I_BOX = "M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"
+I_PHONE = "M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2"
+I_CUBE = "M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM12 12l8.5-4.7M12 12v9.5M12 12L3.5 7.3"
+I_YEN = "M6 3l6 8 6-8M12 11v10M7 12h10M7 16h10"
+I_LOCK = "M6 10h12v10H6zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"
+I_TRUCK = "M2.5 6h11v10h-11zM13.5 9.5h4l3 3V16h-7zM6.5 18.5a1.5 1.5 0 1 0 0-.01M17 18.5a1.5 1.5 0 1 0 0-.01"
+I_RULER = "M3 15l12-12 6 6-12 12zM7 11l2 2M10 8l2 2M13 5l2 2"
+SWATCH = {"白": "#F2F3F5", "黒": "#1E2026", "青": "#2F7BFF", "グレー": "#9AA1AC", "白地に黒": "linear-gradient(135deg,#F2F3F5 50%,#05050C 50%)"}
+
+FLOW = [(I_GRID, "選ぶ", "カタログから品とデザインを選ぶ"),
+        (I_EDIT, "入れる", "店名・URL・ロゴを入れて、3Dで確かめる"),
+        (I_CODE, "注文コード", "カートで発行して、コピーか保存"),
+        (I_BAG, "メルカリで購入", "1つはその品の出品、2つ以上は専用出品。取引メッセージにコードを貼る"),
+        (I_BOX, "届く", "1つずつ刷って確かめ、らくらくメルカリ便で")]
+
+
+def head(title, desc, url, ld, noindex=False):
     return (f'<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{e(title)}</title>\n<meta name="description" content="{e(desc, quote=True)}">\n<link rel="canonical" href="{url}">\n'
+            + ('<meta name="robots" content="noindex">\n' if noindex else '') +
+            '<meta name="theme-color" content="#F6F6F3">\n'
             f'<meta property="og:title" content="{e(title, quote=True)}">\n<meta property="og:description" content="{e(desc, quote=True)}">\n'
-            f'<meta property="og:url" content="{url}">\n<meta property="og:type" content="{typ}">\n<meta name="twitter:card" content="summary">\n'
-            f'<link rel="icon" type="image/png" href="/favicon.png">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-            f'<style>{CSS}{MCSS}</style>\n</head>\n')
+            f'<meta property="og:url" content="{url}">\n<meta property="og:type" content="website">\n<meta name="twitter:card" content="summary">\n'
+            '<link rel="icon" type="image/png" href="/favicon.png">\n'
+            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&display=swap">\n'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+            f'<style>{CSS}</style>\n</head>\n')
 
 
-NAV = ('<nav>\n  <a href="/" class="nav-logo">SEADICE</a>\n  <a href="/made/">MADE IN SEADICE</a>\n  <a href="/made/guide/">注文の流れ</a>\n</nav>\n')
-SOON = '' if READY else '<p class="soon" role="status"><b>現在準備中</b>注文はまだ受け付けていません。見本とコードの作り方は試せます。</p>\n'
-CART_BTN = '<a class="m-cart" href="/made/cart/">カート <b data-cart-count hidden>0</b></a>\n'
-FOOT = ('<footer><p><a href="/made/">MADE IN SEADICE</a> | <a href="/made/guide/">注文の流れ</a> | <a href="/kobo/">SEADICE CRAFT</a> | <a href="/kobo/shop/">お買い物について</a> | '
-        '<a href="/promise/">七ヶ条</a> | &copy; SEADICE</p></footer>\n</body>\n</html>\n')
+SOON = '' if READY else '<p class="soon" role="status"><b>現在準備中</b>注文はまだ受け付けていません。作る・3Dで見る・注文コードは試せます</p>\n'
+HEADER = ('<header><div class="wrap"><a class="brand" href="/made/">' + MARK + 'MADE IN SEADICE</a>'
+          '<nav aria-label="MADE IN SEADICE"><a class="hide-s" href="/made/#catalog">カタログ</a><a href="/made/guide/">購入の流れ</a>'
+          '<a class="cart-ic" href="/made/cart/" aria-label="カート">' + ico(I_CART) + '<b data-cart-count hidden>0</b></a></nav></div></header>\n')
+FOOT = ('<footer><div class="wrap"><a class="brand" href="/made/">' + MARK + 'MADE IN SEADICE</a>'
+        '<p>スマホからでも簡単に作れる事業用アイテム。1つずつ3Dプリントして、日本国内にお届けします。</p>'
+        '<nav><a href="/made/#catalog">カタログ</a><a href="/made/guide/">購入の流れ</a><a href="/made/cart/">カート</a>'
+        '<a href="/kobo/">SEADICE CRAFT</a><a href="/kobo/shop/">お買い物について</a><a href="/promise/">七ヶ条</a><a href="/">SEADICE</a></nav>'
+        '<p>&copy; SEADICE</p></div></footer>\n</body>\n</html>\n')
 
 
 def scripts(cat):
     data = [{k: it[k] for k in ("id", "name", "shape", "colors", "fields", "sample", "designs", "price", "mercari")} for it in cat]
     return ('<script src="/made/qrcode.min.js"></script>\n'
             f'<script>window.MADE={json.dumps(data, ensure_ascii=False)};window.MADE_SHOP={json.dumps(SHOP_URL)};</script>\n'
-            '<script src="/made/made.js?v=6"></script>\n')
+            f'<script src="/made/made.js?v={JS_V}"></script>\n')
 
 
-def yen(it):
-    return f'<b>{it["price"]:,}円</b>（税込・送料込）' if it.get("price") else '値段は準備中'
+def page(title, desc, url, ld, body, cat, noindex=False):
+    return head(title, desc, url, ld, noindex) + "<body>\n" + SOON + HEADER + "<main>\n" + body + "</main>\n" + scripts(cat) + FOOT
+
+
+def yen(it, big=False):
+    if not it.get("price"):
+        return '値段は準備中'
+    return f'{it["price"]:,}円<em>税込・送料込</em>' if big else f'<span class="price"><b>{it["price"]:,}円</b></span>'
 
 
 STEPS_ONE = ('<ol class="steps">'
-             '<li><b>その品の出品で購入手続き</b><span>下のボタンからメルカリの出品を開いて、そのまま購入してください</span></li>'
+             '<li><b>その品の出品で購入手続き</b><span>カートのボタンからメルカリの出品を開いて、そのまま購入してください</span></li>'
              '<li><b>取引メッセージに注文コードを貼る</b><span>購入したら、取引メッセージに「注文コード」をまるごと貼ってください</span></li>'
              '<li><b>届くのを待つ</b><span>刷って、開くページを確かめてから、らくらくメルカリ便（ネコポス）で送ります</span></li></ol>')
 
@@ -118,8 +209,13 @@ def steps_many(shop):
             '<li><b>届くのを待つ</b><span>1つずつ刷って、開くページを確かめてから、らくらくメルカリ便で送ります</span></li></ol>')
 
 
+FLOW_HTML = '<ol class="flow">' + "".join(f'<li><div class="ic">{ico(i)}</div><b>{t}</b><span>{s}</span></li>' for i, t, s in FLOW) + '</ol>'
+TIERS = ('<div class="tiers"><div><small>2〜4個目</small><b>−200<em>円</em></b></div><div><small>5〜9個目</small><b>−300<em>円</em></b></div>'
+         '<div><small>10個目から</small><b>−350<em>円</em></b></div></div>')
+
+
 def build_index(cat):
-    desc = "事業をサポートし、加速させるアイテムを作れる半オーダーメイドサイト。型を選んで店の名前とページを入れるだけで、1つずつ3Dプリントしてお届けします。日本国内だけ。"
+    desc = "スマホからでも簡単に作れる事業用アイテム。型を選んで店の名前とページを入れ、3Dで確かめてメルカリで購入。1つずつ3Dプリントしてお届けします。日本国内だけ。"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": NAME, "url": URL, "description": desc, "publisher": PUB, "inLanguage": "ja"},
         crumbs((NAME, URL))]}
@@ -130,24 +226,31 @@ def build_index(cat):
     chips = '<button type="button" data-scene="all" aria-pressed="true">すべて</button>' + "".join(
         f'<button type="button" data-scene="{e(s)}" aria-pressed="false">{e(s)}</button>' for s in scenes)
     cards = "".join(
-        f'<a class="made-item" href="/made/{it["id"]}/" data-scene="{e(it["scene"])}"><div class="pv" data-preview="{it["id"]}"></div>'
-        f'<p><span class="sc">{e(it["scene"])}</span><br>{e(it["name"])}<small>{e(it["how"])}・デザイン{len(it["designs"])}種</small><span class="price">{yen(it)}</span></p></a>'
+        f'<a class="made-item" href="/made/{it["id"]}/" data-scene="{e(it["scene"])}"><div class="tile" data-preview="{it["id"]}"></div>'
+        f'<div class="meta"><span class="sc">{e(it["scene"])}・デザイン{len(it["designs"])}種</span><p class="nm">{e(it["name"])}{yen(it)}</p><small>{e(it["how"])}</small></div></a>'
         for it in cat)
-    body = (head(f"{NAME} | 事業を加速させるアイテムを、半オーダーメイドで", desc, URL, ld) + "<body>\n" + NAV + SOON +
-            '<main>\n  <div class="m-hero"><p class="breadcrumb"><a href="/">HOME</a> / MADE IN SEADICE</p>'
-            '<h1>MADE IN<br><span>SEADICE</span></h1>'
-            '<p class="lead"><b>事業をサポートし、加速させるアイテムを作れる、半オーダーメイドサイト。</b><br>型を選んで、店の名前とページを入れるだけ。1つずつ3Dプリントしてお届けします（日本国内だけ）。</p></div>\n'
-            '  <ol class="m-flow"><li>選ぶ</li><li>入れる</li><li>メルカリで購入</li><li>刷って届く</li></ol>\n'
-            f'  <div class="scenes" role="group" aria-label="使う場面で絞る">{chips}</div>\n  <div class="m-grid">{cards}</div>\n'
-            '  <p class="m-note">入れた内容は、この端末の中だけで使います。SEADICE のサーバーには送りません。支払いと配送はメルカリ（らくらくメルカリ便）です。<a href="/made/guide/" style="color:#7dd3fc">注文の流れ</a></p>\n'
-            '</main>\n' + CART_BTN + scripts(cat) + FOOT)
-    return write(OUT / "index.html", body)
+    ids = {it["id"] for it in cat}
+    col = [x for x in ("nfc-coaster", "nfc-card", "open-sign") if x in ids]
+    points = [(I_PHONE, "スマホで作れる"), (I_CUBE, "3Dで確かめる"), (I_YEN, "1つから・送料込"), (I_LOCK, "登録いらず")]
+    body = ('<div class="wrap"><div class="hero"><div><p class="eyebrow">Made to order · 3D printed</p>'
+            '<h1>スマホからでも、<br>簡単に作れる<br><span>事業用アイテム。</span></h1>'
+            '<p class="sub">事業をサポートし、加速させる半オーダーメイド。型を選んで、店の名前とページを入れるだけ。1つずつ3Dプリントして、日本国内にお届けします。</p>'
+            '<div class="cta"><a class="btn" href="#catalog">カタログを見る</a><a class="btn line" href="#flow">購入の流れ</a></div></div>'
+            '<div class="collage" aria-hidden="true">' + "".join(f'<div data-preview="{x}"></div>' for x in col) + '</div></div></div>\n'
+            '<ul class="points">' + "".join(f'<li>{ico(i)}{t}</li>' for i, t in points) + '</ul>\n'
+            f'<section id="catalog"><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Catalog</p><h2>カタログ</h2></div></div>'
+            f'<div class="scenes" role="group" aria-label="使う場面で絞る">{chips}</div><div class="grid">{cards}</div></div></section>\n'
+            f'<section id="flow"><div class="wrap"><div class="sec-h"><div><p class="eyebrow">How to order</p><h2>購入の流れ</h2></div></div>{FLOW_HTML}'
+            '<p class="note">支払いと配送はメルカリ。SEADICE はお金も住所も預かりません。<a href="/made/guide/">くわしく見る</a></p></div></section>\n'
+            f'<section><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Bulk discount</p><h2>まとめるほど、安く。</h2></div></div>{TIERS}'
+            '<p class="note">1つあたりの値引きです。品は混ぜてもかまいません。入れた内容は、この端末の中だけで使い、SEADICE のサーバーには送りません。</p></div></section>\n')
+    return write(OUT / "index.html", page(f"{NAME} | スマホからでも簡単に作れる事業用アイテム", desc, URL, ld, body, cat))
 
 
 def field_html(f):
     if f["type"] == "logo":
-        return (f'<label for="f-{f["key"]}">{e(f["label"])}</label><div class="logo-in"><input id="f-{f["key"]}" type="file" accept="image/*">'
-                f'<button type="button" id="f-{f["key"]}-x" hidden>外す</button></div><p class="hint">1色の点（40×40）に変えて刷ります・画像はこの端末の中で変えるだけで送りません・なくてもよい</p>')
+        return (f'<label class="lb" for="f-{f["key"]}">{e(f["label"])}</label><div class="logo-in"><input id="f-{f["key"]}" type="file" accept="image/*">'
+                f'<button type="button" id="f-{f["key"]}-x" hidden>外す</button></div><p class="hint">1色の点（40×40）に変えて刷ります。画像はこの端末の中で変えるだけで送りません・なくてもよい</p>')
     t = "url" if f["type"] == "url" else "text"
     extra = ' inputmode="url" autocomplete="off"' if t == "url" else f' maxlength="{f["max"]}"' if f.get("max") else ""
     hint = []
@@ -157,71 +260,75 @@ def field_html(f):
         hint.append("NFC に書き込みます")
     if not f.get("required"):
         hint.append("なくてもよい")
-    return (f'<label for="f-{f["key"]}">{e(f["label"])}</label><input id="f-{f["key"]}" type="{t}"{extra} placeholder="{e(f.get("placeholder", ""), quote=True)}">'
+    return (f'<label class="lb" for="f-{f["key"]}">{e(f["label"])}</label><input id="f-{f["key"]}" type="{t}"{extra} placeholder="{e(f.get("placeholder", ""), quote=True)}">'
             + (f'<p class="hint">{"・".join(hint)}</p>' if hint else ""))
 
 
 def build_item(it):
     url = f"{URL}{it['id']}/"
-    desc = f"{it['name']}（{it['how']}）を、あなたの店の言葉とページで作ります。{it['size']}。デザイン{len(it['designs'])}種から選べます。"
+    desc = f"{it['name']}（{it['how']}）を、あなたの店の言葉とページで作ります。{it['size']}。デザイン{len(it['designs'])}種。スマホで作って3Dで確かめられます。"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": f"{it['name']} | {NAME}", "url": url, "description": desc, "publisher": PUB, "inLanguage": "ja"},
         crumbs((NAME, URL), (it["name"], url))]}
     designs = "".join(
         f'<label><input type="radio" name="design" value="{d["id"]}"{" checked" if i == 0 else ""}><div class="d" data-dpv="{d["id"]}"></div>{e(d["name"])}</label>'
         for i, d in enumerate(it["designs"]))
-    colors = "".join(f'<label><input type="radio" name="color" value="{e(c)}"{" checked" if i == 0 else ""}>{e(c)}</label>' for i, c in enumerate(it["colors"]))
+    colors = "".join(f'<label><input type="radio" name="color" value="{e(c)}"{" checked" if i == 0 else ""}><i style="background:{SWATCH.get(c, "#ccc")}"></i>{e(c)}</label>'
+                     for i, c in enumerate(it["colors"]))
     form = (f'<form id="made-form" class="m-form" data-id="{it["id"]}" onsubmit="return false">'
             f'<fieldset><legend>デザイン</legend><div class="dz">{designs}</div></fieldset>'
             + "".join(field_html(f) for f in it["fields"]) +
             f'<fieldset><legend>色</legend><div class="chips">{colors}</div></fieldset>'
-            '<label for="made-qty">個数</label><div class="qty"><button type="button" id="made-minus" aria-label="1つ減らす">−</button>'
+            '<label class="lb" for="made-qty">個数</label><div class="qty"><button type="button" id="made-minus" aria-label="1つ減らす">−</button>'
             '<input id="made-qty" type="number" min="1" max="30" value="1" inputmode="numeric"><button type="button" id="made-plus" aria-label="1つ増やす">＋</button></div>'
-            '<p id="made-warn" class="ng" aria-live="polite"></p>'
-            '<button type="button" class="m-btn" id="made-add" disabled>カートに入れる</button>'
-            '<p class="added" id="made-added" hidden>カートに入れました。<a href="/made/">ほかの品も選ぶ</a> ・ <a href="/made/cart/">カートを見る</a></p></form>')
-    body = (head(f"{it['name']} | {NAME}", desc, url, ld) + "<body>\n" + NAV + SOON +
-            f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/made/">MADE IN SEADICE</a> / {e(it["name"])}</p>\n'
-            f'  <h1>{e(it["name"])}</h1>\n  <p class="lead">{e(it["how"])}。{e(it["size"])}。</p>\n'
-            '  <div class="m-view" role="group" aria-label="見え方"><button type="button" data-view="2d" aria-pressed="true">平面</button><button type="button" data-view="3d" aria-pressed="false">3Dで見る</button></div>\n'
-            '  <div class="m-pv" id="made-pv" aria-label="完成図"></div><div class="m-3d" id="made-3d" hidden aria-label="3Dの完成図。横になぞると回ります"></div>\n'
-            f'  <div class="m-buy"><p class="p">{yen(it)}</p><span>らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）で届きます。2つ目から1つ200円引き、5つ目から300円引き、10個目から350円引き</span></div>\n'
-            f'  {form}\n  <p class="m-note">{e(it["note"])}</p>\n'
-            '  <p class="m-note">完成図は上から見た目安です。3Dプリントなので、表面に細い線が見えます。</p>\n'
-            '</main>\n' + CART_BTN + scripts([it]) + FOOT)
-    return write(OUT / it["id"] / "index.html", body)
+            '<p id="made-warn" aria-live="polite"></p>'
+            '<button type="button" class="btn full" id="made-add" disabled>カートに入れる</button>'
+            '<p class="added" id="made-added" hidden>カートに入れました。<a href="/made/#catalog">ほかの品も選ぶ</a> ・ <a href="/made/cart/">カートを見る</a></p></form>')
+    spec = [(I_RULER, f'<b>大きさ</b>　{e(it["size"])}'),
+            (I_TRUCK, f'<b>届け方</b>　らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）・送料込'),
+            (I_YEN, '<b>まとめ買い</b>　2〜4個目は1つ200円引き・5〜9個目は300円引き・10個目から350円引き'),
+            (I_LOCK, f'<b>お願い</b>　{e(it["note"])}'),
+            (I_CUBE, '<b>見た目</b>　3Dプリントなので、表面に細い線が見えます。完成図は目安です')]
+    body = (f'<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / <a href="/made/#catalog">カタログ</a> / {e(it["name"])}</p>'
+            '<div class="item"><div class="stage">'
+            '<div class="m-view" role="group" aria-label="見え方"><button type="button" data-view="2d" aria-pressed="true">平面</button><button type="button" data-view="3d" aria-pressed="false">3Dで見る</button></div>'
+            '<div class="tile" id="made-pv" aria-label="完成図"></div><div class="m-3d" id="made-3d" hidden aria-label="3Dの完成図。横になぞると回ります"></div>'
+            '<p class="tip">入れた文字やデザインが、その場で完成図に出ます</p></div>'
+            f'<div><p class="eyebrow">{e(it["scene"])}</p><h1>{e(it["name"])}</h1><p class="lead">{e(it["how"])}</p>'
+            f'<p class="bigprice">{yen(it, True)}</p>{form}'
+            '<ul class="spec">' + "".join(f'<li>{ico(i)}<span>{t}</span></li>' for i, t in spec) + '</ul></div></div></div>\n')
+    return write(OUT / it["id"] / "index.html", page(f"{it['name']} | {NAME}", desc, url, ld, body, [it]))
 
 
 def build_cart(cat):
     url = f"{URL}cart/"
-    desc = "MADE IN SEADICE のカート。まとめて注文コードを作り、メルカリで注文します。"
+    desc = "MADE IN SEADICE のカート。まとめて3Dで見て、注文コードを作り、メルカリで購入します。"
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"カート | {NAME}", "url": url, "description": desc, "publisher": PUB}
     shop = (f'<a href="{e(SHOP_URL, quote=True)}" target="_blank" rel="noopener">メルカリの「MADE IN SEADICE オーダー受付」</a>' if SHOP_URL
             else 'メルカリの「MADE IN SEADICE オーダー受付」（準備中）')
-    steps = steps_many(shop)
-    body = (head(f"カート | {NAME}", desc, url, ld).replace("<style>", '<meta name="robots" content="noindex">\n<style>', 1) + "<body>\n" + NAV + SOON +
-            '<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/made/">MADE IN SEADICE</a> / カート</p>\n  <h1>カート</h1>\n'
-            '  <ul class="cartlist" id="made-cart"></ul>\n'
-            '  <p class="hint" style="font-size:13px;color:#7c8aa0">合計 <b id="made-count">0</b> 個（1回 30 個まで）。カートはこの端末の中にだけ残ります</p>\n'
-            '  <button type="button" class="m-btn sub" id="made-3dall" hidden>まとめて3Dで見る</button><div class="m-3d" id="made-3d" hidden aria-label="カートの品を3Dで並べた完成図。横になぞると回ります"></div>\n'
-            '  <button type="button" class="m-btn" id="made-order" disabled>注文する（注文コードを発行）</button>\n'
-            '  <section class="res" id="made-result" hidden><h2 class="sec" style="margin-top:0">注文コードができました</h2>'
-            '<p class="no">注文番号 <b id="made-no"></b></p><p id="made-lines" class="buy-note"></p>'
-            '<p style="font-size:14px;font-weight:700;margin-top:10px">この注文コードは購入のときに使います。コピーするか保存して、なくさないでください。</p>'
-            '<output id="made-code"></output><div style="display:grid;gap:8px;grid-template-columns:1fr 1fr">'
-            '<button type="button" class="m-btn" id="made-copy" style="margin:0">注文コードをコピー</button><button type="button" class="m-btn sub" id="made-save" style="margin:0">テキストで保存</button></div>'
-            f'<h2 class="sec">このあとの流れ</h2><p class="buy-note" id="made-total"></p><div id="route-one" hidden>{STEPS_ONE}<a class="m-btn" id="made-one" target="_blank" rel="noopener">メルカリの出品を開く</a></div>'
-            f'<div id="route-many">{steps}<button type="button" class="m-btn sub" id="made-copyno">注文番号と中身をコピー</button></div>'
-            '<p class="hint" style="font-size:13px;color:#7c8aa0;margin-top:12px"><a href="/made/guide/" style="color:#7dd3fc">注文の流れをくわしく見る</a></p></section>\n'
-            '  <details id="made-last" hidden style="margin-top:20px"><summary style="font-size:14px;color:#b6c0cf">この端末で前に作った注文コード</summary><output id="made-lastcode"></output></details>\n'
-            '  <p class="m-note">口コミのお願いに見返りを付けない・個人の電話番号や住所が出るページを入れない、をお願いしています。支払い・配送・返品は <a href="/kobo/shop/" style="color:#7dd3fc">お買い物について</a> に書いています。</p>\n'
-            '</main>\n' + scripts(cat) + FOOT)
-    return write(OUT / "cart" / "index.html", body)
+    body = ('<div class="wrap"><div class="page"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / カート</p><h1>カート</h1>'
+            '<ul class="cartlist" id="made-cart"></ul>'
+            '<p class="sum"><span>合計 <b id="made-count">0</b> 個（1回 30 個まで）</span><span>カートはこの端末の中にだけ残ります</span></p>'
+            '<div class="stack"><button type="button" class="btn line full" id="made-3dall" hidden>まとめて3Dで見る</button>'
+            '<div class="m-3d wide" id="made-3d" hidden aria-label="カートの品を3Dで並べた完成図。横になぞると回ります"></div>'
+            '<button type="button" class="btn full" id="made-order" disabled>注文する（注文コードを発行）</button></div>'
+            '<section class="res" id="made-result" hidden><h2>注文コードができました</h2>'
+            '<p class="no">注文番号<b id="made-no"></b></p><p id="made-lines" class="note"></p><p id="made-total"></p>'
+            '<p style="font-size:13px;font-weight:700;margin-top:10px">この注文コードは購入のときに使います。コピーするか保存して、なくさないでください。</p>'
+            '<output id="made-code"></output><div class="two">'
+            '<button type="button" class="btn" id="made-copy">コピー</button><button type="button" class="btn line" id="made-save">テキストで保存</button></div>'
+            f'<h2 style="font-size:17px;margin-top:28px">このあとの流れ</h2><div id="route-one" hidden>{STEPS_ONE}<a class="btn blue full" id="made-one" target="_blank" rel="noopener">メルカリの出品を開く</a></div>'
+            f'<div id="route-many">{steps_many(shop)}<button type="button" class="btn line full" id="made-copyno">注文番号と中身をコピー</button></div>'
+            '<p class="note"><a href="/made/guide/">購入の流れをくわしく見る</a></p></section>'
+            '<details id="made-last" hidden style="margin-top:24px"><summary style="font-size:13px;color:var(--ink2);cursor:pointer">この端末で前に作った注文コード</summary><output id="made-lastcode"></output></details>'
+            '<p class="note" style="margin-top:28px">口コミのお願いに見返りを付けない・個人の電話番号や住所が出るページを入れない、をお願いしています。支払い・配送・返品は <a href="/kobo/shop/">お買い物について</a> に書いています。</p>'
+            '</div></div>\n')
+    return write(OUT / "cart" / "index.html", page(f"カート | {NAME}", desc, url, ld, body, cat, noindex=True))
 
 
 def build_guide(cat):
     url = f"{URL}guide/"
-    desc = "MADE IN SEADICE の注文の流れ。サイトで選んで注文コードを作り、メルカリで購入します。配送はらくらくメルカリ便。値段・日数・よくある質問。"
+    desc = "MADE IN SEADICE の購入の流れ。スマホで選んで注文コードを作り、メルカリで購入します。配送はらくらくメルカリ便。値段・まとめ買い・よくある質問。"
     faq = [
         ("会員登録はいりますか？", "SEADICE のサイトでは要りません。購入にはメルカリのアカウントを使います。"),
         ("入れた URL や店名は、どこに送られますか？", "サイトでは、あなたの端末の中で注文コードを作るだけで、SEADICE のサーバーには送りません。注文コードを取引メッセージに貼ったとき、はじめて私たちに届きます。"),
@@ -234,32 +341,29 @@ def build_guide(cat):
     ]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-        crumbs((NAME, URL), ("注文の流れ", url))]}
+        crumbs((NAME, URL), ("購入の流れ", url))]}
     words = [("購入手続き", "メルカリで出品を買うこと。支払いはメルカリで済みます"),
              ("取引メッセージ", "購入したあと、出品者とだけやりとりできる場所。ここに注文コードを貼ります"),
              ("専用出品", "まとめ買いのとき、あなたの注文に合わせて作る出品。ほかの人は買えません"),
              ("らくらくメルカリ便", "メルカリの匿名配送。MADE IN SEADICE はネコポス（厚さ3cmまで）で送ります")]
-    body = (head(f"注文の流れ | {NAME}", desc, url, ld) + "<body>\n" + NAV + SOON +
-            '<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / <a href="/made/">MADE IN SEADICE</a> / 注文の流れ</p>\n  <h1>注文の流れ</h1>\n'
-            '  <p class="lead">サイトで選んで注文コードを作り、メルカリで買います。支払いと配送はメルカリなので、SEADICE はお金も住所も預かりません。</p>\n'
-            '  <ol class="m-flow"><li>選ぶ</li><li>入れる</li><li>メルカリで購入</li><li>刷って届く</li></ol>\n'
-            '  <h2 class="sec">1つだけ買うとき</h2>\n  ' + STEPS_ONE.replace("下のボタンから", "カートのボタンから") + '\n'
-            '  <h2 class="sec">2つ以上まとめて買うとき</h2>\n  ' + steps_many("メルカリの「MADE IN SEADICE オーダー受付」") + '\n'
-            '  <h2 class="sec">メルカリの言葉</h2>\n  <dl class="words">' + "".join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in words) + '</dl>\n'
-            '  <h2 class="sec">値段</h2>\n  <p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど安くなります。</p>\n'
-            '  <dl class="words"><dt>2〜4個目</dt><dd>1つ200円引き（送料が1回分で済む分）</dd><dt>5〜9個目</dt><dd>1つ300円引き</dd><dt>10個目から</dt><dd>1つ350円引き</dd></dl>\n'
-            '  <p class="lead">たくさんのときは、ネコポスに入らないことがあります。そのときも送料は私たちが持ちます。</p>\n'
-            '  <h2 class="sec">よくある質問</h2>\n  <div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + '</div>\n'
-            '  <a class="m-btn" href="/made/">カタログを見る</a>\n'
-            '</main>\n' + CART_BTN + scripts(cat) + FOOT)
-    return write(OUT / "guide" / "index.html", body)
+    body = ('<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / 購入の流れ</p>'
+            '<div class="page" style="max-width:none;padding-bottom:0"><p class="eyebrow">How to order</p><h1>購入の流れ</h1>'
+            '<p class="lead">スマホで選んで注文コードを作り、メルカリで買います。支払いと配送はメルカリなので、SEADICE はお金も住所も預かりません。</p>'
+            f'<div style="margin-top:24px">{FLOW_HTML}</div></div>'
+            '<div class="page">'
+            f'<h2>1つだけ買うとき</h2>{STEPS_ONE.replace("カートのボタンから", "カートの「メルカリの出品を開く」から")}'
+            f'<h2>2つ以上まとめて買うとき</h2>{steps_many("メルカリの「MADE IN SEADICE オーダー受付」")}'
+            '<h2>値段とまとめ買い</h2><p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど、1つあたりが安くなります。</p>'
+            f'<div style="margin-top:14px">{TIERS}</div><p class="note">たくさんのときは、ネコポスに入らないことがあります。そのときも送料は私たちが持ちます。</p>'
+            '<h2>メルカリの言葉</h2><dl class="words">' + "".join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in words) + '</dl>'
+            '<h2>よくある質問</h2><div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + '</div>'
+            '<div class="cta"><a class="btn" href="/made/#catalog">カタログを見る</a></div></div></div>\n')
+    return write(OUT / "guide" / "index.html", page(f"購入の流れ | {NAME}", desc, url, ld, body, cat))
 
 
 def main():
     cat = json.loads(CAT.read_text())
-    made = [("use", build_index(cat)), ("use", build_cart(cat)), ("use", build_guide(cat))] + [("use", build_item(it)) for it in cat]
-    for typ, f in made:
-        subprocess.run([sys.executable, str(ROOT / "scripts/apply_page_type.py"), typ, str(f)], check=True, capture_output=True)
+    made = [build_index(cat), build_cart(cat), build_guide(cat)] + [build_item(it) for it in cat]
     print(f"built {len(made)} pages ({len(cat)} items) -> {OUT}")
 
 

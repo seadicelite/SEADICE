@@ -144,7 +144,7 @@
   function viewer(el) {
     var R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.outputEncoding = THREE.sRGBEncoding;
     el.innerHTML = ''; el.appendChild(R.domElement);
-    var S = new THREE.Scene(); S.background = new THREE.Color('#151826');
+    var S = new THREE.Scene(); S.background = new THREE.Color('#ECEDEF');
     S.add(new THREE.HemisphereLight(0xffffff, 0x445066, .95)); var L = new THREE.DirectionalLight(0xffffff, .75); L.position.set(60, 90, 140); S.add(L);
     var C = new THREE.PerspectiveCamera(35, 1, 1, 5000), G = new THREE.Group(); S.add(G);
     var rx = -.6, ry = 0, touched = false, drag = null, fit = 100, gen = 0;
