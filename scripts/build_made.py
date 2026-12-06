@@ -8,7 +8,7 @@
 - 一覧 /made/ … ヒーロー・カタログ（場面で絞る）・購入の流れ・まとめ買いの値引き
 - 品 /made/{id}/ … デザイン・入力欄・色・個数、平面／3Dの完成図、カートへ
 - カート /made/cart/ … まとめて3D・合計（まとめ買い値引き）・注文コード（SC1.…、読むのは scripts/craft_order.py）
-  → 1点はその品のメルカリ出品、2点以上は受付の出品→専用出品
+  → 1点はメルカリのプロフィールから同じ名前の出品を購入、2点以上はどれかの出品にコメント→専用出品（出品URLは売れるたびに変わるので貼らない）
 - 購入の流れ /made/guide/ … メルカリの言葉で流れ・値段・よくある質問
 向きは「サイト → メルカリ」だけ。メルカリの出品文に seadice.win は書かない（外部サイト誘導にしない。2026-12-06）。
 値段は catalog.json の price（税込・送料込・円。利益1つ約300円。12-06 に500円は取りすぎと下げた）。まとめ買い値引きは made.js の offAll()（合計から1回）。
@@ -29,7 +29,7 @@ PHOTOS = ROOT / "made/photos"   # 実物の写真: made/photos/<品のid>-1.jpg 
 OUT = ROOT / "p/made"
 URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
-SHOP_URL = ""   # メルカリの「MADE IN SEADICE オーダー受付」の出品 URL。出品したら入れて build し直す
+SHOP_URL = ""   # メルカリのプロフィールの URL（jp.mercari.com/user/profile/…・売れても変わらない）。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
 JS_V = 12
 e = html.escape
@@ -199,14 +199,14 @@ def yen(it, big=False):
 
 
 STEPS_ONE = ('<ol class="steps">'
-             '<li><b>その品の出品で購入手続き</b><span>カートのボタンからメルカリの出品を開いて、そのまま購入してください</span></li>'
+             '<li><b>同じ名前の出品を購入</b><span>カートのボタンからメルカリの SEADICE のページを開いて、同じ名前の出品を購入してください。色やデザインは注文コードで伝わるので、どの出品の写真でも大丈夫です</span></li>'
              '<li><b>取引メッセージに注文コードを貼る</b><span>購入したら、取引メッセージに「注文コード」をまるごと貼ってください</span></li>'
              '<li><b>届くのを待つ</b><span>刷って、開くページを確かめてから、らくらくメルカリ便（ネコポス）で送ります</span></li></ol>')
 
 
 def steps_many(shop):
     return ('<ol class="steps">'
-            f'<li><b>注文番号と中身をコメント</b><span>{shop}に「注文番号と中身」をコメントしてください。URL や店名は書かなくて大丈夫です</span></li>'
+            f'<li><b>注文番号と中身をコメント</b><span>{shop}のどれか1つに「注文番号と中身」をコメントしてください。URL や店名は書かなくて大丈夫です</span></li>'
             '<li><b>あなたの専用出品ができる</b><span>中身に合わせて、値段と発送までの日数を書いた専用出品を作ります</span></li>'
             '<li><b>購入して、取引メッセージに注文コードを貼る</b><span>専用出品を購入したら、取引メッセージに「注文コード」をまるごと貼ってください</span></li>'
             '<li><b>届くのを待つ</b><span>1つずつ刷って、開くページを確かめてから、らくらくメルカリ便で送ります</span></li></ol>')
@@ -329,8 +329,8 @@ def build_cart(cat):
     url = f"{URL}cart/"
     desc = "MADE IN SEADICE のカート。まとめて3Dで見て、注文コードを作り、メルカリで購入します。"
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"カート | {NAME}", "url": url, "description": desc, "publisher": PUB}
-    shop = (f'<a href="{e(SHOP_URL, quote=True)}" target="_blank" rel="noopener">メルカリの「MADE IN SEADICE オーダー受付」</a>' if SHOP_URL
-            else 'メルカリの「MADE IN SEADICE オーダー受付」（準備中）')
+    shop = (f'<a href="{e(SHOP_URL, quote=True)}" target="_blank" rel="noopener">メルカリの SEADICE の出品</a>' if SHOP_URL
+            else 'メルカリの SEADICE の出品（準備中）')
     body = ('<div class="wrap"><div class="page"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / カート</p><h1>カート</h1>'
             '<ul class="cartlist" id="made-cart"></ul>'
             '<p class="sum"><span>合計 <b id="made-count">0</b> 個（1回 30 個まで）</span><span>カートはこの端末の中にだけ残ります</span></p>'
@@ -342,7 +342,7 @@ def build_cart(cat):
             '<p style="font-size:13px;font-weight:700;margin-top:10px">この注文コードは購入のときに使います。コピーするか保存して、なくさないでください。</p>'
             '<output id="made-code"></output><div class="two">'
             '<button type="button" class="btn" id="made-copy">コピー</button><button type="button" class="btn line" id="made-save">テキストで保存</button></div>'
-            f'<h2 style="font-size:17px;margin-top:28px">このあとの流れ</h2><div id="route-one" hidden>{STEPS_ONE}<a class="btn blue full" id="made-one" target="_blank" rel="noopener">メルカリの出品を開く</a></div>'
+            f'<h2 style="font-size:17px;margin-top:28px">このあとの流れ</h2><div id="route-one" hidden>{STEPS_ONE}<a class="btn blue full" id="made-one" target="_blank" rel="noopener">メルカリの SEADICE のページを開く</a></div>'
             f'<div id="route-many">{steps_many(shop)}<button type="button" class="btn line full" id="made-copyno">注文番号と中身をコピー</button></div>'
             '<p class="note"><a href="/made/guide/">購入の流れをくわしく見る</a></p></section>'
             '<details id="made-last" hidden style="margin-top:24px"><summary style="font-size:13px;color:var(--ink2);cursor:pointer">この端末で前に作った注文コード</summary><output id="made-lastcode"></output></details>'
@@ -369,15 +369,15 @@ def build_guide(cat):
         crumbs((NAME, URL), ("購入の流れ", url))]}
     words = [("購入手続き", "メルカリで出品を買うこと。支払いはメルカリで済みます"),
              ("取引メッセージ", "購入したあと、出品者とだけやりとりできる場所。ここに注文コードを貼ります"),
-             ("専用出品", "まとめ買いのとき、あなたの注文に合わせて作る出品。ほかの人は買えません"),
+             ("専用出品", "まとめ買いのとき、あなたの注文に合わせて作る出品。タイトルに「〇〇様専用」と注文番号を入れます"),
              ("らくらくメルカリ便", "メルカリの匿名配送。MADE IN SEADICE はネコポス（厚さ3cmまで）で送ります")]
     body = ('<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / 購入の流れ</p>'
             '<div class="page" style="max-width:none;padding-bottom:0"><p class="eyebrow">How to order</p><h1>購入の流れ</h1>'
             '<p class="lead">スマホで選んで注文コードを作り、メルカリで買います。支払いと配送はメルカリなので、SEADICE はお金も住所も預かりません。</p>'
             f'<div style="margin-top:24px">{FLOW_HTML}</div></div>'
             '<div class="page">'
-            f'<h2>1つだけ買うとき</h2>{STEPS_ONE.replace("カートのボタンから", "カートの「メルカリの出品を開く」から")}'
-            f'<h2>2つ以上まとめて買うとき</h2>{steps_many("メルカリの「MADE IN SEADICE オーダー受付」")}'
+            f'<h2>1つだけ買うとき</h2>{STEPS_ONE.replace("カートのボタンから", "カートの「メルカリの SEADICE のページを開く」から")}'
+            f'<h2>2つ以上まとめて買うとき</h2>{steps_many("メルカリの SEADICE の出品")}'
             '<h2>値段とまとめ買い</h2><p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど、合計金額から多く引きます。</p>'
             f'<div style="margin-top:14px">{TIERS}</div><p class="note">たくさんのときは、ネコポスに入らないことがあります。そのときも送料は私たちが持ちます。</p>'
             '<h2>メルカリの言葉</h2><dl class="words">' + "".join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in words) + '</dl>'

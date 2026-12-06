@@ -130,7 +130,7 @@
     switch (it.shape) {
       case 'plate': B(rr(5, 5, 46, 58, 4), 2.4, 0, '#F2F3F5'); break;
       case 'coaster': B(ci(52.5, 52.5, 47.5), 4.4); break;
-      case 'card': B(rr(4, 4, 91, 55, 3), 1.2); break;
+      case 'card': B(rr(4, 4, 91, 55, 3), 1.6); break;
       case 'door': B(d === 'round' ? ci(45, 45, 40) : rr(5, 5, 80, 80, 6), 4); o.back = render(it, { text: v.text2 || '', shop: v.shop, logo: v.logo }, color, d, true); break;
       case 'tag': B(d === 'square' ? rr(9, 18, 32, 32, 5) : d === 'drop' ? drop() : ci(25, 34, 16.5), 3); o.ring = [25, 10]; break;
       case 'sign': o.tilt = -.12;
@@ -267,7 +267,7 @@
       var short = cart.map(function (x) { return item(x.i).name + '（' + dname(item(x.i), x.d) + '）' + x.c + ' ×' + x.q; }).join('、') + '（合計' + cart.reduce(function (a, x) { return a + x.q; }, 0) + '個）';
       $('made-no').textContent = no; $('made-lines').textContent = short;
       $('made-code').textContent = '【MADE IN SEADICE 注文】\n注文番号: ' + no + '\n' + cart.map(line).join('\n') + '\n注文コード: SC1.' + b + '.' + chk;
-      var n = cart.reduce(function (a, x) { return a + x.q; }, 0), one = n === 1 && item(cart[0].i).mercari;
+      var n = cart.reduce(function (a, x) { return a + x.q; }, 0), one = n === 1 && SHOP;
       var yen = cart.every(function (x) { return item(x.i).price; }) ? cart.reduce(function (a, x) { return a + item(x.i).price * x.q; }, 0) - offAll(n) : 0;
       $('made-total').textContent = yen ? '合計 ' + yen.toLocaleString() + '円（税込・送料込）' + (n > 1 ? '。まとめ買いで ' + offAll(n).toLocaleString() + '円引き' : '') : '値段は準備中です';
       $('route-one').hidden = !one; $('route-many').hidden = !!one; if (one) $('made-one').href = one;
