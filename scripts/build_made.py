@@ -11,7 +11,7 @@
   → 1点はその品のメルカリ出品、2点以上は受付の出品→専用出品
 - 購入の流れ /made/guide/ … メルカリの言葉で流れ・値段・よくある質問
 向きは「サイト → メルカリ」だけ。メルカリの出品文に seadice.win は書かない（外部サイト誘導にしない。2026-12-06）。
-値段は catalog.json の price（税込・送料込・円。利益1つ約300円。12-06 に500円は取りすぎと下げた）。まとめ買い値引きは made.js の off()。
+値段は catalog.json の price（税込・送料込・円。利益1つ約300円。12-06 に500円は取りすぎと下げた）。まとめ買い値引きは made.js の offAll()（合計から1回）。
 入れた内容は端末の中だけで使い、SEADICE のサーバーには送らない（登録・個人情報の収集をしない約束）。
 品を足すときは made/catalog.json に1件足し、kobo/designs/ に型を1本作る。動きは p/made/made.js（手で書いたファイル）。
 """
@@ -30,7 +30,7 @@ URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
 SHOP_URL = ""   # メルカリの「MADE IN SEADICE オーダー受付」の出品 URL。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
-JS_V = 8
+JS_V = 9
 e = html.escape
 
 CSS = """
@@ -210,8 +210,8 @@ def steps_many(shop):
 
 
 FLOW_HTML = '<ol class="flow">' + "".join(f'<li><div class="ic">{ico(i)}</div><b>{t}</b><span>{s}</span></li>' for i, t, s in FLOW) + '</ol>'
-TIERS = ('<div class="tiers"><div><small>2〜4個目</small><b>−100<em>円</em></b></div><div><small>5〜9個目</small><b>−200<em>円</em></b></div>'
-         '<div><small>10個目から</small><b>−500<em>円</em></b></div></div>')
+TIERS = ('<div class="tiers"><div><small>2〜4個</small><b>−100<em>円</em></b></div><div><small>5〜9個</small><b>−200<em>円</em></b></div>'
+         '<div><small>10個以上</small><b>−500<em>円</em></b></div></div>')
 
 
 def build_index(cat):
@@ -243,7 +243,7 @@ def build_index(cat):
             f'<section id="flow"><div class="wrap"><div class="sec-h"><div><p class="eyebrow">How to order</p><h2>購入の流れ</h2></div></div>{FLOW_HTML}'
             '<p class="note">支払いと配送はメルカリ。SEADICE はお金も住所も預かりません。<a href="/made/guide/">くわしく見る</a></p></div></section>\n'
             f'<section><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Bulk discount</p><h2>まとめるほど、安く。</h2></div></div>{TIERS}'
-            '<p class="note">1つあたりの値引きです。品は混ぜてもかまいません。入れた内容は、この端末の中だけで使い、SEADICE のサーバーには送りません。</p></div></section>\n')
+            '<p class="note">合計金額から引きます。品は混ぜてもかまいません。入れた内容は、この端末の中だけで使い、SEADICE のサーバーには送りません。</p></div></section>\n')
     return write(OUT / "index.html", page(f"{NAME} | スマホからでも簡単に作れる事業用アイテム", desc, URL, ld, body, cat))
 
 
@@ -286,7 +286,7 @@ def build_item(it):
             '<p class="added" id="made-added" hidden>カートに入れました。<a href="/made/#catalog">ほかの品も選ぶ</a> ・ <a href="/made/cart/">カートを見る</a></p></form>')
     spec = [(I_RULER, f'<b>大きさ</b>　{e(it["size"])}'),
             (I_TRUCK, f'<b>届け方</b>　らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）・送料込'),
-            (I_YEN, '<b>まとめ買い</b>　2〜4個目は1つ100円引き・5〜9個目は200円引き・10個目から500円引き'),
+            (I_YEN, '<b>まとめ買い</b>　合計金額から、2〜4個で100円・5〜9個で200円・10個以上で500円引き'),
             (I_LOCK, f'<b>お願い</b>　{e(it["note"])}'),
             (I_CUBE, '<b>見た目</b>　3Dプリントなので、表面に細い線が見えます。完成図は目安です')]
     body = (f'<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / <a href="/made/#catalog">カタログ</a> / {e(it["name"])}</p>'
@@ -353,7 +353,7 @@ def build_guide(cat):
             '<div class="page">'
             f'<h2>1つだけ買うとき</h2>{STEPS_ONE.replace("カートのボタンから", "カートの「メルカリの出品を開く」から")}'
             f'<h2>2つ以上まとめて買うとき</h2>{steps_many("メルカリの「MADE IN SEADICE オーダー受付」")}'
-            '<h2>値段とまとめ買い</h2><p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど、1つあたりが安くなります。</p>'
+            '<h2>値段とまとめ買い</h2><p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど、合計金額から多く引きます。</p>'
             f'<div style="margin-top:14px">{TIERS}</div><p class="note">たくさんのときは、ネコポスに入らないことがあります。そのときも送料は私たちが持ちます。</p>'
             '<h2>メルカリの言葉</h2><dl class="words">' + "".join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in words) + '</dl>'
             '<h2>よくある質問</h2><div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + '</div>'

@@ -3,9 +3,8 @@
    カタログは scripts/build_made.py がページに埋め込む window.MADE。 */
 (function () {
   var CAT = window.MADE || [], SHOP = window.MADE_SHOP || '', MAX = 30, KEY = 'made_cart';
-  /* まとめ買いの値引き（k 個目）。2〜4個目100円・5〜9個目200円・10個目から500円（2026-12-06 ユーザー決定。値段600円だと10個目からの1つは利益約40円） */
-  function off(k) { return k < 2 ? 0 : k < 5 ? 100 : k < 10 ? 200 : 500; }
-  function offAll(n) { var t = 0; for (var k = 2; k <= n; k++) t += off(k); return t; }
+  /* まとめ買いの値引き（合計金額から1回だけ引く）。2〜4個で100円・5〜9個で200円・10個以上で500円（2026-12-06 ユーザー決定） */
+  function offAll(n) { return n < 2 ? 0 : n < 5 ? 100 : n < 10 ? 200 : 500; }
   var COL = { '白': ['#F2F3F5', '#05050C'], '黒': ['#1E2026', '#F2F3F5'], '青': ['#2F7BFF', '#05050C'],
               'グレー': ['#9AA1AC', '#05050C'], '白地に黒': ['#F2F3F5', '#05050C'] };
   function $(id) { return document.getElementById(id); }
