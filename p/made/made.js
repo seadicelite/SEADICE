@@ -31,7 +31,7 @@
       '<path d="M' + (cx + s * .12) + ' ' + (cy - s * .38) + 'a' + (s * .5) + ' ' + (s * .5) + ' 0 0 1 0 ' + (s * .76) + '"/></g>';
   }
   function txt(t, x, y, size, ink, w) {
-    var fit = w && t ? Math.min(size, w / Math.max(1, [].reduce.call(t, function (a, ch) { return a + (ch.charCodeAt(0) > 255 ? 1 : .62); }, 0))) : size;
+    var fit = w && t ? Math.min(size, w / Math.max(1, [].reduce.call(t, function (a, ch) { var k = ch.charCodeAt(0); return a + (k > 255 ? 1 : /[A-Z0-9MW@&%]/.test(ch) ? .74 : ch === ' ' ? .3 : .6); }, 0))) : size;
     return '<text x="' + x + '" y="' + y + '" font-size="' + fit.toFixed(2) + '" fill="' + ink + '" text-anchor="middle" dominant-baseline="central" font-weight="800" font-family="-apple-system,\'Hiragino Sans\',sans-serif">' + esc(t) + '</text>';
   }
 
@@ -72,7 +72,8 @@
         s = '<svg viewBox="0 0 56 68"><rect x="5" y="5" width="46" height="58" rx="4" fill="#F2F3F5"/>' +
             (fr ? '<rect x="7" y="7" width="42" height="54" rx="3" fill="none" stroke="#05050C" stroke-width="2"/>' : '') +
             qr(v.url, fr ? 12 : 10, top ? 22 : (fr ? 12 : 10), fr ? 32 : 36, '#05050C') +
-            txt(v.text, 28, top ? 13 : (fr ? 53 : 55), 6, '#05050C', fr ? 34 : 40) + '</svg>'; break;
+            (v.logo ? logo(v.logo, fr ? 11 : 9, (top ? 13 : (fr ? 53 : 55)) - 4.5, 9, '#05050C') : '') +
+            txt(v.text, v.logo ? 32.5 : 28, top ? 13 : (fr ? 53 : 55), 6, '#05050C', v.logo ? (fr ? 26 : 30) : (fr ? 34 : 40)) + '</svg>'; break;
       case 'coaster':
         if (d === 'big') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/>' + txt(v.text, 52.5, 50, 18, ink, 64) + mark(v, 52.5, 76, 12, ink) + '</svg>';
         else if (d === 'ring') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/><circle cx="52.5" cy="52.5" r="42" fill="none" stroke="' + ink + '" stroke-width="2"/><circle cx="52.5" cy="52.5" r="37" fill="none" stroke="' + ink + '" stroke-width="1"/>' +
@@ -81,8 +82,9 @@
             mark(v, 52.5, 42, 26, ink) + txt(v.text, 52.5, 70, 10, ink, 64) + '</svg>';
         break;
       case 'sign':
-        var face = txt(v.text, 65, 24, 22, bg, 112), shadow = '<g transform="translate(1.4 1.4)">' + txt(v.text, 65, 24, 22, '#00000066', 112) + '</g>';
-        if (d === 'plate') s = '<svg viewBox="0 0 130 50"><rect x="3" y="6" width="124" height="36" rx="4" fill="' + bg + '"/>' + txt(v.text, 65, 24, 20, ink, 108) + '</svg>';
+        var sx = v.logo ? 79 : 65, sw = v.logo ? 88 : 112, sl = function (c) { return v.logo ? logo(v.logo, 8, 11, 26, c) : ''; };
+        var face = sl(bg) + txt(v.text, sx, 24, 22, bg, sw), shadow = '<g transform="translate(1.4 1.4)">' + sl('#00000066') + txt(v.text, sx, 24, 22, '#00000066', sw) + '</g>';
+        if (d === 'plate') s = '<svg viewBox="0 0 130 50"><rect x="3" y="6" width="124" height="36" rx="4" fill="' + bg + '"/>' + (v.logo ? logo(v.logo, 10, 12, 24, ink) : '') + txt(v.text, sx, 24, 20, ink, v.logo ? 84 : 108) + '</svg>';
         else s = '<svg viewBox="0 0 130 50">' + (d === 'plain' ? '' : '<rect x="8" y="38" width="114" height="5" rx="1.5" fill="' + bg + '" opacity=".75"/>') + shadow + face + '</svg>';
         break;
       case 'card':
@@ -93,9 +95,12 @@
             '<rect x="' + qx + '" y="15" width="28" height="28" rx="1.5" fill="#F2F3F5"/>' + qr(v.url, qx + 2, 17, 24, '#05050C') + mark(v, d === 'left' ? 84 : 15, 50, 7, ink) + '</svg>';
         break;
       case 'door':
-        var body = d === 'round' ? '<circle cx="35" cy="35" r="30" fill="' + bg + '"/>' : '<rect x="5" y="5" width="60" height="60" rx="5" fill="' + bg + '"/>';
-        s = '<svg viewBox="0 0 70 80">' + body + (d === 'frame' ? '<rect x="9" y="9" width="52" height="52" rx="3" fill="none" stroke="' + ink + '" stroke-width="2"/>' : '') +
-            txt(v.text, 35, 35, 14, ink, d === 'round' ? 44 : 48) + (solid ? '' : txt('裏：' + (v.text2 || ''), 35, 74, 5, '#7c8aa0')) + '</svg>'; break;
+        var R = d === 'round', L = !!v.logo, wy = L ? 52 : (v.shop ? 41 : 45);
+        s = '<svg viewBox="0 0 90 100">' + (R ? '<circle cx="45" cy="45" r="40" fill="' + bg + '"/>' : '<rect x="5" y="5" width="80" height="80" rx="6" fill="' + bg + '"/>') +
+            (d === 'frame' ? '<rect x="10" y="10" width="70" height="70" rx="3" fill="none" stroke="' + ink + '" stroke-width="2"/>' : R ? '<circle cx="45" cy="45" r="35.5" fill="none" stroke="' + ink + '" stroke-width="1"/>' : '') +
+            (L ? logo(v.logo, 34, R ? 15 : 14, 22, ink) : '') + txt(v.text, 45, wy, 17, ink, R ? 54 : 60) +
+            (v.shop ? '<line x1="' + (R ? 33 : 30) + '" x2="' + (R ? 57 : 60) + '" y1="' + (wy + 11) + '" y2="' + (wy + 11) + '" stroke="' + ink + '" stroke-width=".6"/>' + txt(v.shop, 45, wy + 17, 5.5, ink, R ? 40 : 56) : '') +
+            (solid ? '' : txt('裏：' + (v.text2 || ''), 45, 95, 6, '#8A909C', 80)) + '</svg>'; break;
       case 'tag':
         var shape = d === 'square' ? '<rect x="9" y="18" width="32" height="32" rx="5" fill="' + bg + '"/>' :
                     d === 'drop' ? '<path d="M25 14C36 24 41.5 30 41.5 37A16.5 16.5 0 0 1 8.5 37C8.5 30 14 24 25 14z" fill="' + bg + '"/>' :
@@ -125,11 +130,11 @@
       case 'plate': B(rr(5, 5, 46, 58, 4), 2.4, 0, '#F2F3F5'); break;
       case 'coaster': B(ci(52.5, 52.5, 47.5), 4.4); break;
       case 'card': B(rr(4, 4, 91, 55, 3), 1.2); break;
-      case 'door': B(d === 'round' ? ci(35, 35, 30) : rr(5, 5, 60, 60, 5), 4); o.back = render(it, { text: v.text2 || '' }, color, d, true); break;
+      case 'door': B(d === 'round' ? ci(45, 45, 40) : rr(5, 5, 80, 80, 6), 4); o.back = render(it, { text: v.text2 || '', shop: v.shop, logo: v.logo }, color, d, true); break;
       case 'tag': B(d === 'square' ? rr(9, 18, 32, 32, 5) : d === 'drop' ? drop() : ci(25, 34, 16.5), 3); o.ring = [25, 10]; break;
       case 'sign': o.tilt = -.12;
         if (d === 'plate') B(rr(3, 6, 124, 36, 4), 4);
-        else { o.layers = '<svg viewBox="0 0 130 50">' + txt(v.text, 65, 24, 22, bg, 112) + '</svg>'; o.front = null; if (d !== 'plain') B(rr(8, 38, 114, 5, 1.5), 24, -12); }
+        else { o.layers = '<svg viewBox="0 0 130 50">' + (v.logo ? logo(v.logo, 8, 11, 26, bg) : '') + txt(v.text, v.logo ? 79 : 65, 24, 22, bg, v.logo ? 88 : 112) + '</svg>'; o.front = null; if (d !== 'plain') B(rr(8, 38, 114, 5, 1.5), 24, -12); }
         break;
     }
     o.vb = vbox(o.front || o.layers); return o;

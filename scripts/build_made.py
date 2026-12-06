@@ -30,7 +30,7 @@ URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
 SHOP_URL = ""   # メルカリの「MADE IN SEADICE オーダー受付」の出品 URL。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
-JS_V = 9
+JS_V = 11
 e = html.escape
 
 CSS = """
