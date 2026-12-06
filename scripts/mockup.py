@@ -76,9 +76,12 @@ def font(weight, size):
     bold = weight in ("W6", "W7", "W8")
     name = FACE["name"]
     if name == "maru":
-        return ImageFont.truetype(font_path_any("ヒラギノ丸ゴ ProN W4.ttc"), size)
+        f = ImageFont.truetype(font_path_any("ヒラギノ丸ゴ ProN W4.ttc"), size)
+        if weight in ("W7", "W8"):
+            f.fake_bold = max(1, round(size * 0.025))  # 丸ゴは W4 しかないので、見出しは縁取りで太くする（tdraw）
+        return f
     if name == "mincho":
-        return ImageFont.truetype(font_path_any("ヒラギノ明朝 ProN.ttc"), size, index=1 if bold else 0)
+        return ImageFont.truetype(font_path_any("ヒラギノ明朝 ProN.ttc"), size, index=2 if bold else 0)  # 0=W3・2=W6（1は旧Pro版のW3）
     if FACE["app"]:
         f = ImageFont.truetype(str(FACE["app"]), size)
         try:
@@ -87,7 +90,8 @@ def font(weight, size):
         except Exception:
             pass  # 可変フォントでなければそのまま
         return f
-    return ImageFont.truetype(font_path(weight), size)
+    # 角ゴの見出しは W8（W7 より一段太く、文字で目を留める）
+    return ImageFont.truetype(font_path("W8" if weight == "W7" else weight), size)
 
 
 def font_path_any(name):
@@ -129,7 +133,8 @@ def tlen(text, f, track=0.0):
 def tdraw(d, xy, text, f, fill, track=0.0):
     x, y = xy
     for ch, (dx, a) in zip(text, _advances(text, f, track)):
-        d.text((x + dx, y), ch, font=f, fill=fill)
+        sw = getattr(f, "fake_bold", 0)
+        d.text((x + dx, y), ch, font=f, fill=fill, stroke_width=sw, stroke_fill=fill if sw else None)
         x += a
 
 
