@@ -97,7 +97,7 @@ def scripts(cat):
     data = [{k: it[k] for k in ("id", "name", "shape", "colors", "fields", "sample", "designs", "price", "mercari")} for it in cat]
     return ('<script src="/made/qrcode.min.js"></script>\n'
             f'<script>window.MADE={json.dumps(data, ensure_ascii=False)};window.MADE_SHOP={json.dumps(SHOP_URL)};</script>\n'
-            '<script src="/made/made.js?v=4"></script>\n')
+            '<script src="/made/made.js?v=6"></script>\n')
 
 
 def yen(it):
@@ -185,7 +185,7 @@ def build_item(it):
             f'  <h1>{e(it["name"])}</h1>\n  <p class="lead">{e(it["how"])}。{e(it["size"])}。</p>\n'
             '  <div class="m-view" role="group" aria-label="見え方"><button type="button" data-view="2d" aria-pressed="true">平面</button><button type="button" data-view="3d" aria-pressed="false">3Dで見る</button></div>\n'
             '  <div class="m-pv" id="made-pv" aria-label="完成図"></div><div class="m-3d" id="made-3d" hidden aria-label="3Dの完成図。横になぞると回ります"></div>\n'
-            f'  <div class="m-buy"><p class="p">{yen(it)}</p><span>らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）で届きます。1つだけならその品の出品から、2つ以上はまとめて専用出品で買えます</span></div>\n'
+            f'  <div class="m-buy"><p class="p">{yen(it)}</p><span>らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）で届きます。2つ目から1つ200円引き、5つ目から300円引き、10個目から350円引き</span></div>\n'
             f'  {form}\n  <p class="m-note">{e(it["note"])}</p>\n'
             '  <p class="m-note">完成図は上から見た目安です。3Dプリントなので、表面に細い線が見えます。</p>\n'
             '</main>\n' + CART_BTN + scripts([it]) + FOOT)
@@ -246,7 +246,9 @@ def build_guide(cat):
             '  <h2 class="sec">1つだけ買うとき</h2>\n  ' + STEPS_ONE.replace("下のボタンから", "カートのボタンから") + '\n'
             '  <h2 class="sec">2つ以上まとめて買うとき</h2>\n  ' + steps_many("メルカリの「MADE IN SEADICE オーダー受付」") + '\n'
             '  <h2 class="sec">メルカリの言葉</h2>\n  <dl class="words">' + "".join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in words) + '</dl>\n'
-            '  <h2 class="sec">値段</h2>\n  <p class="lead">品のページに、税込・送料込の値段を書きます（今は準備中）。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。</p>\n'
+            '  <h2 class="sec">値段</h2>\n  <p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど安くなります。</p>\n'
+            '  <dl class="words"><dt>2〜4個目</dt><dd>1つ200円引き（送料が1回分で済む分）</dd><dt>5〜9個目</dt><dd>1つ300円引き</dd><dt>10個目から</dt><dd>1つ350円引き</dd></dl>\n'
+            '  <p class="lead">たくさんのときは、ネコポスに入らないことがあります。そのときも送料は私たちが持ちます。</p>\n'
             '  <h2 class="sec">よくある質問</h2>\n  <div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + '</div>\n'
             '  <a class="m-btn" href="/made/">カタログを見る</a>\n'
             '</main>\n' + CART_BTN + scripts(cat) + FOOT)

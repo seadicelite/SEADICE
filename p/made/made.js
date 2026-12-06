@@ -3,6 +3,9 @@
    カタログは scripts/build_made.py がページに埋め込む window.MADE。 */
 (function () {
   var CAT = window.MADE || [], SHOP = window.MADE_SHOP || '', MAX = 30, KEY = 'made_cart';
+  /* まとめ買いの値引き（k 個目）。2〜4個目200円・5〜9個目300円・10個目から350円。利益は1つ400円より下げない（2026-12-06） */
+  function off(k) { return k < 2 ? 0 : k < 5 ? 200 : k < 10 ? 300 : 350; }
+  function offAll(n) { var t = 0; for (var k = 2; k <= n; k++) t += off(k); return t; }
   var COL = { '白': ['#F2F3F5', '#05050C'], '黒': ['#1E2026', '#F2F3F5'], '青': ['#2F7BFF', '#05050C'],
               'グレー': ['#9AA1AC', '#05050C'], '白地に黒': ['#F2F3F5', '#05050C'] };
   function $(id) { return document.getElementById(id); }
@@ -260,8 +263,8 @@
       $('made-no').textContent = no; $('made-lines').textContent = short;
       $('made-code').textContent = '【MADE IN SEADICE 注文】\n注文番号: ' + no + '\n' + cart.map(line).join('\n') + '\n注文コード: SC1.' + b + '.' + chk;
       var n = cart.reduce(function (a, x) { return a + x.q; }, 0), one = n === 1 && item(cart[0].i).mercari;
-      var yen = cart.every(function (x) { return item(x.i).price; }) ? cart.reduce(function (a, x) { return a + item(x.i).price * x.q; }, 0) : 0;
-      $('made-total').textContent = yen ? (one ? '値段 ' : '目安 ') + yen.toLocaleString() + '円（税込・送料込）' + (one ? '' : '。まとめて送る分、専用出品では送料を安くします') : '値段は準備中です';
+      var yen = cart.every(function (x) { return item(x.i).price; }) ? cart.reduce(function (a, x) { return a + item(x.i).price * x.q; }, 0) - offAll(n) : 0;
+      $('made-total').textContent = yen ? '合計 ' + yen.toLocaleString() + '円（税込・送料込）' + (n > 1 ? '。まとめ買いで ' + offAll(n).toLocaleString() + '円引き' : '') : '値段は準備中です';
       $('route-one').hidden = !one; $('route-many').hidden = !!one; if (one) $('made-one').href = one;
       $('made-result').hidden = false; $('made-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       try { localStorage.setItem('made_last_order', $('made-code').textContent); } catch (e) {}
