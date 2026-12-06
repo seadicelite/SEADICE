@@ -37,6 +37,12 @@ SIZES = [
 ]
 FPS = 30
 FADE = 0.2
+# 動き（2026-12-07 ユーザー「シンプルではなくオシャレでドーパミンが出るプレビュー。少し強引でいい」）。
+# どれも録画を画面いっぱいのまま動かすだけで、枠・余白・本体の縁は作らない（2.3.4）
+PUSH = 1.10        # 1場面のあいだに録画をゆっくり寄せる倍率（clip の "zoom": [x, y, 倍率] で寄せる先と倍率を変えられる。x・y は 0〜1）
+ANIM = 0.6         # 見出しが入ってくる時間（秒）。帯がせり上がり→1行目→2行目がはずんで大きく→補足
+XFADE = 0.3        # 場面の切り替え（秒）。黒に落とさず、ずらして入れ替える
+TRANSITIONS = ["slideleft", "slideup"]   # 画面ごと押し出す。zoomin は画面がピンクににじみ、smooth系は重ねただけに見えた（2026-12-07 dopa-quest）
 
 
 def run(cmd):
@@ -72,35 +78,140 @@ def caption(path, W, H, colors, lines, at_top=False):
     im.save(path)
 
 
+def _ease(p, back=0.0):
+    """0→1 の動きを、最後にふわっと止める（back > 0 で少し行き過ぎて戻る＝はずむ）"""
+    p = min(max(p, 0.0), 1.0)
+    if back:
+        q = p - 1
+        return 1 + (back + 1) * q ** 3 + back * q ** 2
+    return 1 - (1 - p) ** 3
+
+
+def caption_frames(folder, W, H, colors, lines, at_top=False, animate=True):
+    """見出しのコマ（透明の地に帯と文字）。animate のとき ANIM 秒ぶん動き、最後のコマで止まる。
+    1本目は animate=False（最初のコマが App Store の静止画・読み込み中の絵になるので、0秒目から読めるように）"""
+    folder.mkdir(parents=True, exist_ok=True)
+    full = folder / "full.png"
+    caption(full, W, H, colors, lines, at_top)
+    final = Image.open(full)
+    if not animate:
+        final.save(folder / "000.png")
+        return 1
+    # 帯と各行を、仕上がりの絵から切り出して動かす（文字の置き方は caption と同じになる）
+    bbox = final.getchannel("A").getbbox()
+    y0, y1 = bbox[1], bbox[3]
+    band_h = y1 - y0
+    c = colors
+    line1, line2, sub = lines
+    pad = int(W * 0.07)
+    hs = min(fit(line1, "W7", W * 0.085, W - pad * 2)[1], fit(line2, "W7", W * 0.085, W - pad * 2)[1])
+    top = y0 + int(hs * 0.6)
+    rows = [(top - int(hs * 0.15), top + int(hs * 1.15)), (top + int(hs * 1.15), top + int(hs * 2.45)), (top + int(hs * 2.45), y1)]
+    bg = Image.new("RGBA", (W, band_h), c["bg"] + (240,))
+    pieces = []
+    for a, b in rows:
+        a, b = max(a, y0), min(b, y1)
+        piece = final.crop((0, a, W, b))
+        under = Image.new("RGBA", piece.size, c["bg"] + (240,))
+        # 文字だけを取り出す（帯の色との差）
+        diff = Image.new("RGBA", piece.size, (0, 0, 0, 0))
+        pa, ua = piece.load(), under.load()
+        da = diff.load()
+        for yy in range(piece.height):
+            for xx in range(piece.width):
+                px = pa[xx, yy]
+                if abs(px[0] - ua[xx, yy][0]) + abs(px[1] - ua[xx, yy][1]) + abs(px[2] - ua[xx, yy][2]) > 24:
+                    da[xx, yy] = px[:3] + (255,)
+        pieces.append((diff, a))
+    n = int(ANIM * FPS)
+    starts = [0.0, 0.12, 0.26, 0.42]          # 帯・1行目・2行目・補足 が動き出す時刻（秒）
+    span = [0.28, 0.26, 0.34, 0.22]
+    for k in range(n + 1):
+        t = k / FPS
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        p = _ease((t - starts[0]) / span[0])
+        off = int((1 - p) * band_h) * (-1 if at_top else 1)
+        im.alpha_composite(bg, (0, y0 + off))
+        for j, (piece, a) in enumerate(pieces):
+            pj = (t - starts[j + 1]) / span[j + 1]
+            if pj <= 0:
+                continue
+            if j == 1:   # 2行目（アクセント色）は大きく入って、はずんで止まる
+                sc = 1.0 + 0.35 * (1 - _ease(pj, back=2.2)) if pj < 1 else 1.0
+                sc = max(sc, 0.85)
+                w2, h2 = int(piece.width * sc), int(piece.height * sc)
+                pz = piece.resize((w2, h2), Image.LANCZOS)
+                al = min(1.0, pj * 3)
+                if al < 1:
+                    pz.putalpha(pz.getchannel("A").point(lambda v: int(v * al)))
+                im.alpha_composite(pz, ((W - w2) // 2, a + off + (piece.height - h2) // 2))
+            else:        # 1行目・補足は下からすっと上がる
+                e = _ease(pj)
+                dy = int((1 - e) * hs * 0.6)
+                pz = piece.copy()
+                if e < 1:
+                    pz.putalpha(pz.getchannel("A").point(lambda v: int(v * e)))
+                im.alpha_composite(pz, (0, a + off + dy))
+        im.save(folder / f"{k:03d}.png")
+    return n + 1
+
+
 def build(out, recs, size, colors, badge, clips, tmp):
     name, W, H, _ = size
     segs = []
+    durs = []
     for i, cl in enumerate(clips):
-        png = tmp / f"{name}_{i}.png"
         # 結果が画面の下に出る場面は、clip に "band": "top"（iPad だけなら "band_ipad": "top"）で帯を上に置く（2026-11-30 dopa-quest）
         band = cl.get(f"band_{name}", cl.get("band", "bottom"))
-        caption(png, W, H, colors, cl["lines"], at_top=band == "top")
+        # 1本目は 0 秒目から見出しが読める（最初のコマが App Store の静止画になる。真っ暗にもしない 2026-11-11）
+        cap = tmp / f"{name}_{i}_cap"
+        caption_frames(cap, W, H, colors, cl["lines"], at_top=band == "top", animate=i > 0)
         dur = cl["end"] - cl["start"]
+        last = i == len(clips) - 1
+        hold = 0 if last else XFADE   # 次の場面と重なる分、最後のコマを伸ばす（見える長さを preview.json のとおりにする）
+        zx, zy, zf = cl.get("zoom", [0.5, 0.5, PUSH])
+        # 寄せ: 録画を画面いっぱいに広げてから、時間とともに zf 倍まで寄せる（枠は作らない）
+        z = f"(1+{zf - 1:.4f}*(1-pow(1-min(t/{dur:.3f}\\,1)\\,2)))"
         seg = tmp / f"{name}_{i}.mp4"
-        # 録画を縦横比を保って画面いっぱいに広げ、はみ出した上下（または左右）を切る。余白は作らない
         run(["ffmpeg", "-y", "-v", "error",
              "-ss", str(cl["start"]), "-t", str(dur), "-i", str(recs / cl["video"]),
-             "-loop", "1", "-i", str(png),
+             "-framerate", str(FPS), "-i", str(cap / "%03d.png"),
              "-filter_complex",
-             f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v];"
-             f"[v][1:v]overlay=0:0[m];"
-             # 1本目は黒から始めない（最初のコマが Finder の見本や App Store の静止画になり、真っ暗に見えた 2026-11-11）
-             f"[m]" + (f"fade=t=in:st=0:d={FADE}," if i else "") + f"fade=t=out:st={dur - FADE}:d={FADE},format=yuv420p",
-             "-t", str(dur), "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "18", str(seg)])
+             f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,"
+             f"scale=w='ceil({W}*{z}/2)*2':h='ceil({H}*{z}/2)*2':eval=frame,"
+             f"crop={W}:{H}:x='(iw-{W})*{zx}':y='(ih-{H})*{zy}',tpad=stop_mode=clone:stop_duration={hold}[v];"
+             f"[1:v]tpad=stop_mode=clone:stop_duration={dur + hold}[c];"
+             f"[v][c]overlay=0:0:shortest=0[m];"
+             f"[m]" + (f"fade=t=out:st={dur - FADE}:d={FADE}," if last else "") + "format=yuv420p",
+             "-t", str(dur + hold), "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", str(FPS), str(seg)])
         segs.append(seg)
-    lst = tmp / f"{name}.txt"
-    lst.write_text("".join(f"file '{s}'\n" for s in segs))
+        durs.append(dur)
     out.parent.mkdir(parents=True, exist_ok=True)
-    # 音声トラックがないと受け付けられないことがあるので、無音のステレオを入れる
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-         "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
+    # 場面のつなぎ: 黒に落とさず、ずらして入れ替える（xfade）
+    inputs, chain, prev, at = [], [], "[0:v]", 0.0
+    for s in segs:
+        inputs += ["-i", str(s)]
+    for i in range(1, len(segs)):
+        at += durs[i - 1]
+        tr = TRANSITIONS[(i - 1) % len(TRANSITIONS)]
+        chain.append(f"{prev}[{i}:v]xfade=transition={tr}:duration={XFADE}:offset={at:.3f}[x{i}]")
+        prev = f"[x{i}]"
+    vf = ";".join(chain) if chain else "[0:v]null[x0]"
+    vout = prev if chain else "[x0]"
+    music = clips[0].get("_music")
+    total = sum(durs)
+    # 音: preview.json の "music"（権利を確かめた音源だけ）があれば入れる。無ければ無音のステレオ（無いと受け付けられないことがある）
+    if music:
+        ain = ["-i", str(music)]
+        af = f";[{len(segs)}:a]atrim=0:{total:.3f},afade=t=in:d=0.3,afade=t=out:st={total - 1.2:.3f}:d=1.2,volume=0.85[a]"
+    else:
+        ain = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
+        af = f";[{len(segs)}:a]atrim=0:{total:.3f}[a]"
+    run(["ffmpeg", "-y", "-v", "error", *inputs, *ain,
+         "-filter_complex", vf + af, "-map", vout, "-map", "[a]",
          "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", str(FPS), "-pix_fmt", "yuv420p",
-         "-profile:v", "high", "-maxrate", "10M", "-bufsize", "20M", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(out)])
+         "-profile:v", "high", "-maxrate", "10M", "-bufsize", "20M", "-c:a", "aac", "-b:a", "256k", "-ac", "2", "-ar", "48000",
+         "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)])
 
 
 def check(out, W, H):
@@ -151,6 +262,12 @@ def main():
     mcfg = json.loads(mock.read_text()) if mock.exists() else {}
     use_font(a.app.resolve(), mcfg.get("font", "gothic"))
     colors = {k: rgb(v) for k, v in {**COLORS, **mcfg.get("colors", {})}.items()}
+    if cfg.get("music"):
+        mp = (shots_dir / cfg["music"]).resolve()
+        if not mp.is_file():
+            sys.exit(f"音源がありません: {mp}")
+        for cl in cfg["clips"] + cfg.get("en", {}).get("clips", []):
+            cl["_music"] = mp
     sets = [("ja", mcfg.get("badge", ""), cfg["clips"])]
     if "en" in cfg:
         sets.append(("en", mcfg.get("en", {}).get("badge", ""), cfg["en"]["clips"]))
