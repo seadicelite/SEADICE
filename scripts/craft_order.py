@@ -10,10 +10,6 @@ import json
 import re
 import sys
 
-SCRIPTS = {"qr-plate": "qr_plate.py", "review-qr": "qr_plate.py", "nfc-coaster": "nfc_coaster.py", "tap-tag": "tap_tag.py",
-           "shop-sign": "word_art.py", "nfc-card": "seadice_card.py", "open-sign": "door_tile.py"}
-
-
 def fnv(s):
     h = 2166136261
     for ch in s:
@@ -22,8 +18,8 @@ def fnv(s):
     return f"{h % 65536:04X}"
 
 
-def main():
-    text = " ".join(sys.argv[1:]) or sys.stdin.read()
+def decode(text):
+    """取引メッセージの文から (注文番号 'SC-XXXX', 行の表) を返す。"""
     m = re.search(r"SC1\.([A-Za-z0-9_-]+)\.([0-9A-F]{4})", text)
     if not m:
         sys.exit("注文コード（SC1.…）が見つかりません")
@@ -35,6 +31,12 @@ def main():
     for x in items:
         if "f" in x:
             x.setdefault("u", x["f"].get("url", ""))
+    return f"SC-{chk}", items
+
+
+def main():
+    no, items = decode(" ".join(sys.argv[1:]) or sys.stdin.read())
+    chk = no[3:]
     print(f"注文番号: SC-{chk} / {len(items)}行・合計{sum(x['q'] for x in items)}個")
     for n, x in enumerate(items, 1):
         print(f"\n{n}. {x['i']} / デザイン: {x.get('d', '-')} / 色: {x['c']} / {x['q']}個 / 用途: {x.get('p', '-')}")
@@ -50,12 +52,12 @@ def main():
                     print("   " + row)
             elif v:
                 print(f"   {k}: {v}")
-        if x["i"] in ("qr-plate", "review-qr") and x.get("u"):
+        if x["i"] in ("qr-plate",) and x.get("u"):
             print(f"   作る: ~/.venv-kobo/bin/python kobo/designs/qr_plate.py '{x['u']}' order-SC-{chk}-{n}")
-        else:
-            nfc = "→ 刷った後、NFCタグに url を書いて裏に貼る" if x.get("u") else ""
-            print(f"   作る: ~/.venv-kobo/bin/python kobo/designs/{SCRIPTS[x['i']]}（文字・デザインの差し替えは型の対応待ち）{nfc}")
-    print("\n先に: 開くページを自分のスマホで開いて、本当にその店のページかを確かめる")
+        elif x["i"] != "review-qr" and x.get("u"):
+            print("   → 刷った後、NFCタグに url を書いて裏に貼る")
+    print("\n3MF: ~/.venv-kobo/bin/python kobo/made_build.py '（同じ注文コード）'")
+    print("先に: 開くページを自分のスマホで開いて、本当にその店のページかを確かめる")
 
 if __name__ == "__main__":
     main()

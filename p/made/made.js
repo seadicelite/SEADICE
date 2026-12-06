@@ -78,7 +78,7 @@
         if (d === 'big') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/>' + txt(v.text, 52.5, 50, 18, ink, 64) + mark(v, 52.5, 76, 12, ink) + '</svg>';
         else if (d === 'ring') s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/><circle cx="52.5" cy="52.5" r="42" fill="none" stroke="' + ink + '" stroke-width="2"/><circle cx="52.5" cy="52.5" r="37" fill="none" stroke="' + ink + '" stroke-width="1"/>' +
             mark(v, 52.5, 44, 20, ink) + txt(v.text, 52.5, 66, 8, ink, 54) + '</svg>';
-        else s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/><circle cx="52.5" cy="52.5" r="43" fill="none" stroke="' + ink + '" stroke-opacity=".35" stroke-width="1"/>' +
+        else s = '<svg viewBox="0 0 105 105"><circle cx="52.5" cy="52.5" r="47.5" fill="' + bg + '"/>' +
             mark(v, 52.5, 42, 26, ink) + txt(v.text, 52.5, 70, 10, ink, 64) + '</svg>';
         break;
       case 'sign':
@@ -97,7 +97,8 @@
       case 'door':
         var R = d === 'round', L = !!v.logo, wy = L ? 52 : (v.shop ? 41 : 45);
         s = '<svg viewBox="0 0 90 100">' + (R ? '<circle cx="45" cy="45" r="40" fill="' + bg + '"/>' : '<rect x="5" y="5" width="80" height="80" rx="6" fill="' + bg + '"/>') +
-            (d === 'frame' ? '<rect x="10" y="10" width="70" height="70" rx="3" fill="none" stroke="' + ink + '" stroke-width="2"/>' : R ? '<circle cx="45" cy="45" r="35.5" fill="none" stroke="' + ink + '" stroke-width="1"/>' : '') +
+            (d === 'frame' ? '<rect x="11" y="11" width="68" height="68" rx="3" fill="none" stroke="' + ink + '" stroke-width="2"/>' : R ? '<circle cx="45" cy="45" r="34.5" fill="none" stroke="' + ink + '" stroke-width="1"/>' : '') +
+            '<circle cx="45" cy="8" r="1.7" fill="#ECEDEF"/>' +
             (L ? logo(v.logo, 34, R ? 15 : 14, 22, ink) : '') + txt(v.text, 45, wy, 17, ink, R ? 54 : 60) +
             (v.shop ? '<line x1="' + (R ? 33 : 30) + '" x2="' + (R ? 57 : 60) + '" y1="' + (wy + 11) + '" y2="' + (wy + 11) + '" stroke="' + ink + '" stroke-width=".6"/>' + txt(v.shop, 45, wy + 17, 5.5, ink, R ? 40 : 56) : '') +
             (solid ? '' : txt('裏：' + (v.text2 || ''), 45, 95, 6, '#8A909C', 80)) + '</svg>'; break;
@@ -105,7 +106,7 @@
         var shape = d === 'square' ? '<rect x="9" y="18" width="32" height="32" rx="5" fill="' + bg + '"/>' :
                     d === 'drop' ? '<path d="M25 14C36 24 41.5 30 41.5 37A16.5 16.5 0 0 1 8.5 37C8.5 30 14 24 25 14z" fill="' + bg + '"/>' :
                     '<circle cx="25" cy="34" r="16.5" fill="' + bg + '"/>';
-        s = '<svg viewBox="0 0 50 60"><circle cx="25" cy="10" r="5" fill="none" stroke="' + bg + '" stroke-width="3"/>' + shape + mark(v, 25, d === 'drop' ? 38 : 34, 16, ink) + '</svg>'; break;
+        s = '<svg viewBox="0 0 50 60"><circle cx="25" cy="10" r="5" fill="none" stroke="' + bg + '" stroke-width="3"/><rect x="23.5" y="14" width="3" height="6" fill="' + bg + '"/>' + shape + mark(v, 25, d === 'drop' ? 38 : 34, 16, ink) + '</svg>'; break;
     }
     return s;
   }

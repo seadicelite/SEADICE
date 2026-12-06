@@ -25,12 +25,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_kobo import PUB, crumbs, write  # noqa: E402
 
 CAT = ROOT / "made/catalog.json"
+PHOTOS = ROOT / "made/photos"   # 実物の写真: made/photos/<品のid>-1.jpg などを置くと、960px・WebP にしてカタログと品のページに出す
 OUT = ROOT / "p/made"
 URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
 SHOP_URL = ""   # メルカリの「MADE IN SEADICE オーダー受付」の出品 URL。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
-JS_V = 11
+JS_V = 12
 e = html.escape
 
 CSS = """
@@ -87,6 +88,8 @@ section{padding:56px 0}.sec-h{display:flex;align-items:end;justify-content:space
 .m-3d{padding:0;overflow:hidden;touch-action:pan-y;cursor:grab}.m-3d canvas{display:block}
 .m-view{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
 .m-view button{min-height:36px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}.m-view button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.tile.real{padding:0;overflow:hidden;position:relative}.tile.real img{width:100%;height:100%;object-fit:cover}.tile.real span{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.real{margin:14px 0 0}.real img{width:100%;border-radius:22px;display:block}.real figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
 .stage .tip{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
 .item h1{font-size:clamp(26px,6.5vw,38px);font-weight:800;margin:6px 0 4px}.item .lead{color:var(--ink2);font-size:14px}
 .item .bigprice{font-size:28px;font-weight:600;margin:12px 0 2px;font-family:var(--en)}.item .bigprice em{font-family:-apple-system,sans-serif;font-style:normal;font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
@@ -226,8 +229,9 @@ def build_index(cat):
     chips = '<button type="button" data-scene="all" aria-pressed="true">すべて</button>' + "".join(
         f'<button type="button" data-scene="{e(s)}" aria-pressed="false">{e(s)}</button>' for s in scenes)
     cards = "".join(
-        f'<a class="made-item" href="/made/{it["id"]}/" data-scene="{e(it["scene"])}"><div class="tile" data-preview="{it["id"]}"></div>'
-        f'<div class="meta"><span class="sc">{e(it["scene"])}・デザイン{len(it["designs"])}種</span><p class="nm">{e(it["name"])}{yen(it)}</p><small>{e(it["how"])}</small></div></a>'
+        f'<a class="made-item" href="/made/{it["id"]}/" data-scene="{e(it["scene"])}">'
+        + (f'<div class="tile real"><img src="{photos(it["id"])[0]}" alt="{e(it["name"])}の実物" loading="lazy" decoding="async"><span>実物</span></div>' if photos(it["id"]) else f'<div class="tile" data-preview="{it["id"]}"></div>')
+        + f'<div class="meta"><span class="sc">{e(it["scene"])}・デザイン{len(it["designs"])}種</span><p class="nm">{e(it["name"])}{yen(it)}</p><small>{e(it["how"])}</small></div></a>'
         for it in cat)
     ids = {it["id"] for it in cat}
     col = [x for x in ("nfc-coaster", "nfc-card", "open-sign") if x in ids]
@@ -293,11 +297,32 @@ def build_item(it):
             '<div class="item"><div class="stage">'
             '<div class="m-view" role="group" aria-label="見え方"><button type="button" data-view="2d" aria-pressed="true">平面</button><button type="button" data-view="3d" aria-pressed="false">3Dで見る</button></div>'
             '<div class="tile" id="made-pv" aria-label="完成図"></div><div class="m-3d" id="made-3d" hidden aria-label="3Dの完成図。横になぞると回ります"></div>'
-            '<p class="tip">入れた文字やデザインが、その場で完成図に出ます</p></div>'
+            '<p class="tip">入れた文字やデザインが、その場で完成図に出ます</p>'
+            + ("".join(f'<figure class="real"><img src="{u}" alt="{e(it["name"])}の実物" loading="lazy" decoding="async"><figcaption>実物（見本）</figcaption></figure>' for u in photos(it["id"]))) +
+            '</div>'
             f'<div><p class="eyebrow">{e(it["scene"])}</p><h1>{e(it["name"])}</h1><p class="lead">{e(it["how"])}</p>'
             f'<p class="bigprice">{yen(it, True)}</p>{form}'
             '<ul class="spec">' + "".join(f'<li>{ico(i)}<span>{t}</span></li>' for i, t in spec) + '</ul></div></div></div>\n')
     return write(OUT / it["id"] / "index.html", page(f"{it['name']} | {NAME}", desc, url, ld, body, [it]))
+
+
+def photos(item_id):
+    """made/photos/<id>-*.jpg|jpeg|png|webp を p/made/img/ に WebP（長い辺960px・q68）で書き、URL の表を返す。"""
+    if not PHOTOS.exists():
+        return []
+    from PIL import Image, ImageOps
+    out = []
+    for src in sorted(PHOTOS.glob(f"{item_id}-*")):
+        if src.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+            continue
+        dst = OUT / "img" / (src.stem + ".webp")
+        if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            im.thumbnail((960, 960))
+            im.save(dst, "WEBP", quality=68)
+        out.append(f"/made/img/{dst.name}")
+    return out
 
 
 def build_cart(cat):

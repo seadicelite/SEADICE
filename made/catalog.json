@@ -34,7 +34,8 @@
     ],
     "sample": {
       "url": "https://seadice.win/made/",
-      "text": "CAFE MORI"
+      "text": "SEADICE",
+      "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
     },
     "template": "qr_plate.py",
     "note": "口コミのお願いに、割引や景品などの見返りを付けないでください（Google のポリシーで禁止）",
@@ -94,7 +95,8 @@
     ],
     "sample": {
       "url": "https://seadice.win/made/",
-      "text": "CAFE MORI"
+      "text": "SEADICE",
+      "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
     },
     "template": "nfc_coaster.py",
     "note": "冷たい飲み物用です。PLA は60℃前後でやわらかくなるので、熱いマグは置かないでください",
@@ -146,7 +148,8 @@
       }
     ],
     "sample": {
-      "text": "CAFE MORI"
+      "text": "SEADICE",
+      "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
     },
     "template": "word_art.py",
     "note": "文字は太めのゴシック体で刷ります。細かい飾り文字は再現できません",
@@ -212,9 +215,10 @@
       }
     ],
     "sample": {
-      "text": "CAFE MORI",
-      "text2": "自家焙煎のコーヒー",
-      "url": "https://seadice.win/made/"
+      "text": "SEADICE",
+      "text2": "事業用アイテムの店",
+      "url": "https://seadice.win/made/",
+      "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
     },
     "template": "seadice_card.py",
     "note": "個人の電話番号や住所は入れないでください。カードを受け取った人は誰でも読めます",
@@ -283,8 +287,8 @@
     "sample": {
       "text": "OPEN",
       "text2": "CLOSED",
-      "shop": "CAFE MORI",
-      "logo": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIQgAAAAxjAAAABCEAAAAMYwAAABjGAAAAMYwAAAAhCAAAADGMAAAAEIQAAAAAAAAAAAAAAAAB___gAAH__-AAAf__4AAB___-AAH___-AAf___4AB___hwAH__-DAAf__4MAB___hwAH___OAAf___4AB___-AAH__-AAAP__wAAA___AAAA__wAAAAAAAAAH___8AAf___wAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      "shop": "SEADICE",
+      "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
     },
     "template": "door_tile.py",
     "note": "屋外の直射日光が当たる所では、色があせたり反ったりします。室内か軒下で使ってください",
@@ -335,7 +339,8 @@
       }
     ],
     "sample": {
-      "url": "https://seadice.win/made/"
+      "url": "https://seadice.win/made/",
+      "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
     },
     "template": "tap_tag.py",
     "note": "拾った人も読めます。名札に書いてもいいページだけにしてください",
