@@ -525,6 +525,14 @@ def lint(cfg, shots_dir, ocr=True):
         r = contrast(c[key], c["bg"])
         if r < need:
             errors.append(f"colors.{key} と地のコントラストが {r:.1f}:1（{need}:1 以上にする）")
+    raw0 = Mockup(shots_dir, cfg).raw_dir("ja", False)
+    if raw0.is_dir():
+        screen = screen_tone(raw0)
+        for page, col in (("白い地（ふつうの表示）", (255, 255, 255)), ("黒い地（ダークモード）", (0, 0, 0))):
+            if contrast(c["bg"], col) < 1.4:
+                print(f"注意: 地の色が App Store の{page}に近く、検索結果でスクショの境目が消えます（目立つ度 {stand_out(c['bg'], screen):.1f}。--init の配色の上のほうの案にする）")
+        if contrast(c["bg"], screen) < 1.4 and not cfg.get("device"):
+            print(f"注意: 地の色が実画面の明るさに近く、画面の輪郭が見えません（地の色を変えるか device: true にする）")
     for lang, badge, slides, wide in sets(cfg):
         texts = [("印", badge)] + [(f"{i}枚目", t) for i, s in enumerate(slides, 1) for t in s["lines"]]
         texts += [("横の絵", t) for t in wide["lines"]]
@@ -576,15 +584,36 @@ def contact_sheet(shots_dir, langs):
     sheet.save(shots_dir / "check.png")
 
 
-def app_colors(raw):
-    """実画面から、アプリの主な色と、色相の違うもう1色（アクセント）を拾う。白・黒・灰色は除く"""
+def app_icon(app):
+    """アプリのアイコン（1024px）。検索結果ではスクショの左に並ぶので、地の色をアイコンとそろえる"""
+    for p in sorted(app.glob("ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png"), key=lambda p: -Image.open(p).width):
+        return p
+    return None
+
+
+def screen_tone(raw):
+    """実画面のだいたいの色（地がこれに近いと、画面の輪郭が消えて図と地が分かれない）"""
+    ims = [Image.open(p).convert("RGB").resize((1, 1), Image.BOX).getpixel((0, 0)) for p in sorted(raw.glob("*.png"))[:6]]
+    return tuple(sum(c[k] for c in ims) // len(ims) for k in range(3)) if ims else (255, 255, 255)
+
+
+def stand_out(bg, screen):
+    """検索結果で目立つか: App Store の白い地・黒い地（ダークモード）・実画面のどれとも明るさが離れているほど高い。
+    いちばん近いものとのコントラスト比を返す（1.0=溶ける、4.6が上限）"""
+    return min(contrast(bg, (255, 255, 255)), contrast(bg, (0, 0, 0)), contrast(bg, screen))
+
+
+def app_colors(raw, icon=None):
+    """実画面とアイコンから、アプリの主な色と、色相の違うもう1色（アクセント）を拾う。白・黒・灰色は除く。
+    アイコンの色は重く数える（検索結果でアイコンとスクショの色がそろうと、1つのアプリとしてまとまって見える）"""
     import colorsys
     count = {}
-    for p in sorted(raw.glob("*.png"))[:6]:
+    srcs = [(p, 1) for p in sorted(raw.glob("*.png"))[:6]] + ([(icon, 4)] if icon else [])
+    for p, wgt in srcs:
         im = Image.open(p).convert("RGB").resize((120, 260)).quantize(48, method=Image.Quantize.MAXCOVERAGE).convert("RGB")
         for n, col in im.getcolors(4096):
             if max(col) - min(col) > 60 and max(col) > 40:
-                count[col] = count.get(col, 0) + n
+                count[col] = count.get(col, 0) + n * wgt
     if not count:
         return (31, 58, 95), (245, 158, 11)
     main = max(count, key=count.get)
@@ -605,17 +634,33 @@ def readable(col, bg, need):
     return mix(col, to, t)
 
 
-def palettes(main, second):
-    """アプリの2色から配色を3案。2行目はアクセント色で、どれも文字が読める組み合わせ（4.5:1、2行目は大きい文字なので3:1以上）"""
+def mid_tone(col):
+    """色相はそのままで、App Store の白い地とも黒い地とも離れる明るさ（輝度0.18前後）に寄せる"""
+    best, bt = col, 0
+    for to in ((255, 255, 255), (0, 0, 0)):
+        for k in range(21):
+            c = mix(col, to, k / 20 * 0.7)
+            sc = min(contrast(c, (255, 255, 255)), contrast(c, (0, 0, 0)))
+            if sc > bt:
+                best, bt = c, sc
+    return best
+
+
+def palettes(main, second, screen=(255, 255, 255)):
+    """アプリの2色から配色を4案。2行目はアクセント色で、どれも文字が読める組み合わせ（4.5:1、2行目は大きい文字なので3:1以上）。
+    検索結果で目立つ順（stand_out）に並べる。先頭が既定"""
     hx = lambda c: "#%02X%02X%02X" % c
     out = {}
-    for name, bg in (("アプリの色の地", main), ("淡い地", mix(main, (255, 255, 255), 0.9)), ("黒に近い地", mix(main, (0, 0, 0), 0.85))):
+    for name, bg in (("アプリの色の地", main), ("目立つ明るさのアプリの色", mid_tone(main)),
+                     ("淡い地", mix(main, (255, 255, 255), 0.9)), ("黒に近い地", mix(main, (0, 0, 0), 0.85))):
         light = contrast((0, 0, 0), bg) > contrast((255, 255, 255), bg)
         text = readable(mix(main, (0, 0, 0), 0.6) if light else (255, 255, 255), bg, 7)
         sub = readable(mix(text, bg, 0.3), bg, 4.5)
         accent = readable(second, bg, 3.5)
+        if any(v["bg"] == hx(bg) for v in out.values()):
+            continue  # アプリの色がもう目立つ明るさなら同じ案になるので1つにする
         out[name] = {"bg": hx(bg), "text": hx(text), "accent": hx(accent), "sub": hx(sub), "frame": hx(mix(main, (0, 0, 0), 0.75))}
-    return out
+    return dict(sorted(out.items(), key=lambda kv: -stand_out(rgb(kv[1]["bg"]), screen)))
 
 
 def init(shots_dir):
@@ -624,7 +669,8 @@ def init(shots_dir):
         sys.exit(f"もうあります: {path}")
     raw = shots_dir / "raw" / "ja" if (shots_dir / "raw" / "ja").is_dir() else shots_dir / "raw"
     names = sorted(p.name for p in raw.glob("*.png")) or [f"{i}.png" for i in range(1, 7)]
-    pals = palettes(*app_colors(raw))
+    screen = screen_tone(raw)
+    pals = palettes(*app_colors(raw, app_icon(shots_dir.parent)), screen)
     cfg = {
         "style": "classic",
         "font": "gothic",
@@ -637,10 +683,10 @@ def init(shots_dir):
     }
     shots_dir.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
-    print(f"ひな形を作りました: {path}（見出しはユーザーが選んだものを入れる）")
-    print("実画面から拾った配色の案（colors に入れ替えて使う）:")
+    print(f"ひな形を作りました: {path}（見出しは Claude が決めたものを入れる）")
+    print("実画面とアイコンから拾った配色の案（検索結果で目立つ順。colors は先頭を入れた。目立つ度=App Storeの白・黒の地と実画面のうち、いちばん近いものとの明るさの差。2.0以上がよい）:")
     for k, v in pals.items():
-        print(f"  {k}: {json.dumps(v)}")
+        print(f"  {k}（目立つ度 {stand_out(rgb(v['bg']), screen):.1f}）: {json.dumps(v)}")
 
 
 SHOTS_TEMPLATE = """// App Store 用の実画面を、本物のフォントで描いて書き出す（合成は SEADICE/scripts/mockup.py、docs/mockup.md）。
@@ -751,7 +797,7 @@ def init_shots(app):
 
 
 def styles_sheet(shots_dir, cfg):
-    """1〜3枚目を、スタイル・枠の組み合わせ全部で描いて並べる（どれにするかユーザーに選んでもらう用）"""
+    """1〜3枚目を、スタイル・枠の組み合わせ全部と、配色の案全部で描いて並べる（Claude が見て決める用）"""
     folder, W, H, K, SW, ipad = PORTRAIT[0]
     m0 = Mockup(shots_dir, cfg)
     raw = m0.raw_dir("ja", False)
@@ -767,6 +813,18 @@ def styles_sheet(shots_dir, cfg):
                 tmp.unlink()
             rows.append(row)
             labels.append(f"{style}{' + device' if device else ''}")
+    # 配色の見比べ（今の形で。目立つ度つき）
+    screen = screen_tone(raw)
+    for name, pal in palettes(*app_colors(raw, app_icon(shots_dir.parent)), screen).items():
+        m = Mockup(shots_dir, {**cfg, "colors": pal})
+        row = []
+        for i, s in enumerate(cfg["slides"][:3], 1):
+            tmp = shots_dir / ".styles.png"
+            m.portrait(tmp, raw, cfg.get("badge", ""), s, W, H, K, SW, ipad, i, len(cfg["slides"]))
+            row.append(Image.open(tmp).resize((W * 600 // H, 600), Image.LANCZOS))
+            tmp.unlink()
+        rows.append(row)
+        labels.append(f"{name} {stand_out(rgb(pal['bg']), screen):.1f}")
     tw, gap, lab = rows[0][0].width, 20, 60
     cols = 2
     cw = tw * 3 + gap * 4
