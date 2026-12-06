@@ -218,18 +218,19 @@ TIERS = ('<div class="tiers"><div><small>2〜4個</small><b>−100<em>円</em></
 
 
 def build_index(cat):
-    desc = "スマホからでも簡単に作れる事業用アイテム。型を選んで店の名前とページを入れ、3Dで確かめてメルカリで購入。1つずつ3Dプリントしてお届けします。日本国内だけ。"
+    desc = "オーダーメイドなのに1つ600円から。店の名前とロゴが入る事業用アイテムを、スマホで作れます。型を選んで店の名前とページを入れ、3Dで確かめてメルカリで購入。1つずつ3Dプリントしてお届けします。日本国内だけ。"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": NAME, "url": URL, "description": desc, "publisher": PUB, "inLanguage": "ja"},
         crumbs((NAME, URL))]}
-    scenes = []
+    scenes = []   # 業種（catalog.json の who。2026-12-07 ユーザーが挙げた主な顧客の順）
     for it in cat:
-        if it["scene"] not in scenes:
-            scenes.append(it["scene"])
+        for w in it.get("who", [it["scene"]]):
+            if w not in scenes:
+                scenes.append(w)
     chips = '<button type="button" data-scene="all" aria-pressed="true">すべて</button>' + "".join(
         f'<button type="button" data-scene="{e(s)}" aria-pressed="false">{e(s)}</button>' for s in scenes)
     cards = "".join(
-        f'<a class="made-item" href="/made/{it["id"]}/" data-scene="{e(it["scene"])}">'
+        f'<a class="made-item" href="/made/{it["id"]}/" data-scene="{e(it["scene"])}" data-who="{e("|".join(it.get("who", [it["scene"]])))}">'
         + (f'<div class="tile real"><img src="{photos(it["id"])[0]}" alt="{e(it["name"])}の実物" loading="lazy" decoding="async"><span>実物</span></div>' if photos(it["id"]) else f'<div class="tile" data-preview="{it["id"]}"></div>')
         + f'<div class="meta"><span class="sc">{e(it["scene"])}・デザイン{len(it["designs"])}種</span><p class="nm">{e(it["name"])}{yen(it)}</p><small>{e(it["how"])}</small></div></a>'
         for it in cat)
@@ -237,13 +238,13 @@ def build_index(cat):
     col = [x for x in ("nfc-coaster", "nfc-card", "open-sign") if x in ids]
     points = [(I_PHONE, "スマホで作れる"), (I_CUBE, "3Dで確かめる"), (I_YEN, "1つから・送料込"), (I_LOCK, "登録いらず")]
     body = ('<div class="wrap"><div class="hero"><div><p class="eyebrow">Made to order · 3D printed</p>'
-            '<h1>スマホからでも、<br>簡単に作れる<br><span>事業用アイテム。</span></h1>'
-            '<p class="sub">事業をサポートし、加速させる半オーダーメイド。型を選んで、店の名前とページを入れるだけ。1つずつ3Dプリントして、日本国内にお届けします。</p>'
+            f'<h1>オーダーメイドなのに、<br><span>1つ{min(it["price"] for it in cat):,}円から。</span></h1>'
+            '<p class="sub">店の名前とロゴが入る、事業用アイテムの半オーダーメイド。スマホで型を選んで、店の名前とページを入れるだけ。1つずつ3Dプリントして、日本国内にお届けします。</p>'
             '<div class="cta"><a class="btn" href="#catalog">カタログを見る</a><a class="btn line" href="#flow">購入の流れ</a></div></div>'
             '<div class="collage" aria-hidden="true">' + "".join(f'<div data-preview="{x}"></div>' for x in col) + '</div></div></div>\n'
             '<ul class="points">' + "".join(f'<li>{ico(i)}{t}</li>' for i, t in points) + '</ul>\n'
             f'<section id="catalog"><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Catalog</p><h2>カタログ</h2></div></div>'
-            f'<div class="scenes" role="group" aria-label="使う場面で絞る">{chips}</div><div class="grid">{cards}</div></div></section>\n'
+            f'<div class="scenes" role="group" aria-label="業種で絞る">{chips}</div><div class="grid">{cards}</div></div></section>\n'
             f'<section id="flow"><div class="wrap"><div class="sec-h"><div><p class="eyebrow">How to order</p><h2>購入の流れ</h2></div></div>{FLOW_HTML}'
             '<p class="note">支払いと配送はメルカリ。SEADICE はお金も住所も預かりません。<a href="/made/guide/">くわしく見る</a></p></div></section>\n'
             f'<section><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Bulk discount</p><h2>まとめるほど、安く。</h2></div></div>{TIERS}'

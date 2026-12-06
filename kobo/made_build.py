@@ -152,7 +152,18 @@ def shape(item, v, d):
             body = C(25, 37, 16.5) + CrossSection.hull_points([(25, -14), (9.6, -32), (40.4, -32)])
         body = body + ring(25, 10, 5, 3) + R(23.5, 14, 3, 6)   # 輪と本体をつなぐ
         return body, 3.0, mark(v, 25, 38 if d == "drop" else 34, 16), back, win, True
+    if sh == "stand":   # 上から見た図。奥にカードを差す溝（build で切る）、手前の上面に店名とロゴ
+        w = 104 if d == "wide" else 64
+        body = R(3, 3, w, 28, 3)
+        if L:
+            ink = logo(v.get("logo"), 8, 13, 12) + text(v.get("text"), 3 + (w + 17) / 2, 19, 9 if d == "wide" else 7, w - 26)
+        else:
+            ink = text(v.get("text"), 3 + w / 2, 19, 9 if d == "wide" else 7, w - 12)
+        return body, 10.0, ink, back, win, pocket
     raise SystemExit(f"{item} はまだ3MFの型がありません")
+
+
+STAND_SLOT = (1.4, 7.0)   # カードを差す溝（幅・深さ mm）。紙のカードもアクリル1mmも入る
 
 
 def sign(v, d):
@@ -203,6 +214,10 @@ def build(n, x, folder):
     for cut in (top(front), win3, under(back)):   # 空の形を引くと全部消えるので、中身のある物だけ引く
         if not cut.is_empty():
             body = body - cut
+    if CAT[item]["shape"] == "stand":   # 奥の溝（両端3mmを残す）
+        x0, _, x1, _ = body2d.bounds()
+        sw, sd = STAND_SLOT
+        body = body - Manifold.cube((x1 - x0 - 6, sw, sd + 1)).translate((x0 + 3, -8 - sw, T - sd))   # 形は y を反転して持つ（R と同じ）
     if pocket:   # 裏のくぼみ（深さ0.6mm）。札・カードは裏の字を避けて真ん中に
         cx, cy = center(body2d)
         body = body - Manifold.cylinder(.6, TAG_D / 2 + .5, TAG_D / 2 + .5, 96).translate((cx, cy, 0))

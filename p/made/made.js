@@ -102,6 +102,11 @@
             (L ? logo(v.logo, 34, R ? 15 : 14, 22, ink) : '') + txt(v.text, 45, wy, 17, ink, R ? 54 : 60) +
             (v.shop ? '<line x1="' + (R ? 33 : 30) + '" x2="' + (R ? 57 : 60) + '" y1="' + (wy + 11) + '" y2="' + (wy + 11) + '" stroke="' + ink + '" stroke-width=".6"/>' + txt(v.shop, 45, wy + 17, 5.5, ink, R ? 40 : 56) : '') +
             (solid ? '' : txt('裏：' + (v.text2 || ''), 45, 95, 6, '#8A909C', 80)) + '</svg>'; break;
+      case 'stand':
+        var sw = d === 'wide' ? 104 : 64, sz = d === 'wide' ? 9 : 7;
+        s = '<svg viewBox="0 0 ' + (sw + 6) + ' 34"><rect x="3" y="3" width="' + sw + '" height="28" rx="3" fill="' + bg + '"/>' +
+            (solid ? '' : '<rect x="6" y="8" width="' + (sw - 6) + '" height="1.4" rx=".7" fill="#05050C" opacity=".35"/>') +
+            (v.logo ? logo(v.logo, 8, 13, 12, ink) + txt(v.text, 3 + (sw + 17) / 2, 19, sz, ink, sw - 26) : txt(v.text, 3 + sw / 2, 19, sz, ink, sw - 12)) + '</svg>'; break;
       case 'tag':
         var shape = d === 'square' ? '<rect x="9" y="18" width="32" height="32" rx="5" fill="' + bg + '"/>' :
                     d === 'drop' ? '<path d="M25 14C36 24 41.5 30 41.5 37A16.5 16.5 0 0 1 8.5 37C8.5 30 14 24 25 14z" fill="' + bg + '"/>' :
@@ -132,6 +137,7 @@
       case 'coaster': B(ci(52.5, 52.5, 47.5), 4.4); break;
       case 'card': B(rr(4, 4, 91, 55, 3), 1.6); break;
       case 'door': B(d === 'round' ? ci(45, 45, 40) : rr(5, 5, 80, 80, 6), 4); o.back = render(it, { text: v.text2 || '', shop: v.shop, logo: v.logo }, color, d, true); break;
+      case 'stand': B(rr(3, 3, d === 'wide' ? 104 : 64, 28, 3), 10); o.tilt = -.9; break;
       case 'tag': B(d === 'square' ? rr(9, 18, 32, 32, 5) : d === 'drop' ? drop() : ci(25, 34, 16.5), 3); o.ring = [25, 10]; break;
       case 'sign': o.tilt = -.12;
         if (d === 'plate') B(rr(3, 6, 124, 36, 4), 4);
@@ -184,14 +190,14 @@
   }
   function view3d(el, list) { three(function () { if (!el._v) el._v = viewer(el); el._v.set(list); }); }
 
-  /* 一覧: 見本の入力で完成図を描く・場面で絞る */
+  /* 一覧: 見本の入力で完成図を描く・業種で絞る */
   document.querySelectorAll('[data-preview]').forEach(function (el) {
     var it = item(el.dataset.preview); if (it) el.innerHTML = render(it, it.sample, it.colors[0]);
   });
   document.querySelectorAll('.scenes button').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('.scenes button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      document.querySelectorAll('.made-item').forEach(function (a) { a.hidden = b.dataset.scene !== 'all' && a.dataset.scene !== b.dataset.scene; });
+      document.querySelectorAll('.made-item').forEach(function (a) { a.hidden = b.dataset.scene !== 'all' && (a.dataset.who || a.dataset.scene).split('|').indexOf(b.dataset.scene) < 0; });
     });
   });
 
