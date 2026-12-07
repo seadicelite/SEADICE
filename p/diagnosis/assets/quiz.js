@@ -45,6 +45,13 @@
     progressLabel.textContent = Math.min(current + 1, total) + ' / ' + total;
   }
 
+  var busy = false;
+  // スマホ: 次の質問の頭が画面の外にあれば、進み具合のバーの下まで戻す
+  function keepInView(){
+    var top = listEl.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * 0.6) window.scrollTo({top: Math.max(0, scrollY + top - 120), behavior: 'smooth'});
+  }
+
   function renderQuestion(){
     updateProgress();
     listEl.innerHTML = '';
@@ -61,16 +68,23 @@
     q.options.forEach(function(opt, oi){
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'q-opt';
+      btn.className = 'q-opt' + (answers[current] === oi ? ' q-opt-on' : '');
       btn.innerHTML = '<span class="q-opt-dot"></span><span>' + opt.text + '</span>';
       btn.addEventListener('click', function(){
+        if (busy) return;
+        busy = true;
         answers[current] = oi;
-        if (current < total - 1) {
-          current++;
-          renderQuestion();
-        } else {
-          showResult();
-        }
+        btn.classList.add('q-opt-tap');
+        setTimeout(function(){
+          busy = false;
+          if (current < total - 1) {
+            current++;
+            renderQuestion();
+            keepInView();
+          } else {
+            showResult();
+          }
+        }, 160);
       });
       optList.appendChild(btn);
     });
@@ -82,7 +96,7 @@
     back.textContent = '← 前の質問に戻る';
     back.disabled = current === 0;
     back.addEventListener('click', function(){
-      if (current > 0) { current--; renderQuestion(); }
+      if (current > 0) { current--; renderQuestion(); keepInView(); }
     });
     block.appendChild(back);
 
