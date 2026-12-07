@@ -38,12 +38,13 @@ docs/tools.md（2026-10-12 初版）
 
 ## 次にやること
 1. **1問1ページに置く道具を作る**（2026-10-13〜、認知の柱。134本中ブラウザの道具があるのは24本。お酒の常識は /tools/alcohol-gram/ で3問済み（ちゃんぽん・二日酔い・赤ワインは計算と中身がずれるので結ばない）。2026-10-13 からだの常識の歩数・タンパク質・水分は /tools/karada-meyasu/ で済み）: 道具のない問いが多い分野から、その分野の問いを1つの道具でまとめて試せるものを作り、p/apps/evidence/data/practice.json の topics に結ぶ（結論の下に「この場で試す」が出る）。多い順: 食べ物の常識7・子育ての科学6・心理学の再現性5・天気と気分5・言葉と外国語5。問いと道具の中身がずれる結びつけはしない
-1. **簡易ビッグファイブ（bigfive-lite）を TIPI-J にまとめるか決める**（判断が必要）: 8問の4択から「いちばん強い1つ」を出す型で、研究の尺度ではなく出典もない。TIPI-J が年代別の平均・100人中の目安まで持ったので役割が重なる。案は bigfive-lite を 301 で /diagnosis/bigfive-tipi/ へ（一覧・ランク・sitemap・llms.txt・OGP画像も整理）
 1. **出典リンクの追加**（続き）: JS入り24件のうち「出典リンクなし」は3件に（sabusuku-minaoshi は2026-11-19 に KKT 1990 の DOI を追加済み）。残り: saki-ni-ugoku（Mazzucchelli 2010 は2026-11-26 にDOIをリンク済み。Jacobson 1996・Dimidjian 2006 は原典を確かめられた日にリンクする）・shashin-ichijoho-keshi（Exif 規格は公開ページを確かめられた日に URL を）・profile（診断プロフィール帳で出典が要らない型か判断）。年金の自動加入の数字は原典（Madrian & Shea 2001 など）を確かめて sabusuku-minaoshi に足す。続けて棚卸し（検索語・Search Console の表示・磨く／まとめる／外す案）を10件ずつ
 
 ## やったこと
 
 古い記録は [log/tools.md](log/tools.md)。
+
+- 2026-12-08 /diagnosis/ 全20ページを更新: 色をロゴの白黒青に（style.css）、共通 extras.js で「共有する／リンクをコピー」と「要望を送る（インスタ・XのDM）」、構造化データに WebApplication、FAQ のなかった7本に FAQ（career-type は「わかること・わからないこと」も）、まとめのおすすめを信ぴょう性A・Bに入れ替え・一覧をランク順に・数を18に、quiz.js の「/ 6 診断済み」を本数表示に。同日、簡易ビッグファイブを 301 で /diagnosis/bigfive-tipi/ へまとめ（一覧・ランク・プロフィール帳・関連リンク・sitemap から外す）、本番に公開
 
 
 

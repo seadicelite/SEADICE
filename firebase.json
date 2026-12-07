@@ -2143,6 +2143,11 @@
     ],
     "redirects": [
       {
+        "source": "/diagnosis/bigfive-lite{,/**}",
+        "destination": "/diagnosis/bigfive-tipi/",
+        "type": 301
+      },
+      {
         "source": "/tools/qr-guard/test{,/**}",
         "destination": "/tools/link-matta/test/",
         "type": 301

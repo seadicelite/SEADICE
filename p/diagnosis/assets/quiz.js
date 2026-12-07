@@ -126,7 +126,7 @@
     }
     var count = Object.keys(loadProfile()).length;
     note.innerHTML = saved
-      ? '<b>診断プロフィール帳に記録しました</b><span>' + count + ' / 6 診断済み・プロフィール帳を見る →</span>'
+      ? '<b>診断プロフィール帳に記録しました</b><span>' + count + '本の診断を記録済み・プロフィール帳を見る →</span>'
       : '<b>診断プロフィール帳</b><span>全部の結果を1枚にまとめる →</span>';
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
