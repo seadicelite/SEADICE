@@ -43,6 +43,12 @@ INFO = {
     "renai-type": ("恋愛タイプ診断", "一途型・自由型・尽くす型など5タイプ", "d"),
     "career-type": ("キャリア適性タイプ診断", "仕事で力を発揮しやすいタイプを6つから", "d"),
     "stress-type": ("ストレス対処タイプ診断", "ストレスの溜め方・逃し方を5タイプで", "d"),
+    "dark-tetrad": ("サイコパス診断", "4つの「ダークな性格」の強さを28問で点数に", "b"),
+    "procrastination": ("先延ばし度診断", "先延ばし研究の9問で、先延ばしのしやすさを点数に", "b"),
+    "smartphone": ("スマホ依存度チェック", "研究で使われている10問。日本の大人の平均とくらべる", "b"),
+    "chronotype": ("朝型・夜型診断", "研究で使われている5問で、朝型か夜型かを判定", "b"),
+    "self-compassion": ("セルフ・コンパッション診断", "自分にやさしくできているかを12問で点数に", "b"),
+    "optimism": ("楽観性診断", "研究で使われている10問で、楽観的か悲観的かを点数に", "b"),
     "profile": ("診断プロフィール帳", "結果が自動でたまり、1枚の画像にまとまる", None),
     "rank": ("信ぴょう性ランク", "その診断はどれくらい科学的？A〜Dで表示", None),
     "hub": ("無料診断まとめ", "研究にもとづく、自分の取扱説明書", None),
@@ -207,6 +213,40 @@ def m_rank(P):
         P.rect(x, .84 - h, x + .13, .84, fill=B if i == 3 else None, rad=.03)
     P.line([(.1, .84), (.9, .84)], W, .7)
 
+def m_tetrad(P):
+    pts = [(.24, .24), (.76, .24), (.76, .76), (.24, .76)]
+    P.poly(pts, W, w=.7); P.line([pts[0], pts[2]], DOT, .6); P.line([pts[1], pts[3]], DOT, .6)
+    for i, q in enumerate(pts): P.circle(q[0], q[1], .07, fill=B if i == 2 else W)
+
+def m_procrastination(P):
+    P.circle(.5, .52, .32)
+    P.line([(.5, .52), (.5, .32)], W, .9); P.line([(.5, .52), (.64, .6)], B, .9)
+    P.arc(.5, .52, .42, -150, -40, B2, .8); P.line([(.82, .25), (.82, .26)], B2, .8)
+
+def m_smartphone(P):
+    P.rect(.32, .12, .68, .88, rad=.07)
+    P.line([(.45, .8), (.55, .8)], W, .7)
+    for i, r in enumerate((.1, .18, .26)): P.arc(.5, .5, r, -150, -30, B if i == 0 else B2, .7)
+
+def m_chronotype(P):
+    P.circle(.36, .5, .2, fill=W)
+    P.circle(.66, .46, .2, fill=B); P.circle(.74, .4, .17, fill=BG)
+    P.line([(.08, .82), (.92, .82)], DOT, .7)
+
+def m_selfcompassion(P):
+    P.arc(.5, .55, .36, 200, 340, W); P.arc(.5, .55, .36, 20, 160, W)
+    pts = []
+    for i in range(80):
+        t = 2 * math.pi * i / 80
+        x = 16 * math.sin(t) ** 3; y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        pts.append((.5 + x / 80, .53 - y / 80))
+    P.poly(pts, fill=B)
+
+def m_optimism(P):
+    P.line([(.3, .18), (.36, .84), (.64, .84), (.7, .18)])
+    P.d.polygon([P.p(.33, .5), P.p(.36, .82), P.p(.64, .82), P.p(.67, .5)], fill=B)
+    P.line([(.33, .5), (.67, .5)], B2, .7)
+
 def m_hub(P):
     for r in range(3):
         for c in range(3):
@@ -217,6 +257,8 @@ MOTIFS = {"attachment-style": m_attachment, "self-esteem": m_selfesteem, "bigfiv
           "saifu-no-himo": m_saifu, "loss-aversion": m_loss, "crt": m_crt, "enneagram": m_enneagram, "mbti-lite": m_mbti,
           "trolley": m_trolley, "blood-type": m_blood, "right-left-brain": m_brain, "learning-style": m_learning,
           "hidden-personality": m_hidden, "renai-type": m_renai, "career-type": m_career, "stress-type": m_stress,
+          "dark-tetrad": m_tetrad, "procrastination": m_procrastination, "smartphone": m_smartphone,
+          "chronotype": m_chronotype, "self-compassion": m_selfcompassion, "optimism": m_optimism,
           "profile": m_profile, "rank": m_rank, "hub": m_hub}
 
 

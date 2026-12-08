@@ -45,7 +45,9 @@
     block.appendChild(title);
     var optList = document.createElement('div');
     optList.className = 'q-opt-list';
-    data.labels.forEach(function(label, i){
+    // opts: 質問ごとに選択肢と点数がちがう尺度（例: 朝型夜型 rMEQ）。[[文, 点], ...]
+    var it = data.items[current];
+    (it.opts ? it.opts.map(function(o){ return o[0]; }) : data.labels).forEach(function(label, i){
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'q-opt' + (answers[current] === i + 1 ? ' q-opt-on' : '');
@@ -131,7 +133,8 @@
     keys.forEach(function(k){ scores[k] = 0; });
     data.items.forEach(function(it, i){
       var v = answers[i];
-      scores[it.key] += it.reverse ? (points + 1 - v) : v;
+      if (!(it.key in scores)) return; // 点数に入れない質問（LOT-R のダミー項目など）
+      scores[it.key] += it.opts ? it.opts[v - 1][1] : (it.reverse ? (points + 1 - v) : v);
     });
 
     // 前回の結果（端末内の履歴）とくらべてから、今回を足す
