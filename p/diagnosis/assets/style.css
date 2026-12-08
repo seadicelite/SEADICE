@@ -300,3 +300,42 @@ details.trick{border:1px solid var(--border);border-radius:8px;background:var(--
   .rank-table td:nth-child(2){display:inline;margin-left:8px}
   .rank-table td:nth-child(3){font-size:13px;line-height:1.75;color:var(--muted);margin-top:6px}
 }
+
+/* 2026-12-08 点検を受けて: 文字を濃く・影をやめる・角丸8px・押す所48px・青のホバー */
+:root{--muted:#5d6170;--shadow:none}
+.diag-card,.rank-item,.q-block,.result-card,.featured-card,.profile-banner,.pf-item,.hero img,.pf-preview{border-radius:8px;box-shadow:none}
+.diag-card:hover,.rank-item:hover{transform:none;box-shadow:none;border-color:var(--accent)}
+.q-opt{border-radius:8px}
+.q-opt:hover{background:#eef4ff}
+.result-card{box-shadow:none}
+.result-icon{box-shadow:none}
+.quiz-start-btn{background:var(--accent);box-shadow:none}
+.rank-meta,.diag-tag,.cred,.featured-eyebrow,.quiz-step-label,.breadcrumb{font-size:12px}
+.hero figcaption{font-size:11px}
+.filter-chip,.norm-chip{min-height:48px}
+.share-btn,.retry-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+/* 一覧: ランクの見方を1行で・札は信ぴょう性＋目的＋分 */
+.rank-legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.rank-legend li{display:flex;align-items:center;gap:6px}
+.rank-legend a{color:var(--accent2);font-weight:700;text-decoration:none}
+.rank-meta .cred{margin-right:6px}
+.diag-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.diag-tags .diag-tag{margin:0;background:none;color:var(--text);border:1px solid var(--border);padding:2px 8px}
+.diag-tags .cred{margin:0}
+.diag-min{font-size:12px;color:var(--muted);font-weight:700}
+/* 結果のすぐ下: 次はこれ */
+.sd-next{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:10px;border:1.5px solid var(--accent);border-radius:8px;background:#fff;text-decoration:none;color:var(--text);text-align:left}
+.sd-next img{width:96px;height:auto;aspect-ratio:900/315;object-fit:cover;border-radius:6px;flex:none}
+.sd-next-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sd-next-k{font-size:12px;font-weight:800;color:var(--accent2)}
+.sd-next-b b{font-size:15px;line-height:1.4}
+.sd-next-b .cred{align-self:flex-start}
+.profile-note{border-radius:8px}
+.pf-more{display:block;width:100%;margin:8px 0 0}
+/* スマホ: 「はじめる」を絵より上に（最初の画面で押せるように） */
+@media(max-width:599px){
+  #quiz-intro{display:flex;flex-direction:column}
+  #quiz-intro .hero{order:2;margin-top:18px}
+  #quiz-intro .quiz-start-btn{max-width:none}
+}
+.diag-body .cred,.diag-tags .cred{font-size:12px;margin:0}

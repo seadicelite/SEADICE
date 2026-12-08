@@ -234,21 +234,21 @@
 - [エニアグラム性格診断（27問）](https://seadice.win/diagnosis/enneagram/): 9タイプそれぞれの点数を出し、上位タイプの差を見られる無料診断。104の調査をまとめたレビュー（Hookら, 2021）で裏付けは「まちまち」のため信ぴょう性C。ウイング・統合と分解は研究が少ないため判定しない（登録不要・結果は端末内のみ）
 - [愛着スタイル診断（ECR-RS日本語版・9問）](https://seadice.win/diagnosis/attachment-style/): 日本語版（古村ほか, 2016）の9問で見捨てられ不安と親密さの回避を点数化。恋人・友人・母親・父親から相手を選び、成人982人・大学生563人の相手別の平均と比較。安定型・不安型・回避型・恐れ回避型の位置も表示。信ぴょう性A
 - [自己肯定感診断（ローゼンバーグ自尊感情尺度・10問）](https://seadice.win/diagnosis/self-esteem/): 日本語版（桜井, 2000）の10問で自尊感情を点数化し、大学生361人の平均と比較。信ぴょう性A
-- [誠実性診断（やり抜く力・きちんとさ・10問）](https://seadice.win/diagnosis/conscientiousness/): IPIP（Goldberg, 1992）の誠実性10問で点数化。グリットは誠実性ととても強く相関（Credéら, 2017）。信ぴょう性B
+- [誠実性診断（きちんとさ・計画性・10問）](https://seadice.win/diagnosis/conscientiousness/): IPIP（Goldberg, 1992）の誠実性10問で点数化。グリットは誠実性ととても強く相関（Credéら, 2017）。信ぴょう性B
 - [サイコパス診断（ダークテトラッド SD4・28問）](https://seadice.win/diagnosis/dark-tetrad/): SD4（Paulhusら, 2021）の28問でマキャベリズム・自己愛・サイコパシー・サディズムを点数化。病気の診断ではない。信ぴょう性B
-- [先延ばし度診断（先延ばし尺度 IPS・9問）](https://seadice.win/diagnosis/procrastination/): Steel(2010)のIPS 9問で先延ばしを点数化し、世界4,169人の平均と比較。信ぴょう性B
+- [先延ばし度診断（先延ばし尺度 IPS・9問）](https://seadice.win/diagnosis/procrastination/): Steel(2010)のIPS 9問で先延ばしを点数化し、世界4,169人の平均と比較。3問の簡略版のため信ぴょう性C
 - [スマホ依存度チェック（SAS-SV・10問）](https://seadice.win/diagnosis/smartphone/): SAS-SV（Kwonら, 2013）の10問でスマホ依存の度合いを点数化し、日本の20歳以上の平均24.7点と比較。病気の診断ではない。信ぴょう性B
 - [朝型・夜型診断（rMEQ・5問）](https://seadice.win/diagnosis/chronotype/): rMEQ（Adan & Almirall, 1991）の5問で朝型・夜型を5段階で判定。信ぴょう性B
 - [セルフ・コンパッション診断（SCS-SF・12問）](https://seadice.win/diagnosis/self-compassion/): SCS-SF（Raesら, 2011）の12問で自分へのやさしさを点数化し、作者ネフの目安で判定。信ぴょう性B
-- [楽観性診断（LOT-R・10問）](https://seadice.win/diagnosis/optimism/): LOT-R（Scheierら, 1994）の10問で楽観性を点数化し、ノルウェーの大人1,792人の平均と比較。信ぴょう性B
+- [楽観性診断（LOT-R・10問）](https://seadice.win/diagnosis/optimism/): LOT-R（Scheierら, 1994）の10問で楽観性を点数化し、ノルウェーの大人1,792人の平均と比較。3問の簡略版のため信ぴょう性C
 - [血液型性格診断は当たる？研究で答え合わせ](https://seadice.win/diagnosis/blood-type/): 日米1万人以上の調査で68項目中65項目に差なし、説明できる差は0.3%未満（縄田, 2014）
 - [人生満足度診断（SWLS・5問）](https://seadice.win/diagnosis/life-satisfaction/): Dienerらの人生満足度尺度で満足度を点数化、作者の6段階の目安で表示。信ぴょう性B
 - [右脳派・左脳派は本当にある？](https://seadice.win/diagnosis/right-left-brain/): 1,011人の脳画像研究（Nielsenら, 2013）で右脳派・左脳派の証拠なし
 - [学習スタイル診断は当たる？](https://seadice.win/diagnosis/learning-style/): 型に合わせても成績は上がらない（Pashlerら, 2008）。研究にもとづく勉強法つき
 - [バットとボール問題に挑戦（認知反射テスト）](https://seadice.win/diagnosis/crt/): Frederick(2005)の3問で直感を疑う力を試す。信ぴょう性B。行動経済学講座へリンク
 - [トロッコ問題 あなたはどうする？](https://seadice.win/diagnosis/trolley/): 3場面に答えて42か国・約7万人の回答（Awadら, 2020。レバー81%・回り込み72%・突き落とし51%）と比較
-- [財布の紐診断（12問）](https://seadice.win/diagnosis/saifu-no-himo/): 「残りわずか」「◯%オフ」「送料無料」「分割払い」「ポイント◯倍」など売る側の仕掛け12種類のうちどれに弱いかと、財布の紐の固さ（4段階）を出す衝動買い診断。仕掛けごとに研究（DOI）と対抗のしかた。質問はSEADICE独自のため信ぴょう性B（登録不要・結果は端末内のみ）
-- [損失回避度チェック](https://seadice.win/diagnosis/loss-aversion/): 3つの賭けで損を得の何倍に感じるかの目安。150論文の平均1.955（Brownら, 2024）と比較。信ぴょう性B
+- [財布の紐診断（12問）](https://seadice.win/diagnosis/saifu-no-himo/): 「残りわずか」「◯%オフ」「送料無料」「分割払い」「ポイント◯倍」など売る側の仕掛け12種類のうちどれに弱いかと、財布の紐の固さ（4段階）を出す衝動買い診断。仕掛けごとに研究（DOI）と対抗のしかた。質問はSEADICE独自のため信ぴょう性C（登録不要・結果は端末内のみ）
+- [損失回避度チェック](https://seadice.win/diagnosis/loss-aversion/): 3つの賭けで損を得の何倍に感じるかの目安。150論文の平均1.955（Brownら, 2024）と比較。3問の簡略版のため信ぴょう性C
 - [ポモドーロタイマー](https://seadice.win/pomodoro/): ヒーリングサウンド付き無料タイマー
 - [写真の位置情報けし](https://seadice.win/tools/shashin-ichijoho-keshi/): SNSに上げる前に、写真のExifに残った撮影場所（緯度・経度）を表示して消し、保存するファイルを読み直して消えたことを確かめる無料ツール。JPEGは画質そのまま。写真は送信せず端末内で処理（登録不要）
 - [画像リサイザー](https://seadice.win/image-resizer/): サーバー送信なしでブラウザ内で変換

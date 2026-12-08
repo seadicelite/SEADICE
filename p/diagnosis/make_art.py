@@ -15,14 +15,15 @@ FONT = str(ROOT.parents[1] / "assets" / "fonts" / "BIZUDGothic-Bold.ttf")
 FONT_R = str(ROOT.parents[1] / "assets" / "fonts" / "BIZUDGothic-Regular.ttf")
 SS = 3  # 描いてから縮める倍率（線をなめらかに）
 
-BG = (8, 10, 22)
-DOT = (30, 38, 70)
-W = (232, 238, 248)
+# 白い地・黒い線・青は要所だけ（ロゴの白黒青）。W は「線の色」、BG は「地の色」
+BG = (244, 245, 247)
+DOT = (214, 218, 226)
+W = (17, 19, 24)
 B = (47, 123, 255)
-B2 = (56, 189, 248)
-MUTED = (124, 138, 160)
-RANK = {"a": ((20, 120, 92), "研究で確かめられた尺度"), "b": ((29, 78, 216), "理論は確か・簡易版"),
-        "c": ((150, 100, 20), "有名だが裏付けは弱い"), "d": ((90, 96, 112), "楽しむための診断")}
+B2 = B
+MUTED = (93, 97, 112)
+RANK = {"a": ((20, 120, 92), "研究で確かめられた尺度"), "b": ((29, 78, 216), "研究の尺度・日本語は未確認"),
+        "c": ((150, 100, 20), "裏付けが弱い・質問は独自"), "d": ((90, 96, 112), "楽しむための診断")}
 
 # slug: (タイトル, ひとこと, ランク)
 INFO = {
@@ -30,11 +31,11 @@ INFO = {
     "self-esteem": ("自己肯定感診断", "研究で最も使われる10問で、自己肯定感を点数に", "a"),
     "bigfive-tipi": ("ビッグファイブ性格診断", "研究で確かめられた10問で、5つの特性を点数に", "a"),
     "life-satisfaction": ("人生満足度診断", "幸福研究で使われる5問で、人生の満足度を点数に", "b"),
-    "saifu-no-himo": ("財布の紐診断", "あなたが弱い「売る側の仕掛け」と対抗のしかた", "b"),
-    "loss-aversion": ("損失回避度チェック", "3つの賭けで、損を得の何倍に感じるかがわかる", "b"),
+    "saifu-no-himo": ("財布の紐診断", "あなたが弱い「売る側の仕掛け」と対抗のしかた", "c"),
+    "loss-aversion": ("損失回避度チェック", "3つの賭けで、損を得の何倍に感じるかがわかる", "c"),
     "crt": ("バットとボール問題", "直感の答えはほぼ不正解。じっくり考える力を試す", "b"),
     "enneagram": ("エニアグラム性格診断", "9タイプそれぞれの点数と、上位タイプの差", "c"),
-    "mbti-lite": ("簡易MBTI風 気質診断", "分析家・外交官・番人・探検家の4タイプ", "c"),
+    "mbti-lite": ("簡易MBTI風 4気質診断", "分析家・外交官・番人・探検家の4タイプ", "c"),
     "trolley": ("トロッコ問題", "3つの場面に答えて、42か国の回答とくらべる", "d"),
     "blood-type": ("血液型性格診断は当たる？", "1万人以上の調査でわかった本当のところ", "d"),
     "right-left-brain": ("右脳派・左脳派は本当？", "1,011人の脳を調べた研究の答え", "d"),
@@ -45,11 +46,11 @@ INFO = {
     "stress-type": ("ストレス対処タイプ診断", "ストレスの溜め方・逃し方を5タイプで", "d"),
     "dark-tetrad": ("サイコパス診断", "4つの「ダークな性格」の強さを28問で点数に", "b"),
     "procrastination": ("先延ばし度診断", "先延ばし研究の9問で、先延ばしのしやすさを点数に", "b"),
-    "smartphone": ("スマホ依存度チェック", "研究で使われている10問。日本の大人の平均とくらべる", "b"),
+    "smartphone": ("スマホ依存度チェック", "研究で使われている10問。|日本の大人の平均とくらべる", "b"),
     "chronotype": ("朝型・夜型診断", "研究で使われている5問で、朝型か夜型かを判定", "b"),
     "self-compassion": ("セルフ・コンパッション診断", "自分にやさしくできているかを12問で点数に", "b"),
     "optimism": ("楽観性診断", "研究で使われている10問で、楽観的か悲観的かを点数に", "b"),
-    "conscientiousness": ("誠実性診断", "やり抜く力・きちんとさを、研究の10問で点数に", "b"),
+    "conscientiousness": ("誠実性診断", "きちんとさ・計画性・粘り強さを、|研究の10問で点数に", "b"),
     "profile": ("診断プロフィール帳", "結果が自動でたまり、1枚の画像にまとまる", None),
     "rank": ("信ぴょう性ランク", "その診断はどれくらい科学的？A〜Dで表示", None),
     "hub": ("無料診断まとめ", "研究にもとづく、自分の取扱説明書", None),
@@ -57,7 +58,7 @@ INFO = {
 
 
 # 写真の上部画像・一覧画像を持つ診断（絵は共有用だけ作る）。道具のページも共有用だけ
-PHOTO = {"bigfive-tipi", "career-type", "hidden-personality", "mbti-lite", "renai-type", "stress-type", "profile", "rank", "hub"}
+PHOTO = {"profile", "rank", "hub"}
 
 
 class Pen:
@@ -215,9 +216,12 @@ def m_rank(P):
     P.line([(.1, .84), (.9, .84)], W, .7)
 
 def m_tetrad(P):
-    pts = [(.24, .24), (.76, .24), (.76, .76), (.24, .76)]
-    P.poly(pts, W, w=.7); P.line([pts[0], pts[2]], DOT, .6); P.line([pts[1], pts[3]], DOT, .6)
-    for i, q in enumerate(pts): P.circle(q[0], q[1], .07, fill=B if i == 2 else W)
+    # 仮面: 上はまっすぐ、下は鼻の切れこみ。目の片方だけ青
+    pts = [(.1, .36), (.3, .3), (.5, .34), (.7, .3), (.9, .36), (.86, .56), (.66, .66), (.56, .6), (.5, .54), (.44, .6), (.34, .66), (.14, .56)]
+    P.poly(pts, fill=W)
+    P.d.ellipse([P.p(.24, .41), P.p(.4, .52)], fill=BG)
+    P.d.ellipse([P.p(.6, .41), P.p(.76, .52)], fill=B)
+    P.line([(.1, .4), (.02, .3)], W, .6); P.line([(.9, .4), (.98, .3)], W, .6)
 
 def m_procrastination(P):
     P.circle(.5, .52, .32)
@@ -227,10 +231,11 @@ def m_procrastination(P):
 def m_smartphone(P):
     P.rect(.32, .12, .68, .88, rad=.07)
     P.line([(.45, .8), (.55, .8)], W, .7)
-    for i, r in enumerate((.1, .18, .26)): P.arc(.5, .5, r, -150, -30, B if i == 0 else B2, .7)
+    P.circle(.5, .5, .035, fill=B)
+    for r in (.08, .14): P.arc(.5, .5, r, -140, -40, B, .7)
 
 def m_chronotype(P):
-    P.circle(.36, .5, .2, fill=W)
+    P.circle(.36, .5, .2)
     P.circle(.66, .46, .2, fill=B); P.circle(.74, .4, .17, fill=BG)
     P.line([(.08, .82), (.92, .82)], DOT, .7)
 
@@ -273,10 +278,6 @@ MOTIFS = {"attachment-style": m_attachment, "self-esteem": m_selfesteem, "bigfiv
 def canvas(w, h):
     im = Image.new("RGB", (w * SS, h * SS), BG)
     d = ImageDraw.Draw(im)
-    step = 28 * SS
-    for y in range(step // 2, h * SS, step):
-        for x in range(step // 2, w * SS, step):
-            d.ellipse([x - SS, y - SS, x + SS, y + SS], fill=DOT)
     return im, d
 
 
@@ -317,12 +318,18 @@ def make(slug):
         tsize -= 4; f1 = ImageFont.truetype(FONT, tsize * SS)
     d.text((80 * SS, 190 * SS), title, font=f1, fill=W)
     # ひとことは2行まで
-    line, lines = "", []
-    for ch in sub:
-        if d.textlength(line + ch, font=f2) > 700 * SS:
-            lines.append(line); line = ""
-        line += ch
-    lines.append(line)
+    lines = []
+    for part in sub.split("|"):
+        line = ""
+        for ch in part:
+            if d.textlength(line + ch, font=f2) > 700 * SS:
+                cut = max(line.rfind(c) for c in "、。・ でにをはがとの")
+                if cut >= 6:
+                    lines.append(line[:cut + 1]); line = line[cut + 1:]
+                else:
+                    lines.append(line); line = ""
+            line += ch
+        lines.append(line)
     for i, l in enumerate(lines[:2]):
         d.text((80 * SS, (300 + i * 46) * SS), l, font=f2, fill=MUTED)
     if rank:

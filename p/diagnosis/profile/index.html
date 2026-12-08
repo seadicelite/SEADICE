@@ -42,10 +42,7 @@
   <h2 class="pf-h">あなたの結果</h2>
   <div class="pf-grid" id="pf-grid"></div>
 
-  <h2 class="pf-h" id="pf-todo-h">まだの診断</h2>
-  <p class="pf-sub">研究での裏付けが強い順（信ぴょう性A→D）に並んでいます。</p>
-  <div class="pf-todo" id="pf-todo"></div>
-
+<div id="pf-img-sec">
   <h2 class="pf-h">画像にする</h2>
   <label class="pf-name" for="pf-name">ニックネーム（画像に入ります・空欄でもOK）</label>
   <input class="pf-name-input" id="pf-name" type="text" maxlength="16" placeholder="例: しーちゃん" autocomplete="off" enterkeyhint="done">
@@ -54,6 +51,12 @@
     <button type="button" class="quiz-start-btn" id="pf-share">画像で共有する</button>
     <button type="button" class="retry-btn" id="pf-save">画像を保存する</button>
   </div>
+</div>
+
+  <h2 class="pf-h" id="pf-todo-h">まだの診断</h2>
+  <p class="pf-sub">研究での裏付けが強い順（信ぴょう性A→D）に並んでいます。</p>
+  <div class="pf-todo" id="pf-todo"></div>
+  <button type="button" class="retry-btn pf-more" id="pf-more" hidden></button>
 
   <h2 class="pf-h">記録を引っ越す</h2>
   <p class="pf-sub">機種変更やブラウザを変えるときは、記録をファイルに書き出して、新しい端末で読みこめます。</p>
@@ -69,7 +72,7 @@
   <section class="about">
     <h2>よくある質問</h2>
     <h3 class="faq-q">診断プロフィール帳とは？</h3>
-    <p class="faq-a">SEADICEの無料診断（21種類）の結果を自動で記録し、1枚のプロフィールカードにまとめる機能です。カードは画像にして保存・共有できます。</p>
+    <p class="faq-a">SEADICEの無料診断21本の結果を自動で記録し（血液型など「答え合わせ」の3本は記録しません）、1枚のプロフィールカードにまとめる機能です。カードは画像にして保存・共有できます。</p>
     <h3 class="faq-q">登録は必要ですか？結果はどこに保存されますか？</h3>
     <p class="faq-a">登録は不要です。結果はお使いの端末のブラウザの中にだけ保存され、SEADICEのサーバーには送信されません。</p>
     <h3 class="faq-q">機種変更したら記録はどうなりますか？</h3>
@@ -79,40 +82,20 @@
   </section>
 <script src="/diagnosis/assets/extras.js" defer></script>
 </main>
+<script src="/diagnosis/assets/list.js"></script>
 <script>
 (function(){
   var KEY = 'seadice_diag_profile_v1', NAME_KEY = 'seadice_diag_profile_name', HIST_KEY = 'seadice_diag_history_v1';
-  // 信ぴょう性の高い順。min は所要時間の目安（分）
-  var LIST = [
-    {slug:'bigfive-tipi', rank:'a', min:1, label:'ビッグファイブ（いちばん高い特性）', title:'ビッグファイブ性格診断'},
-    {slug:'attachment-style', rank:'a', min:1, label:'愛着スタイル', title:'愛着スタイル診断'},
-    {slug:'self-esteem', rank:'a', min:1, label:'自己肯定感', title:'自己肯定感診断'},
-    {slug:'conscientiousness', rank:'b', min:1, label:'誠実性（やり抜く力）', title:'誠実性診断'},
-    {slug:'self-compassion', rank:'b', min:2, label:'自分へのやさしさ', title:'セルフ・コンパッション診断'},
-    {slug:'optimism', rank:'b', min:1, label:'楽観性', title:'楽観性診断'},
-    {slug:'life-satisfaction', rank:'b', min:1, label:'人生満足度', title:'人生満足度診断'},
-    {slug:'chronotype', rank:'b', min:1, label:'朝型・夜型', title:'朝型・夜型診断'},
-    {slug:'procrastination', rank:'b', min:1, label:'先延ばし度', title:'先延ばし度診断'},
-    {slug:'smartphone', rank:'b', min:1, label:'スマホ依存度', title:'スマホ依存度チェック'},
-    {slug:'dark-tetrad', rank:'b', min:3, label:'ダークな性格（いちばん高い特性）', title:'サイコパス診断'},
-    {slug:'saifu-no-himo', rank:'b', min:1, label:'財布の紐', title:'財布の紐診断'},
-    {slug:'loss-aversion', rank:'b', min:1, label:'損の感じ方（損失回避）', title:'損失回避度チェック'},
-    {slug:'crt', rank:'b', min:1, label:'じっくり考える力（認知反射テスト）', title:'バットとボール問題'},
-    {slug:'enneagram', rank:'c', min:3, label:'エニアグラム（いちばん高いタイプ）', title:'エニアグラム性格診断'},
-    {slug:'mbti-lite', rank:'c', min:1, label:'気質タイプ（MBTI風）', title:'簡易MBTI風 気質診断'},
-    {slug:'trolley', rank:'d', min:1, label:'道徳判断（トロッコ問題）', title:'トロッコ問題'},
-    {slug:'hidden-personality', rank:'d', min:1, label:'隠れた性格', title:'「隠れた性格」診断'},
-    {slug:'renai-type', rank:'d', min:1, label:'恋愛タイプ', title:'恋愛タイプ診断'},
-    {slug:'stress-type', rank:'d', min:1, label:'ストレス対処タイプ', title:'ストレス対処タイプ診断'},
-    {slug:'career-type', rank:'d', min:1, label:'キャリアタイプ', title:'キャリア適性タイプ診断'}
-  ];
+  // 信ぴょう性の高い順。min は所要時間の目安（分）。一覧は make_hub.py が作る list.js
+  var LIST = window.SD_DIAG || [];
   function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function load(){ try { return JSON.parse(get(KEY)) || {}; } catch (e) { return {}; } }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function badge(d){ return '<span class="cred cred-' + d.rank + ' pf-badge">' + d.rank.toUpperCase() + '</span>'; }
 
-  var data = load();
+  var data = load(), showAll = false;
+  document.getElementById('pf-more').addEventListener('click', function(){ showAll = true; render(); });
   var nameEl = document.getElementById('pf-name');
   nameEl.value = get(NAME_KEY) || '';
   var msgEl = document.getElementById('pf-msg');
@@ -125,9 +108,13 @@
     document.getElementById('pf-grid').innerHTML = done.length ? done.map(function(d){
       var r = data[d.slug];
       return '<div class="pf-item" style="--c:' + esc(r.color) + '"><p class="pf-label">' + d.label + ' ' + badge(d) + '</p><p class="pf-result">' + esc(r.name) + '</p><p class="pf-meta"><span>' + esc(r.at) + '</span><a href="/diagnosis/' + d.slug + '/">やり直す</a></p></div>';
-    }).join('') : '<p class="pf-none">まだ記録がありません。下の「まだの診断」から、どれか1つ試してみてください。</p>';
+    }).join('') : '<p class="pf-none">まだ記録がありません。下の診断から1つ試すと、ここに結果がたまります。</p>';
     document.getElementById('pf-todo-h').style.display = todo.length ? '' : 'none';
-    document.getElementById('pf-todo').innerHTML = todo.map(function(d){
+    var more = document.getElementById('pf-more'), cut = showAll ? todo.length : 4;
+    more.hidden = todo.length <= cut;
+    more.textContent = 'ほかの' + (todo.length - cut) + '本も見る';
+    document.getElementById('pf-img-sec').style.display = done.length ? '' : 'none';
+    document.getElementById('pf-todo').innerHTML = todo.slice(0, cut).map(function(d){
       return '<a class="pf-go" href="/diagnosis/' + d.slug + '/">' + badge(d) + '<span class="pf-go-t">' + d.title + '</span><span class="pf-go-m">' + d.min + '分</span></a>';
     }).join('');
     draw();
@@ -218,13 +205,19 @@
         if (d.app !== 'seadice-diagnosis-profile' || typeof d.profile !== 'object') throw 0;
         // 今の記録と合わせる（同じ診断は日付の新しいほう）
         var cur = load();
-        Object.keys(d.profile).forEach(function(k){ if (!cur[k] || (d.profile[k].at || '') > (cur[k].at || '')) cur[k] = d.profile[k]; });
+        var n = 0;
+        Object.keys(d.profile).forEach(function(k){
+          var v = d.profile[k];
+          if (!v || typeof v !== 'object' || typeof v.name !== 'string') return; // 壊れた項目は飛ばす
+          if (!cur[k] || String(v.at || '') > String((cur[k] && cur[k].at) || '')) { cur[k] = v; n++; }
+        });
         var hist = {}; try { hist = JSON.parse(get(HIST_KEY)) || {}; } catch (er) {}
-        Object.keys(d.history || {}).forEach(function(k){ if (!hist[k] || (d.history[k] || []).length > hist[k].length) hist[k] = d.history[k]; });
+        var dh = (d.history && typeof d.history === 'object') ? d.history : {};
+        Object.keys(dh).forEach(function(k){ if (Array.isArray(dh[k]) && (!Array.isArray(hist[k]) || dh[k].length > hist[k].length)) hist[k] = dh[k]; });
         var ok = set(KEY, JSON.stringify(cur)) && set(HIST_KEY, JSON.stringify(hist));
-        if (d.name && !nameEl.value) { nameEl.value = d.name; set(NAME_KEY, d.name); }
+        if (typeof d.name === 'string' && d.name && !nameEl.value) { nameEl.value = d.name; set(NAME_KEY, d.name); }
         data = cur; render();
-        msgEl.textContent = ok ? '読みこみました。' : 'この端末では保存できませんでした（プライベートブラウズなど）。';
+        msgEl.textContent = ok ? '読みこみました（' + n + '件を更新）。' : 'この端末では保存できませんでした（プライベートブラウズなど）。';
       } catch (er) { msgEl.textContent = 'このファイルは読みこめませんでした。「記録を書き出す」で作ったファイルを選んでください。'; }
       e.target.value = '';
     };

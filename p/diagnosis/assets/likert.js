@@ -260,7 +260,7 @@
       resultEl.querySelector('.tori-list').innerHTML = tori.map(function(x){ return '<li>' + x + '</li>'; }).join('');
       if (toriBox) toriBox.style.display = '';
     }
-    var shareText = encodeURIComponent(data.shareTitle + ' → ' + summary);
+    var shareText = encodeURIComponent(data.shareResult === false ? data.shareTitle : data.shareTitle + ' → ' + summary);
     var url = encodeURIComponent(location.href);
     resultEl.querySelector('.share-twitter').href = 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + url;
     resultEl.querySelector('.share-line').href = 'https://social-plugins.line.me/lineit/share?url=' + url + '&text=' + shareText;

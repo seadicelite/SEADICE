@@ -47,4 +47,36 @@
   var shareRow = box.querySelector('.sd-fb-share');
   if (shareRow) shareRow.appendChild(copyBtn());
   main.appendChild(box);
+
+  // 結果が出たら: 「記録しました n/21 → プロフィール帳」と「次はこれ」1本を、共有ボタンの上に出す
+  var note = document.querySelector('.profile-note');
+  if (!note) return;
+  function withList(cb){
+    if (window.SD_DIAG) return cb();
+    var s = document.createElement('script'); s.src = '/diagnosis/assets/list.js'; s.onload = cb; document.head.appendChild(s);
+  }
+  function nextStep(){
+    if (!note.innerHTML || note.querySelector('.sd-mark')) return;
+    withList(function(){
+      var L = window.SD_DIAG || [], p = {};
+      try { p = JSON.parse(localStorage.getItem('seadice_diag_profile_v1')) || {}; } catch (e) {}
+      var slug = location.pathname.split('/')[2] || '';
+      var n = L.filter(function(d){ return p[d.slug]; }).length;
+      var saved = !!p[slug];
+      note.innerHTML = '<span class="sd-mark"></span><b>' + (saved ? '診断プロフィール帳に記録しました ' : '診断プロフィール帳 ') + n + '/' + L.length + '</b><span>プロフィール帳を見る →</span>';
+      var row = note.parentNode.querySelector('.share-row');
+      if (row) row.parentNode.insertBefore(note, row);
+      var old = note.parentNode.querySelector('.sd-next'); if (old) old.remove();
+      var nx = L.filter(function(d){ return !p[d.slug] && d.slug !== slug; })[0];
+      if (!nx) return;
+      var a = el('a', 'sd-next');
+      a.href = '/diagnosis/' + nx.slug + '/';
+      a.innerHTML = '<img src="/diagnosis/assets/img/' + nx.slug + '-thumb.webp" width="900" height="315" alt="" loading="lazy">' +
+        '<span class="sd-next-b"><span class="sd-next-k">次はこれ・' + nx.min + '分</span><b>' + nx.title + '</b>' +
+        '<span class="cred cred-' + nx.rank + '">信ぴょう性' + nx.rank.toUpperCase() + '</span></span>';
+      note.parentNode.insertBefore(a, note.nextSibling);
+    });
+  }
+  new MutationObserver(nextStep).observe(note, {childList: true});
+  nextStep();
 })();
