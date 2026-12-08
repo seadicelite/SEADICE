@@ -3,8 +3,8 @@
    カタログは scripts/build_made.py がページに埋め込む window.MADE。 */
 (function () {
   var CAT = window.MADE || [], SHOP = window.MADE_SHOP || '', MAX = 30, KEY = 'made_cart';
-  /* まとめ買いの値引き（合計金額から1回だけ引く）。2〜4個で100円・5〜9個で200円・10個以上で500円（2026-12-06 ユーザー決定） */
-  function offAll(n) { return n < 2 ? 0 : n < 5 ? 100 : n < 10 ? 200 : 500; }
+  /* まとめ買いの値引き（合計金額から1回だけ引く）。5個以上で200円だけ（2026-12-08 ユーザー決定。引きすぎない） */
+  function offAll(n) { return n >= 5 ? 200 : 0; }
   var COL = { '白': ['#F2F3F5', '#05050C'], '黒': ['#1E2026', '#F2F3F5'], '青': ['#2F7BFF', '#05050C'],
               'グレー': ['#9AA1AC', '#05050C'], '白地に黒': ['#F2F3F5', '#05050C'] };
   function $(id) { return document.getElementById(id); }
@@ -44,7 +44,11 @@
       out += 'M' + (x + (i % LG) * m).toFixed(2) + ' ' + (y + Math.floor(i / LG) * m).toFixed(2) + 'h' + m.toFixed(2) + 'v' + m.toFixed(2) + 'h-' + m.toFixed(2) + 'z';
     return '<path fill="' + ink + '" d="' + out + '"/>';
   }
-  function mark(v, cx, cy, s, ink) { return v.logo ? logo(v.logo, cx - s * .6, cy - s * .6, s * 1.2, ink) : nfc(cx, cy, s, ink); }
+  function mark(v, cx, cy, s, ink) { return v.logo ? logo(v.logo, cx - s * .6, cy - s * .6, s * 1.2, ink) : v.nonfc ? '' : nfc(cx, cy, s, ink); }
+  /* NFC は注文ごとに選ぶ（n:0 = なし。n が無い古いカートは NFC あり） */
+  function nOn(t, x) { return !!t.nfc_add && x.n !== 0; }
+  function unit(t, x) { return t.price + (nOn(t, x) ? t.nfc_add : 0); }
+  function vv(t, x) { var v = {}; for (var k in x.f) v[k] = x.f[k]; if (t.nfc_add && !nOn(t, x)) v.nonfc = 1; return v; }
   function logoFrom(file, cb) {
     var img = new Image();
     img.onload = function () {
@@ -112,6 +116,10 @@
                     d === 'drop' ? '<path d="M25 14C36 24 41.5 30 41.5 37A16.5 16.5 0 0 1 8.5 37C8.5 30 14 24 25 14z" fill="' + bg + '"/>' :
                     '<circle cx="25" cy="34" r="16.5" fill="' + bg + '"/>';
         s = '<svg viewBox="0 0 50 60"><circle cx="25" cy="10" r="5" fill="none" stroke="' + bg + '" stroke-width="3"/><rect x="23.5" y="14" width="3" height="6" fill="' + bg + '"/>' + shape + mark(v, 25, d === 'drop' ? 38 : 34, 16, ink) + '</svg>'; break;
+      case 'keybar':   /* 横長のキーホルダー 64×22・左に穴（made_build.py の keybar と同じ数字） */
+        s = '<svg viewBox="0 0 70 28"><rect x="3" y="3" width="64" height="22" rx="' + (d === 'pill' ? 11 : 3) + '" fill="' + bg + '"/><circle cx="10" cy="14" r="2.6" fill="#ECEDEF"/>' +
+            (d === 'frame' ? '<rect x="5" y="5" width="60" height="18" rx="2" fill="none" stroke="' + ink + '" stroke-width="1"/>' : '') +
+            (v.logo ? logo(v.logo, 16, 6, 16, ink) + txt(v.text, 48.5, 14, 8, ink, 29) : txt(v.text, 39.5, 14, 9, ink, 45)) + '</svg>'; break;
     }
     return s;
   }
@@ -138,6 +146,7 @@
       case 'card': B(rr(4, 4, 91, 55, 3), 1.6); break;
       case 'door': B(d === 'round' ? ci(45, 45, 40) : rr(5, 5, 80, 80, 6), 4); o.back = render(it, { text: v.text2 || '', shop: v.shop, logo: v.logo }, color, d, true); break;
       case 'stand': B(rr(3, 3, d === 'wide' ? 104 : 64, 28, 3), 10); o.tilt = -.9; break;
+      case 'keybar': var kb = rr(3, 3, 64, 22, d === 'pill' ? 11 : 3), kh = new THREE.Path(); kh.absarc(10, -14, 2.6, 0, Math.PI * 2, true); kb.holes.push(kh); B(kb, 3); o.tilt = -.4; break;
       case 'tag': B(d === 'square' ? rr(9, 18, 32, 32, 5) : d === 'drop' ? drop() : ci(25, 34, 16.5), 3); o.ring = [25, 10]; break;
       case 'sign': o.tilt = -.12;
         if (d === 'plate') B(rr(3, 6, 124, 36, 4), 4);
@@ -207,7 +216,9 @@
     var it = item(form.dataset.id);
     var color = function () { var r = form.querySelector('input[name=color]:checked'); return r ? r.value : it.colors[0]; };
     var design = function () { var r = form.querySelector('input[name=design]:checked'); return r ? r.value : it.designs[0].id; };
-    var vals = function () { var v = {}; it.fields.forEach(function (f) { v[f.key] = f.type === 'logo' ? (form.dataset.logo || '') : $('f-' + f.key).value.trim(); }); return v; };
+    var nfcOn = function () { var r = form.querySelector('input[name=nfc]:checked'); return !!it.nfc_add && (!r || r.value === '1'); };
+    var skip = function (f) { return f.nfc_only && !nfcOn(); };
+    var vals = function () { var v = {}; it.fields.forEach(function (f) { v[f.key] = skip(f) ? '' : f.type === 'logo' ? (form.dataset.logo || '') : $('f-' + f.key).value.trim(); }); return v; };
     var mode3d = false, timer = 0, last = null;
     var logoIn = $('f-logo');
     if (logoIn) {
@@ -222,12 +233,16 @@
       var v = vals(), msg = '', ok = true;
       it.fields.forEach(function (f) {
         var x = v[f.key];
+        if (skip(f)) return;
         if (f.required && !x) ok = false;
         if (x && f.type === 'url' && !/^https:\/\/[^\s]+\.[^\s]+$/.test(x)) { ok = false; msg = 'https:// から始まるページのURLを入れてください。'; }
-        if (x && f.nfc && new TextEncoder().encode(x).length > 120) { ok = false; msg = 'URLが長すぎて NFC に入りません。短いURLを使ってください。'; }
+        if (x && f.nfc && nfcOn() && new TextEncoder().encode(x).length > 120) { ok = false; msg = 'URLが長すぎて NFC に入りません。短いURLを使ってください。'; }
         if (x && f.max && [...x].length > f.max) { ok = false; msg = f.label + 'は' + f.max + '字までです。'; }
       });
-      var show = {}; it.fields.forEach(function (f) { show[f.key] = v[f.key] || it.sample[f.key] || ''; });
+      var show = {}; it.fields.forEach(function (f) { show[f.key] = v[f.key] || (skip(f) ? '' : it.sample[f.key]) || ''; });
+      if (it.nfc_add && !nfcOn()) show.nonfc = 1;
+      form.querySelectorAll('[data-nfc-only]').forEach(function (el) { el.hidden = !nfcOn(); });
+      if ($('made-price')) $('made-price').textContent = (it.price + (nfcOn() ? it.nfc_add : 0)).toLocaleString() + '円';
       $('made-pv').innerHTML = render(it, show, color(), design());
       last = { it: it, v: show, c: color(), d: design() };
       if (mode3d) { clearTimeout(timer); timer = setTimeout(function () { view3d($('made-3d'), [last]); }, 250); }
@@ -241,7 +256,8 @@
       if (!check()) return;
       var cart = load(), q = Math.max(1, Math.min(MAX, +$('made-qty').value || 1));
       if (cart.reduce(function (a, x) { return a + x.q; }, 0) + q > MAX) { $('made-warn').textContent = '1回の注文は合計' + MAX + '個までです。'; return; }
-      cart.push({ i: it.id, d: design(), c: color(), q: q, f: vals() }); save(cart);
+      var row = { i: it.id, d: design(), c: color(), q: q, f: vals() }; if (it.nfc_add) row.n = nfcOn() ? 1 : 0;
+      cart.push(row); save(cart);
       $('made-added').hidden = false; $('made-qty').value = 1;
     });
     check();
@@ -253,11 +269,11 @@
     var enc = function (s) { var u = new TextEncoder().encode(s), x = ''; for (var i = 0; i < u.length; i++) x += String.fromCharCode(u[i]); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
     var sum = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('000' + (h % 65536).toString(16).toUpperCase()).slice(-4); };
     var dname = function (t, d) { var m = (t.designs || []).filter(function (y) { return y.id === d; })[0]; return m ? m.name : ''; };
-    var line = function (x) { var t = item(x.i); return t.name + ' / ' + dname(t, x.d) + ' / ' + x.c + ' / ' + x.q + '個' + Object.keys(x.f).map(function (k) { return x.f[k] ? ' / ' + (k === 'logo' ? 'ロゴあり' : x.f[k]) : ''; }).join(''); };
+    var line = function (x) { var t = item(x.i); return t.name + ' / ' + dname(t, x.d) + ' / ' + x.c + ' / ' + x.q + '個' + (t.nfc_add ? (nOn(t, x) ? ' / NFCあり' : ' / NFCなし') : '') + Object.keys(x.f).map(function (k) { return x.f[k] ? ' / ' + (k === 'logo' ? 'ロゴあり' : x.f[k]) : ''; }).join(''); };
     var draw = function () {
       var cart = load(), n = cart.reduce(function (a, x) { return a + x.q; }, 0);
       list.innerHTML = cart.length ? cart.map(function (x, k) {
-        var t = item(x.i); return '<li><div class="pv-s">' + render(t, x.f, x.c, x.d) + '</div><span><b>' + esc(t.name) + '</b> ' + esc(dname(t, x.d)) + ' / ' + esc(x.c) + ' × ' + x.q +
+        var t = item(x.i); return '<li><div class="pv-s">' + render(t, vv(t, x), x.c, x.d) + '</div><span><b>' + esc(t.name) + '</b> ' + esc(dname(t, x.d)) + ' / ' + esc(x.c) + (t.nfc_add ? (nOn(t, x) ? ' / NFCあり' : ' / NFCなし') : '') + ' × ' + x.q +
           '<small>' + Object.keys(x.f).map(function (key) { return key === 'logo' ? (x.f[key] ? 'ロゴあり' : '') : esc(x.f[key]); }).filter(Boolean).join(' ・ ') + '</small></span><button type="button" data-k="' + k + '">削除</button></li>';
       }).join('') : '<li class="none">まだ入っていません。<a href="/made/">カタログから選ぶ</a></li>';
       $('made-count').textContent = n; $('made-order').disabled = !cart.length; $('made-result').hidden = true;
@@ -265,25 +281,44 @@
       $('made-3dall').hidden = !cart.length; if (!cart.length) $('made-3d').hidden = true;
       if (!$('made-3d').hidden) all3d();
     };
-    var all3d = function () { view3d($('made-3d'), load().map(function (x) { return { it: item(x.i), v: x.f, c: x.c, d: x.d }; })); };
+    var all3d = function () { view3d($('made-3d'), load().map(function (x) { return { it: item(x.i), v: vv(item(x.i), x), c: x.c, d: x.d }; })); };
     $('made-3dall').addEventListener('click', function () { $('made-3d').hidden = false; all3d(); $('made-3d').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('made-order').addEventListener('click', function () {
       var cart = load(); if (!cart.length) return;
       var b = enc(JSON.stringify({ v: 3, items: cart })), chk = sum(b), no = 'SC-' + chk;
-      var short = cart.map(function (x) { return item(x.i).name + '（' + dname(item(x.i), x.d) + '）' + x.c + ' ×' + x.q; }).join('、') + '（合計' + cart.reduce(function (a, x) { return a + x.q; }, 0) + '個）';
+      var short = cart.map(function (x) { return item(x.i).name + '（' + dname(item(x.i), x.d) + '）' + x.c + (item(x.i).nfc_add ? (nOn(item(x.i), x) ? '・NFCあり' : '・NFCなし') : '') + ' ×' + x.q; }).join('、') + '（合計' + cart.reduce(function (a, x) { return a + x.q; }, 0) + '個）';
       $('made-no').textContent = no; $('made-lines').textContent = short;
       $('made-code').textContent = '【MADE IN SEADICE 注文】\n注文番号: ' + no + '\n' + cart.map(line).join('\n') + '\n注文コード: SC1.' + b + '.' + chk;
-      var n = cart.reduce(function (a, x) { return a + x.q; }, 0), one = n === 1 && SHOP;
-      var yen = cart.every(function (x) { return item(x.i).price; }) ? cart.reduce(function (a, x) { return a + item(x.i).price * x.q; }, 0) - offAll(n) : 0;
-      $('made-total').textContent = yen ? '合計 ' + yen.toLocaleString() + '円（税込・送料込）' + (n > 1 ? '。まとめ買いで ' + offAll(n).toLocaleString() + '円引き' : '') : '値段は準備中です';
-      $('route-one').hidden = !one; $('route-many').hidden = !!one; if (one) $('made-one').href = one;
+      var n = cart.reduce(function (a, x) { return a + x.q; }, 0);   // 注文はすべて専用出品（商品名＝注文番号）
+      var yen = cart.every(function (x) { return item(x.i).price; }) ? cart.reduce(function (a, x) { return a + unit(item(x.i), x) * x.q; }, 0) - offAll(n) : 0;
+      $('made-total').textContent = yen ? '合計 ' + yen.toLocaleString() + '円（税込・送料込）' + (offAll(n) ? '。まとめ買いで ' + offAll(n).toLocaleString() + '円引き' : '') : '値段は準備中です';
+      $('made-code').dataset.memo = no + ' ' + short + (yen ? ' ' + yen.toLocaleString() + '円' : '');
       $('made-result').hidden = false; $('made-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       try { localStorage.setItem('made_last_order', $('made-code').textContent); } catch (e) {}
+      send(no, $('made-code').textContent, short, yen);
     });
+    /* 注文を SEADICE に届ける（Firestore made_orders・書くだけ。同じ注文は1回だけ） */
+    var send = function (no, code, lines, yen) {
+      var st = $('made-sent'), sent = {}; try { sent = JSON.parse(localStorage.getItem('made_sent')) || {}; } catch (e) {}
+      var key = no + code.length; if (sent[key]) { st.textContent = '注文は SEADICE に届いています'; return; }
+      st.textContent = '注文を SEADICE に送っています…';
+      fetch('https://firestore.googleapis.com/v1/projects/seadiceweb/databases/(default)/documents/made_orders?key=AIzaSyDlskgg5EZdoEcj9wP-UxXxXmf-s4JJpcI', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields: { no: { stringValue: no }, code: { stringValue: code }, lines: { stringValue: lines }, yen: { integerValue: String(yen || 0) } } })
+      }).then(function (r) {
+        if (!r.ok) throw 0; sent[key] = 1; try { localStorage.setItem('made_sent', JSON.stringify(sent)); } catch (e) {}
+        st.textContent = '注文は SEADICE に届きました。すぐに作りはじめます';
+      }).catch(function () { st.textContent = '注文を送れませんでした。通信を確かめて、もう一度「注文する」を押してください'; });
+    };
     var copy = function (btn, t, label) { navigator.clipboard.writeText(t).then(function () { btn.textContent = 'コピーしました'; setTimeout(function () { btn.textContent = label; }, 1500); }); };
-    $('made-copy').addEventListener('click', function () { copy($('made-copy'), $('made-code').textContent, '注文コードをコピー'); });
-    $('made-copyno').addEventListener('click', function () { copy($('made-copyno'), $('made-no').textContent + ' ' + $('made-lines').textContent, '注文番号と中身をコピー'); if (SHOP) window.open(SHOP, '_blank', 'noopener'); });
-    $('made-save').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('made-code').textContent], { type: 'text/plain' })); a.download = $('made-no').textContent + '.txt'; a.click(); });
+    $('made-copy').addEventListener('click', function () { copy($('made-copy'), $('made-code').textContent, 'コピー'); });
+    $('made-copyno').addEventListener('click', function () { copy($('made-copyno'), $('made-code').dataset.memo, '注文番号をコピーして、メルカリでコメント'); if (SHOP) window.open(SHOP, '_blank', 'noopener'); });
+    /* 保存: スマホは共有シート（メモ・ファイルに保存）、ほかはテキストを書き出す。中身は注文番号＋注文コード */
+    $('made-save').addEventListener('click', function () {
+      var t = $('made-code').textContent, name = $('made-no').textContent + '.txt', f = window.File && new File([t], name, { type: 'text/plain' });
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: $('made-no').textContent }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = name; a.click();
+    });
     try { var last = localStorage.getItem('made_last_order'); if (last) { $('made-last').hidden = false; $('made-lastcode').textContent = last; } } catch (e) {}
     draw();
   }

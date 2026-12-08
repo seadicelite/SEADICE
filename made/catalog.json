@@ -20,7 +20,7 @@
    {
     "key": "text",
     "type": "text",
-    "label": "店名",
+    "label": "好きな文字（名前・店名など）",
     "max": 12,
     "placeholder": "CAFE MORI",
     "required": true
@@ -28,7 +28,7 @@
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -53,7 +53,7 @@
     "name": "太い枠"
    }
   ],
-  "price": 600,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス",
   "who": [
@@ -80,15 +80,16 @@
    {
     "key": "url",
     "type": "url",
-    "label": "かざすと開くページのURL",
+    "label": "NFCに入れるURL（かざすと開くページ）",
     "placeholder": "https://instagram.com/…",
     "required": true,
-    "nfc": true
+    "nfc": true,
+    "nfc_only": true
    },
    {
     "key": "text",
     "type": "text",
-    "label": "店名",
+    "label": "好きな文字（名前・店名など）",
     "max": 10,
     "placeholder": "CAFE MORI",
     "required": true
@@ -96,7 +97,7 @@
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -121,14 +122,15 @@
     "name": "二重の輪"
    }
   ],
-  "price": 650,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス",
   "who": [
    "飲食・カフェ",
    "美容室・ネイル",
    "展示会・イベント"
-  ]
+  ],
+  "nfc_add": 100
  },
  {
   "id": "shop-sign",
@@ -147,7 +149,7 @@
    {
     "key": "text",
     "type": "text",
-    "label": "店名",
+    "label": "好きな文字（名前・店名など）",
     "max": 10,
     "placeholder": "CAFE MORI",
     "required": true
@@ -155,7 +157,7 @@
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -179,7 +181,7 @@
     "name": "板に浮き出し"
    }
   ],
-  "price": 600,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス",
   "who": [
@@ -206,7 +208,7 @@
    {
     "key": "text",
     "type": "text",
-    "label": "店名",
+    "label": "好きな文字（名前・店名など）",
     "max": 12,
     "placeholder": "CAFE MORI",
     "required": true
@@ -222,7 +224,7 @@
    {
     "key": "url",
     "type": "url",
-    "label": "開くページのURL",
+    "label": "開くページのURL（QRとNFCに入れる）",
     "placeholder": "https://…",
     "required": true,
     "nfc": true
@@ -230,7 +232,7 @@
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -256,7 +258,7 @@
     "name": "真ん中にそろえる"
    }
   ],
-  "price": 600,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス",
   "who": [
@@ -266,7 +268,8 @@
    "化粧品",
    "雑貨",
    "展示会・イベント"
-  ]
+  ],
+  "nfc_add": 100
  },
  {
   "id": "open-sign",
@@ -300,7 +303,7 @@
    {
     "key": "shop",
     "type": "text",
-    "label": "店名",
+    "label": "好きな文字（名前・店名など）",
     "max": 14,
     "placeholder": "CAFE MORI",
     "required": false
@@ -308,7 +311,7 @@
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -334,7 +337,7 @@
     "name": "丸い札"
    }
   ],
-  "price": 600,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス",
   "who": [
@@ -361,15 +364,16 @@
    {
     "key": "url",
     "type": "url",
-    "label": "かざすと開くページのURL",
+    "label": "NFCに入れるURL（かざすと開くページ）",
     "placeholder": "https://…",
     "required": true,
-    "nfc": true
+    "nfc": true,
+    "nfc_only": true
    },
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -393,14 +397,167 @@
     "name": "しずく"
    }
   ],
-  "price": 600,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス",
   "who": [
    "展示会・イベント",
    "アパレル",
    "雑貨"
-  ]
+  ],
+  "nfc_add": 100
+ },
+ {
+  "id": "key-text",
+  "name": "文字入りキーホルダー",
+  "scene": "持ち歩き",
+  "how": "好きな文字が入る、かばんや鍵に付けるキーホルダー",
+  "size": "64 × 22mm・厚さ3mm・穴つき",
+  "shape": "keybar",
+  "colors": [
+   "白",
+   "黒",
+   "青"
+  ],
+  "fields": [
+   {
+    "key": "text",
+    "type": "text",
+    "label": "好きな文字（名前・店名など）",
+    "max": 10,
+    "placeholder": "MORI",
+    "required": true
+   }
+  ],
+  "note": "キーリング（金具）付き。ストラップに付け替えてもOK",
+  "designs": [
+   {
+    "id": "bar",
+    "name": "角丸"
+   },
+   {
+    "id": "pill",
+    "name": "丸い端"
+   },
+   {
+    "id": "frame",
+    "name": "枠つき"
+   }
+  ],
+  "price": 500,
+  "mercari": "",
+  "ship": "ネコポス",
+  "who": [
+   "アパレル",
+   "雑貨",
+   "展示会・イベント"
+  ],
+  "sample": {
+   "text": "SEADICE"
+  }
+ },
+ {
+  "id": "key-image",
+  "name": "画像キーホルダー",
+  "scene": "持ち歩き",
+  "how": "好きな画像が入る、輪つきのキーホルダー",
+  "size": "直径33mm・輪つき",
+  "shape": "tag",
+  "colors": [
+   "白",
+   "黒",
+   "青"
+  ],
+  "fields": [
+   {
+    "key": "logo",
+    "type": "logo",
+    "label": "好きな画像（ロゴ・マークなど）",
+    "required": true
+   }
+  ],
+  "note": "画像は1色の点（40×40）に変えて刷ります。キーリング（金具）付き",
+  "designs": [
+   {
+    "id": "round",
+    "name": "丸"
+   },
+   {
+    "id": "square",
+    "name": "四角"
+   },
+   {
+    "id": "drop",
+    "name": "しずく"
+   }
+  ],
+  "price": 500,
+  "mercari": "",
+  "ship": "ネコポス",
+  "who": [
+   "アパレル",
+   "雑貨",
+   "展示会・イベント"
+  ],
+  "sample": {
+   "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA"
+  }
+ },
+ {
+  "id": "key-logo-name",
+  "name": "ロゴ＋名前キーホルダー",
+  "scene": "持ち歩き",
+  "how": "ロゴと名前が並んで入る、横長のキーホルダー",
+  "size": "64 × 22mm・厚さ3mm・穴つき",
+  "shape": "keybar",
+  "colors": [
+   "白",
+   "黒",
+   "青"
+  ],
+  "fields": [
+   {
+    "key": "logo",
+    "type": "logo",
+    "label": "好きな画像（ロゴ・マークなど）",
+    "required": true
+   },
+   {
+    "key": "text",
+    "type": "text",
+    "label": "好きな文字（名前・店名など）",
+    "max": 8,
+    "placeholder": "MORI",
+    "required": true
+   }
+  ],
+  "note": "キーリング（金具）付き。ストラップに付け替えてもOK",
+  "designs": [
+   {
+    "id": "bar",
+    "name": "角丸"
+   },
+   {
+    "id": "pill",
+    "name": "丸い端"
+   },
+   {
+    "id": "frame",
+    "name": "枠つき"
+   }
+  ],
+  "price": 500,
+  "mercari": "",
+  "ship": "ネコポス",
+  "who": [
+   "アパレル",
+   "雑貨",
+   "展示会・イベント"
+  ],
+  "sample": {
+   "logo": "AAAAAAAf____-D_____8f_____5______n_____-f_____5______n_____-f_____5_wAAAAH_AAAAAf8AAAAB_x____n_H___-f8f___5_x____n_H___-f8f___5_wAAD_n_AAAP-f___4_5____j_n___-P-f___4_5____j_n___-P-AAAAA_4AAAAD_gAAAAP-f_____5______n_____-f_____5______n_____-f_____4______B_____4AAAAAAA",
+   "text": "SEADICE"
+  }
  },
  {
   "id": "card-stand",
@@ -427,7 +584,7 @@
    {
     "key": "text",
     "type": "text",
-    "label": "店名・ブランド名",
+    "label": "好きな文字（名前・店名など）",
     "max": 14,
     "placeholder": "CAFE MORI",
     "required": true
@@ -435,7 +592,7 @@
    {
     "key": "logo",
     "type": "logo",
-    "label": "ロゴ（画像）",
+    "label": "好きな画像（ロゴ・マークなど）",
     "required": false
    }
   ],
@@ -455,7 +612,7 @@
     "name": "幅104mm（A6のメニュー・POP）"
    }
   ],
-  "price": 600,
+  "price": 500,
   "mercari": "",
   "ship": "ネコポス"
  }

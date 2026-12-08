@@ -23,6 +23,22 @@ service cloud.firestore {
       allow list, create, update, delete: if false;
     }
 
+    // MADE IN SEADICE の注文（カートの「注文する」で届く）。書くだけ。読む・消すのは手元の scripts/made_inbox.py（IAM）だけ
+    match /made_orders/{doc} {
+      allow create: if request.resource.data.keys().hasOnly(['no', 'code', 'lines', 'yen'])
+                    && request.resource.data.no is string
+                    && request.resource.data.no.matches('SC-[0-9A-F]{4}')
+                    && request.resource.data.code is string
+                    && request.resource.data.code.size() > 0
+                    && request.resource.data.code.size() <= 60000
+                    && request.resource.data.lines is string
+                    && request.resource.data.lines.size() <= 3000
+                    && request.resource.data.yen is int
+                    && request.resource.data.yen >= 0
+                    && request.resource.data.yen <= 100000;
+      allow read, update, delete: if false;
+    }
+
     match /book_quiz_decks/{doc} {
       // 誰でも読めるので、決まった項目・長さ以外は受け付けない（カード1枚ずつの長さはルールでは数えられない）
       allow create: if request.resource.data.keys().hasOnly(

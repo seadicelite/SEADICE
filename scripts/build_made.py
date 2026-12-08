@@ -11,8 +11,8 @@
   → 1点はメルカリのプロフィールから同じ名前の出品を購入、2点以上はどれかの出品にコメント→専用出品（出品URLは売れるたびに変わるので貼らない）
 - 購入の流れ /made/guide/ … メルカリの言葉で流れ・値段・よくある質問
 向きは「サイト → メルカリ」だけ。メルカリの出品文に seadice.win は書かない（外部サイト誘導にしない。2026-12-06）。
-値段は catalog.json の price（税込・送料込・円。利益1つ約300円。12-06 に500円は取りすぎと下げた）。まとめ買い値引きは made.js の offAll()（合計から1回）。
-入れた内容は端末の中だけで使い、SEADICE のサーバーには送らない（登録・個人情報の収集をしない約束）。
+値段は catalog.json の price（税込・送料込・円。利益全品500円。NFCは注文ごとに選べて、入れると+100円（catalog の nfc_add・カートの n）、利益1つ約200円。12-08 に下げた）。まとめ買い値引きは made.js の offAll()（合計から1回）。
+入れた内容は「注文する」を押したときだけ Firestore made_orders に届く（書くだけ・読むのは scripts/made_inbox.py・受け取ったら消す）。登録・個人情報の収集はしない。
 品を足すときは made/catalog.json に1件足し、kobo/designs/ に型を1本作る。動きは p/made/made.js（手で書いたファイル）。
 """
 import html
@@ -31,7 +31,7 @@ URL = "https://seadice.win/made/"
 NAME = "MADE IN SEADICE"
 SHOP_URL = ""   # メルカリのプロフィールの URL（jp.mercari.com/user/profile/…・売れても変わらない）。出品したら入れて build し直す
 READY = False   # 注文を受け付け始めたら True（ページの一番上の「準備中」を消す）
-JS_V = 12
+JS_V = 16
 e = html.escape
 
 CSS = """
@@ -54,7 +54,7 @@ header nav a{text-decoration:none;font-size:13px;color:var(--ink2);padding:8px 1
 h1,h2{letter-spacing:-.01em;line-height:1.3}
 .hero{display:grid;gap:28px;padding:40px 0 48px}@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:72px 0}}
 .hero h1{font-size:clamp(34px,9vw,64px);font-weight:800;margin:14px 0 16px;line-height:1.2}.hero h1 span{color:var(--blue)}
-.hero p.sub{color:var(--ink2);font-size:15px;max-width:30em}
+.hero .what{font-size:clamp(17px,4.4vw,22px);font-weight:800;margin-top:12px}.hero .what+h1{margin-top:4px}.hero p.sub{color:var(--ink2);font-size:15px;max-width:30em}.hero p.sub+p.sub{margin-top:8px}.hero .one{display:block;color:var(--ink);font-size:16px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.3;cursor:default;transform:none}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.blue{background:var(--blue)}.btn.full{width:100%}
@@ -79,7 +79,7 @@ section{padding:56px 0}.sec-h{display:flex;align-items:end;justify-content:space
 @media(min-width:900px){.flow .ic{grid-row:auto;margin-bottom:8px}}
 .flow .ic::after{content:counter(f);position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--en)}
 .flow b{font-size:15px}.flow span{font-size:13px;color:var(--ink2);line-height:1.6}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiers div{background:var(--ink);color:#fff;border-radius:18px;padding:18px 14px}.tiers div:nth-child(3){background:var(--blue)}
+.tiers{display:grid;grid-template-columns:1fr;gap:10px;max-width:320px}.tiers div{background:var(--ink);color:#fff;border-radius:18px;padding:18px 14px}.tiers div:nth-child(3){background:var(--blue)}
 .tiers small{display:block;font-size:12px;opacity:.7}.tiers b{font-family:var(--en);font-size:clamp(20px,5vw,30px);font-weight:600}.tiers b em{font-style:normal;font-size:12px;margin-left:2px}
 .note{font-size:12px;color:var(--muted);margin-top:12px}.note a{color:var(--blue)}
 .crumb{font-size:12px;color:var(--muted);padding:18px 0 0}.crumb a{color:var(--muted)}
@@ -100,7 +100,7 @@ section{padding:56px 0}.sec-h{display:flex;align-items:end;justify-content:space
 .dz input{position:absolute;opacity:0;pointer-events:none}.dz .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--tile);border-radius:14px;margin-bottom:6px;padding:14%;box-shadow:inset 0 0 0 1.5px transparent}
 .dz svg{width:100%;height:100%}.dz label:has(input:checked) .d{box-shadow:inset 0 0 0 2px var(--ink)}.dz label:has(input:checked){color:var(--ink);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 10px;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;font-size:13px}
-.chips input{position:absolute;opacity:0;pointer-events:none}.chips i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.chips label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.chips input{position:absolute;opacity:0;pointer-events:none}.chips label:not(:has(i)){padding:0 16px}.price em{margin-left:6px}.chips i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.chips label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px}
 .qty button{width:48px;height:48px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}.qty input{width:52px;height:48px;border:0;text-align:center;font:inherit;font-size:16px;background:transparent;-moz-appearance:textfield}
 .qty input::-webkit-inner-spin-button{-webkit-appearance:none}
@@ -115,7 +115,7 @@ section{padding:56px 0}.sec-h{display:flex;align-items:end;justify-content:space
 .cartlist li.none{display:block;text-align:center;color:var(--muted);padding:32px}.cartlist .none a{color:var(--blue);font-weight:700}
 .sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:12px;color:var(--ink2);margin:6px 0 16px}
 .stack{display:grid;gap:10px}.m-3d.wide{aspect-ratio:4/3}
-.res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:24px}.res h2{margin-top:0}.res .no{font-size:14px;color:var(--ink2)}.res .no b{font-family:var(--en);font-weight:600;font-size:28px;color:var(--ink);margin-left:8px}
+.ord{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.ord-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:800;font-size:15px}.ord-h b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:var(--en)}.ord-h small{flex-basis:100%;font-weight:400;font-size:12px;color:var(--ink2)}.res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:24px}.res h2{margin-top:0}.res .no{font-size:14px;color:var(--ink2)}.res .no b{font-family:var(--en);font-weight:600;font-size:28px;color:var(--ink);margin-left:8px}
 #made-total{font-weight:700;font-size:15px;margin:10px 0}
 #made-code,#made-lastcode{display:block;white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--ink2);background:var(--bg);border-radius:12px;padding:12px;margin:12px 0;font-family:ui-monospace,Menlo,monospace}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -150,9 +150,9 @@ I_RULER = "M3 15l12-12 6 6-12 12zM7 11l2 2M10 8l2 2M13 5l2 2"
 SWATCH = {"白": "#F2F3F5", "黒": "#1E2026", "青": "#2F7BFF", "グレー": "#9AA1AC", "白地に黒": "linear-gradient(135deg,#F2F3F5 50%,#05050C 50%)"}
 
 FLOW = [(I_GRID, "選ぶ", "カタログから品とデザインを選ぶ"),
-        (I_EDIT, "入れる", "店名・URL・ロゴを入れて、3Dで確かめる"),
-        (I_CODE, "注文コード", "カートで発行して、コピーか保存"),
-        (I_BAG, "メルカリで購入", "1つはその品の出品、2つ以上は専用出品。取引メッセージにコードを貼る"),
+        (I_EDIT, "入れる", "好きな文字・画像・URLを入れて、3Dで確かめる"),
+        (I_CODE, "注文番号", "カートで発行。注文番号と注文コードをコピー・保存"),
+        (I_BAG, "メルカリで購入", "注文番号の名前の専用出品を購入して、チャットで注文コードを送る"),
         (I_BOX, "届く", "1つずつ刷って確かめ、らくらくメルカリ便で")]
 
 
@@ -175,14 +175,14 @@ HEADER = ('<header><div class="wrap"><a class="brand" href="/made/">' + MARK + '
           '<nav aria-label="MADE IN SEADICE"><a class="hide-s" href="/made/#catalog">カタログ</a><a href="/made/guide/">購入の流れ</a>'
           '<a class="cart-ic" href="/made/cart/" aria-label="カート">' + ico(I_CART) + '<b data-cart-count hidden>0</b></a></nav></div></header>\n')
 FOOT = ('<footer><div class="wrap"><a class="brand" href="/made/">' + MARK + 'MADE IN SEADICE</a>'
-        '<p>スマホからでも簡単に作れる事業用アイテム。1つずつ3Dプリントして、日本国内にお届けします。</p>'
+        '<p>好きな文字と、好きな画像が入るグッズ。1つずつ3Dプリントして、日本国内にお届けします。</p>'
         '<nav><a href="/made/#catalog">カタログ</a><a href="/made/guide/">購入の流れ</a><a href="/made/cart/">カート</a>'
         '<a href="/kobo/">SEADICE CRAFT</a><a href="/kobo/shop/">お買い物について</a><a href="/promise/">七ヶ条</a><a href="/">SEADICE</a></nav>'
         '<p>&copy; SEADICE</p></div></footer>\n</body>\n</html>\n')
 
 
 def scripts(cat):
-    data = [{k: it[k] for k in ("id", "name", "shape", "colors", "fields", "sample", "designs", "price", "mercari")} for it in cat]
+    data = [{k: it[k] for k in ("id", "name", "shape", "colors", "fields", "sample", "designs", "price", "mercari", "nfc_add") if k in it} for it in cat]
     return ('<script src="/made/qrcode.min.js"></script>\n'
             f'<script>window.MADE={json.dumps(data, ensure_ascii=False)};window.MADE_SHOP={json.dumps(SHOP_URL)};</script>\n'
             f'<script src="/made/made.js?v={JS_V}"></script>\n')
@@ -195,30 +195,29 @@ def page(title, desc, url, ld, body, cat, noindex=False):
 def yen(it, big=False):
     if not it.get("price"):
         return '値段は準備中'
-    return f'{it["price"]:,}円<em>税込・送料込</em>' if big else f'<span class="price"><b>{it["price"]:,}円</b></span>'
+    add, p = it.get("nfc_add"), it["price"]
+    if big:
+        no = f"・NFC入りは+{add}円" if add else ""
+        return f'<span id="made-price">{p + (add or 0):,}円</span><em>税込・送料込{no}</em>'
+    plus = f"<em>NFC +{add}円</em>" if add else ""
+    return f'<span class="price"><b>{p:,}円</b>{plus}</span>'
 
 
-STEPS_ONE = ('<ol class="steps">'
-             '<li><b>同じ名前の出品を購入</b><span>カートのボタンからメルカリの SEADICE のページを開いて、同じ名前の出品を購入してください。色やデザインは注文コードで伝わるので、どの出品の写真でも大丈夫です</span></li>'
-             '<li><b>取引メッセージに注文コードを貼る</b><span>購入したら、取引メッセージに「注文コード」をまるごと貼ってください</span></li>'
-             '<li><b>届くのを待つ</b><span>刷って、開くページを確かめてから、らくらくメルカリ便（ネコポス）で送ります</span></li></ol>')
-
-
-def steps_many(shop):
+def steps(shop):
+    """注文はすべて専用出品（商品名＝注文番号）で受ける。ほかの人がまちがえて買わないように（2026-12-08 ユーザー決定）"""
     return ('<ol class="steps">'
-            f'<li><b>注文番号と中身をコメント</b><span>{shop}のどれか1つに「注文番号と中身」をコメントしてください。URL や店名は書かなくて大丈夫です</span></li>'
-            '<li><b>あなたの専用出品ができる</b><span>中身に合わせて、値段と発送までの日数を書いた専用出品を作ります</span></li>'
-            '<li><b>購入して、取引メッセージに注文コードを貼る</b><span>専用出品を購入したら、取引メッセージに「注文コード」をまるごと貼ってください</span></li>'
+            f'<li><b>注文番号をコメント</b><span>{shop}のどれか1つに、コピーした注文番号と中身をコメントしてください。URL や文字は書かなくて大丈夫です</span></li>'
+            '<li><b>注文番号の名前の専用出品ができる</b><span>商品の名前が注文番号（例: SC-7FDD）の、あなた専用の出品を作ります。ほかの人がまちがえて買うことはありません</span></li>'
+            '<li><b>購入して、チャットで注文コードを送る</b><span>専用出品を購入したら、取引画面のチャット（取引メッセージ）に注文コードをまるごと貼って送ってください</span></li>'
             '<li><b>届くのを待つ</b><span>1つずつ刷って、開くページを確かめてから、らくらくメルカリ便で送ります</span></li></ol>')
 
 
 FLOW_HTML = '<ol class="flow">' + "".join(f'<li><div class="ic">{ico(i)}</div><b>{t}</b><span>{s}</span></li>' for i, t, s in FLOW) + '</ol>'
-TIERS = ('<div class="tiers"><div><small>2〜4個</small><b>−100<em>円</em></b></div><div><small>5〜9個</small><b>−200<em>円</em></b></div>'
-         '<div><small>10個以上</small><b>−500<em>円</em></b></div></div>')
+TIERS = '<div class="tiers"><div><small>5個以上</small><b>−200<em>円</em></b></div></div>'
 
 
 def build_index(cat):
-    desc = "オーダーメイドなのに1つ600円から。店の名前とロゴが入る事業用アイテムを、スマホで作れます。型を選んで店の名前とページを入れ、3Dで確かめてメルカリで購入。1つずつ3Dプリントしてお届けします。日本国内だけ。"
+    desc = "世界にひとつだけのオリジナルグッズを作れる。オーダーメイドなのに、お手頃価格。かざすタグ・NFCカード・立体サインなど、型を選んで好きな文字や画像を入力するだけ。お店のPRやショップカード、イベント、プレゼントにも。1つから注文OK。3Dプリンターでひとつずつ丁寧に製作し、送料込み・匿名でお届けします。"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": NAME, "url": URL, "description": desc, "publisher": PUB, "inLanguage": "ja"},
         crumbs((NAME, URL))]}
@@ -237,9 +236,12 @@ def build_index(cat):
     ids = {it["id"] for it in cat}
     col = [x for x in ("nfc-coaster", "nfc-card", "open-sign") if x in ids]
     points = [(I_PHONE, "スマホで作れる"), (I_CUBE, "3Dで確かめる"), (I_YEN, "1つから・送料込"), (I_LOCK, "登録いらず")]
-    body = ('<div class="wrap"><div class="hero"><div><p class="eyebrow">Made to order · 3D printed</p>'
-            f'<h1>オーダーメイドなのに、<br><span>1つ{min(it["price"] for it in cat):,}円から。</span></h1>'
-            '<p class="sub">店の名前とロゴが入る、事業用アイテムの半オーダーメイド。スマホで型を選んで、店の名前とページを入れるだけ。1つずつ3Dプリントして、日本国内にお届けします。</p>'
+    body = ('<div class="wrap"><div class="hero"><div><p class="eyebrow">Made to order · 3D printed</p><p class="what">世界にひとつだけのオリジナルグッズを作れる</p>'
+            '<h1>オーダーメイドなのに、<br><span>お手頃価格。</span></h1>'
+            '<p class="sub">かざすタグ・NFCカード・立体サインなど、型を選んで、好きな文字や画像を入力、自分だけのオリジナルグッズが作れます。</p>'
+            '<p class="sub">作ったアイテムはメルカリでまとめて購入できます。</p>'
+            '<p class="sub">お店のPRやショップカード、イベント、プレゼントにも。</p>'
+            '<p class="sub"><b class="one">1つから注文OK！</b>3Dプリンターでひとつずつ丁寧に製作し、送料込み匿名でお届けします。</p>'
             '<div class="cta"><a class="btn" href="#catalog">カタログを見る</a><a class="btn line" href="#flow">購入の流れ</a></div></div>'
             '<div class="collage" aria-hidden="true">' + "".join(f'<div data-preview="{x}"></div>' for x in col) + '</div></div></div>\n'
             '<ul class="points">' + "".join(f'<li>{ico(i)}{t}</li>' for i, t in points) + '</ul>\n'
@@ -247,15 +249,15 @@ def build_index(cat):
             f'<div class="scenes" role="group" aria-label="業種で絞る">{chips}</div><div class="grid">{cards}</div></div></section>\n'
             f'<section id="flow"><div class="wrap"><div class="sec-h"><div><p class="eyebrow">How to order</p><h2>購入の流れ</h2></div></div>{FLOW_HTML}'
             '<p class="note">支払いと配送はメルカリ。SEADICE はお金も住所も預かりません。<a href="/made/guide/">くわしく見る</a></p></div></section>\n'
-            f'<section><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Bulk discount</p><h2>まとめるほど、安く。</h2></div></div>{TIERS}'
-            '<p class="note">合計金額から引きます。品は混ぜてもかまいません。入れた内容は、この端末の中だけで使い、SEADICE のサーバーには送りません。</p></div></section>\n')
-    return write(OUT / "index.html", page(f"{NAME} | スマホからでも簡単に作れる事業用アイテム", desc, URL, ld, body, cat))
+            f'<section><div class="wrap"><div class="sec-h"><div><p class="eyebrow">Bulk discount</p><h2>5個以上で、200円引き。</h2></div></div>{TIERS}'
+            '<p class="note">合計金額から引きます。品は混ぜてもかまいません。入れた内容は、カートで「注文する」を押したときだけ SEADICE に届きます。</p></div></section>\n')
+    return write(OUT / "index.html", page(f"{NAME} | 世界にひとつだけのオリジナルグッズを作れる オーダーメイドなのにお手頃価格", desc, URL, ld, body, cat))
 
 
 def field_html(f):
     if f["type"] == "logo":
         return (f'<label class="lb" for="f-{f["key"]}">{e(f["label"])}</label><div class="logo-in"><input id="f-{f["key"]}" type="file" accept="image/*">'
-                f'<button type="button" id="f-{f["key"]}-x" hidden>外す</button></div><p class="hint">1色の点（40×40）に変えて刷ります。画像はこの端末の中で変えるだけで送りません・なくてもよい</p>')
+                f'<button type="button" id="f-{f["key"]}-x" hidden>外す</button></div><p class="hint">1色の点（40×40）に変えて刷ります' + ('' if f.get("required") else '・なくてもよい') + '</p>')
     t = "url" if f["type"] == "url" else "text"
     extra = ' inputmode="url" autocomplete="off"' if t == "url" else f' maxlength="{f["max"]}"' if f.get("max") else ""
     hint = []
@@ -265,13 +267,14 @@ def field_html(f):
         hint.append("NFC に書き込みます")
     if not f.get("required"):
         hint.append("なくてもよい")
-    return (f'<label class="lb" for="f-{f["key"]}">{e(f["label"])}</label><input id="f-{f["key"]}" type="{t}"{extra} placeholder="{e(f.get("placeholder", ""), quote=True)}">'
-            + (f'<p class="hint">{"・".join(hint)}</p>' if hint else ""))
+    h = (f'<label class="lb" for="f-{f["key"]}">{e(f["label"])}</label><input id="f-{f["key"]}" type="{t}"{extra} placeholder="{e(f.get("placeholder", ""), quote=True)}">'
+         + (f'<p class="hint">{"・".join(hint)}</p>' if hint else ""))
+    return f'<div data-nfc-only>{h}</div>' if f.get("nfc_only") else h
 
 
 def build_item(it):
     url = f"{URL}{it['id']}/"
-    desc = f"{it['name']}（{it['how']}）を、あなたの店の言葉とページで作ります。{it['size']}。デザイン{len(it['designs'])}種。スマホで作って3Dで確かめられます。"
+    desc = f"{it['name']}（{it['how']}）を、あなたの言葉とページで作ります。{it['size']}。デザイン{len(it['designs'])}種。スマホで作って3Dで確かめられます。"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": f"{it['name']} | {NAME}", "url": url, "description": desc, "publisher": PUB, "inLanguage": "ja"},
         crumbs((NAME, URL), (it["name"], url))]}
@@ -282,6 +285,8 @@ def build_item(it):
                      for i, c in enumerate(it["colors"]))
     form = (f'<form id="made-form" class="m-form" data-id="{it["id"]}" onsubmit="return false">'
             f'<fieldset><legend>デザイン</legend><div class="dz">{designs}</div></fieldset>'
+            + (f'<fieldset><legend>NFC（かざすとページが開く）</legend><div class="chips"><label><input type="radio" name="nfc" value="1" checked>入れる（+{it["nfc_add"]}円）</label>'
+               '<label><input type="radio" name="nfc" value="0">入れない</label></div></fieldset>' if it.get("nfc_add") else "")
             + "".join(field_html(f) for f in it["fields"]) +
             f'<fieldset><legend>色</legend><div class="chips">{colors}</div></fieldset>'
             '<label class="lb" for="made-qty">個数</label><div class="qty"><button type="button" id="made-minus" aria-label="1つ減らす">−</button>'
@@ -291,7 +296,7 @@ def build_item(it):
             '<p class="added" id="made-added" hidden>カートに入れました。<a href="/made/#catalog">ほかの品も選ぶ</a> ・ <a href="/made/cart/">カートを見る</a></p></form>')
     spec = [(I_RULER, f'<b>大きさ</b>　{e(it["size"])}'),
             (I_TRUCK, f'<b>届け方</b>　らくらくメルカリ便（{e(it.get("ship", "ネコポス"))}）・送料込'),
-            (I_YEN, '<b>まとめ買い</b>　合計金額から、2〜4個で100円・5〜9個で200円・10個以上で500円引き'),
+            (I_YEN, '<b>まとめ買い</b>　5個以上で、合計金額から200円引き'),
             (I_LOCK, f'<b>お願い</b>　{e(it["note"])}'),
             (I_CUBE, '<b>見た目</b>　3Dプリントなので、表面に細い線が見えます。完成図は目安です')]
     body = (f'<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / <a href="/made/#catalog">カタログ</a> / {e(it["name"])}</p>'
@@ -338,13 +343,15 @@ def build_cart(cat):
             '<div class="stack"><button type="button" class="btn line full" id="made-3dall" hidden>まとめて3Dで見る</button>'
             '<div class="m-3d wide" id="made-3d" hidden aria-label="カートの品を3Dで並べた完成図。横になぞると回ります"></div>'
             '<button type="button" class="btn full" id="made-order" disabled>注文する（注文コードを発行）</button></div>'
-            '<section class="res" id="made-result" hidden><h2>注文コードができました</h2>'
-            '<p class="no">注文番号<b id="made-no"></b></p><p id="made-lines" class="note"></p><p id="made-total"></p>'
-            '<p style="font-size:13px;font-weight:700;margin-top:10px">この注文コードは購入のときに使います。コピーするか保存して、なくさないでください。</p>'
+            '<section class="res" id="made-result" hidden><h2>注文番号ができました</h2>'
+            '<div class="ord"><p class="ord-h"><b>1</b>注文番号<small>メルカリの商品の名前になります</small></p>'
+            '<p class="no"><b id="made-no"></b></p><p id="made-lines" class="note"></p><p id="made-total"></p>'
+            '<p id="made-sent" class="note" role="status" style="font-weight:700;color:var(--ink)"></p><button type="button" class="btn blue full" id="made-copyno">注文番号をコピーして、メルカリでコメント</button></div>'
+            '<div class="ord"><p class="ord-h"><b>2</b>注文コード<small>購入したら、取引画面のチャットで送ります</small></p>'
             '<output id="made-code"></output><div class="two">'
-            '<button type="button" class="btn" id="made-copy">コピー</button><button type="button" class="btn line" id="made-save">テキストで保存</button></div>'
-            f'<h2 style="font-size:17px;margin-top:28px">このあとの流れ</h2><div id="route-one" hidden>{STEPS_ONE}<a class="btn blue full" id="made-one" target="_blank" rel="noopener">メルカリの SEADICE のページを開く</a></div>'
-            f'<div id="route-many">{steps_many(shop)}<button type="button" class="btn line full" id="made-copyno">注文番号と中身をコピー</button></div>'
+            '<button type="button" class="btn" id="made-copy">コピー</button><button type="button" class="btn line" id="made-save">保存</button></div>'
+            '<p class="note">注文番号も一緒に保存されます。この端末のカートのページにも残ります</p></div>'
+            f'<h2 style="font-size:17px;margin-top:28px">このあとの流れ</h2>{steps(shop)}'
             '<p class="note"><a href="/made/guide/">購入の流れをくわしく見る</a></p></section>'
             '<details id="made-last" hidden style="margin-top:24px"><summary style="font-size:13px;color:var(--ink2);cursor:pointer">この端末で前に作った注文コード</summary><output id="made-lastcode"></output></details>'
             '<p class="note" style="margin-top:28px">口コミのお願いに見返りを付けない・個人の電話番号や住所が出るページを入れない、をお願いしています。支払い・配送・返品は <a href="/kobo/shop/">お買い物について</a> に書いています。</p>'
@@ -357,29 +364,28 @@ def build_guide(cat):
     desc = "MADE IN SEADICE の購入の流れ。スマホで選んで注文コードを作り、メルカリで購入します。配送はらくらくメルカリ便。値段・まとめ買い・よくある質問。"
     faq = [
         ("会員登録はいりますか？", "SEADICE のサイトでは要りません。購入にはメルカリのアカウントを使います。"),
-        ("入れた URL や店名は、どこに送られますか？", "サイトでは、あなたの端末の中で注文コードを作るだけで、SEADICE のサーバーには送りません。注文コードを取引メッセージに貼ったとき、はじめて私たちに届きます。"),
+        ("入れた URL や文字・画像は、どこに送られますか？", "カートで「注文する」を押したときだけ、注文の中身（品・デザイン・色・文字・URL・画像）が SEADICE に届きます。刷るためだけに使い、受け取ったらサーバーからは消します。それまでは、あなたの端末の中にだけあります。"),
         ("注文コードをなくしました", "同じ端末なら、カートのページの「この端末で前に作った注文コード」に残っています。消えてしまったときは、もう一度品を選んで作り直してください。"),
         ("届くまで何日かかりますか？", "1つずつ刷るので、出品に書いた「発送までの日数」のうちに送ります。数が多いときは、専用出品に日数を書きます。"),
         ("住所や名前は SEADICE に伝わりますか？", "らくらくメルカリ便は匿名で送れるので、住所や名前は私たちに伝わりません。"),
         ("届いた物がおかしいときは？", "取引メッセージで知らせてください。刷り損じや、NFC・QR が開かないときは作り直して送ります。"),
         ("注文したあとで文字を直せますか？", "刷る前なら直せます。取引メッセージで、新しい注文コードを貼ってください。"),
-        ("メルカリで見つけた出品から、直接頼めますか？", "頼めます。注文コードがなくても、取引メッセージで入れたい文字と開くページを教えてください。"),
+        ("メルカリで見つけた出品を、そのまま買えますか？", "買えません。メルカリの出品は見本です。注文はこのサイトのカートで注文番号を作り、その番号の名前の専用出品を購入してください。注文番号のない購入は、お作りできないのでキャンセルします。"),
     ]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         crumbs((NAME, URL), ("購入の流れ", url))]}
     words = [("購入手続き", "メルカリで出品を買うこと。支払いはメルカリで済みます"),
              ("取引メッセージ", "購入したあと、出品者とだけやりとりできる場所。ここに注文コードを貼ります"),
-             ("専用出品", "まとめ買いのとき、あなたの注文に合わせて作る出品。タイトルに「〇〇様専用」と注文番号を入れます"),
+             ("専用出品", "あなたの注文に合わせて作る出品。商品の名前を注文番号にするので、ほかの人がまちがえて買いません"),
              ("らくらくメルカリ便", "メルカリの匿名配送。MADE IN SEADICE はネコポス（厚さ3cmまで）で送ります")]
     body = ('<div class="wrap"><p class="crumb"><a href="/made/">MADE IN SEADICE</a> / 購入の流れ</p>'
             '<div class="page" style="max-width:none;padding-bottom:0"><p class="eyebrow">How to order</p><h1>購入の流れ</h1>'
             '<p class="lead">スマホで選んで注文コードを作り、メルカリで買います。支払いと配送はメルカリなので、SEADICE はお金も住所も預かりません。</p>'
             f'<div style="margin-top:24px">{FLOW_HTML}</div></div>'
             '<div class="page">'
-            f'<h2>1つだけ買うとき</h2>{STEPS_ONE.replace("カートのボタンから", "カートの「メルカリの SEADICE のページを開く」から")}'
-            f'<h2>2つ以上まとめて買うとき</h2>{steps_many("メルカリの SEADICE の出品")}'
-            '<h2>値段とまとめ買い</h2><p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。まとめて買うほど、合計金額から多く引きます。</p>'
+            f'<h2>買い方（1つでも、まとめてでも同じ）</h2>{steps("メルカリの SEADICE の出品")}'
+            '<h2>値段とまとめ買い</h2><p class="lead">品のページの値段は、税込・送料込です。メルカリの手数料も入っているので、表示のほかにかかるお金はありません。5個以上まとめて買うと、合計金額から200円引きます。</p>'
             f'<div style="margin-top:14px">{TIERS}</div><p class="note">たくさんのときは、ネコポスに入らないことがあります。そのときも送料は私たちが持ちます。</p>'
             '<h2>メルカリの言葉</h2><dl class="words">' + "".join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in words) + '</dl>'
             '<h2>よくある質問</h2><div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + '</div>'

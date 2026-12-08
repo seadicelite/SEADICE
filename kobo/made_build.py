@@ -7,7 +7,7 @@
 - 形は p/made/made.js の render() と同じ数字（SVG の1 = 1mm）。サイトで見た図がそのまま刷れる
 - 1品ずつ kobo/out/made/<注文番号>/<行>-<品>.3mf と、上から見た図 .png を作る
 - 色は地（本体）と字（上面に埋め込み）の2色。札は表も裏も埋め込む（裏は左右反転）。途中で止めない
-- NFC の品は裏にシールのくぼみ。刷った後にシールへ url を書いて貼る
+- NFC の品は裏にシールのくぼみ。刷った後にシールへ url を書いて貼る（注文で NFC なし＝n:0 のときは、くぼみもマークも作らない）
 """
 import base64
 import json
@@ -98,7 +98,9 @@ def nfc_mark(cx, cy, s):
 
 
 def mark(v, cx, cy, s):
-    return logo(v.get("logo"), cx - s * .6, cy - s * .6, s * 1.2) if v.get("logo") else nfc_mark(cx, cy, s)
+    if v.get("logo"):
+        return logo(v.get("logo"), cx - s * .6, cy - s * .6, s * 1.2)
+    return empty() if v.get("nonfc") else nfc_mark(cx, cy, s)
 
 
 # ---- 品ごとの形: (本体の断面, 厚さ, 表の字, 裏の字, 白い窓) ----
@@ -151,7 +153,15 @@ def shape(item, v, d):
         if d == "drop":   # しずく: 円と三角
             body = C(25, 37, 16.5) + CrossSection.hull_points([(25, -14), (9.6, -32), (40.4, -32)])
         body = body + ring(25, 10, 5, 3) + R(23.5, 14, 3, 6)   # 輪と本体をつなぐ
-        return body, 3.0, mark(v, 25, 38 if d == "drop" else 34, 16), back, win, True
+        return body, 3.0, mark(v, 25, 38 if d == "drop" else 34, 16), back, win, bool(CAT[item].get("nfc_add"))   # 画像キーホルダーは NFC なし
+    if sh == "keybar":   # 横長のキーホルダー 64×22・厚さ3・左に穴（made.js と同じ数字）
+        body = R(3, 3, 64, 22, 11 if d == "pill" else 3) - C(10, 14, 2.6)
+        ink = frame(5, 5, 60, 18, 2, 1) if d == "frame" else empty()
+        if L:
+            ink = ink + logo(v.get("logo"), 16, 6, 16) + text(v.get("text"), 48.5, 14, 8, 29)
+        else:
+            ink = ink + text(v.get("text"), 39.5, 14, 9, 45)
+        return body, 3.0, ink, back, win, pocket
     if sh == "stand":   # 上から見た図。奥にカードを差す溝（build で切る）、手前の上面に店名とロゴ
         w = 104 if d == "wide" else 64
         body = R(3, 3, w, 28, 3)
@@ -193,6 +203,9 @@ def sign(v, d):
 
 def build(n, x, folder):
     item, v, d = x["i"], x.get("f") or {}, x.get("d")
+    nonfc = CAT[item].get("nfc_add") and x.get("n") == 0   # NFC なしを選んだ注文（n が無い古い注文は NFC あり）
+    if nonfc:
+        v = dict(v, nonfc=1)
     bg, fg = COL.get(x.get("c"), COL["白"])
     name = f"{n}-{item}"
     if CAT[item]["shape"] == "sign":
@@ -204,6 +217,8 @@ def build(n, x, folder):
         draw_png(folder / f"{name}.png", body2d, ink2d, bg, fg, x)
         return make(folder / f"{name}.3mf", files)
     body2d, T, front, back, win, pocket = shape(item, v, d)
+    if nonfc:
+        pocket = False
     WHITE = "#F2F3F5"
     top = lambda c: Manifold() if c.is_empty() else c.extrude(INK).translate((0, 0, T - INK))
     under = lambda c: Manifold() if c.is_empty() else c.extrude(INK)
