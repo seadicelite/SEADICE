@@ -274,3 +274,29 @@ details.trick{border:1px solid var(--border);border-radius:8px;background:var(--
 .hero.hero-art img{height:auto;aspect-ratio:9/5;max-width:440px;margin:0 auto;border-radius:16px}
 @media(max-width:599px){.hero.hero-art img{max-width:300px;border-radius:12px}}
 .filter-chip{min-height:40px;touch-action:manipulation}@media(max-width:599px){.diag-thumb{height:120px}.rank-item{min-height:64px}}
+/* 診断プロフィール帳（2026-12-08） */
+.pf-h{font-size:18px;margin:28px 0 10px}
+.pf-sub{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.pf-badge{padding:1px 6px;font-size:10.5px;vertical-align:1px}
+.pf-none{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:16px}
+.pf-todo{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+@media(min-width:560px){.pf-todo{grid-template-columns:1fr 1fr}}
+.pf-go{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);text-decoration:none;font-size:14px;font-weight:700;touch-action:manipulation}
+.pf-go-t{flex:1;min-width:0}
+.pf-go-m{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+@media(hover:hover){.pf-go:hover{border-color:var(--accent)}}
+.pf-move{display:flex;gap:10px;flex-wrap:wrap}
+.pf-import{cursor:pointer}
+.pf-msg{font-size:13px;color:var(--accent2);min-height:1.5em;margin:8px 0 16px}
+.pf-grid .pf-result{color:var(--c,var(--text))}
+/* 信ぴょう性ランク: 数の行・スマホでは表をカードに（2026-12-08） */
+.rank-sum{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+@media(max-width:599px){
+  .rank-table thead{display:none}
+  .rank-table,.rank-table tbody,.rank-table tr,.rank-table td{display:block;width:100%}
+  .rank-table tr{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .rank-table td{border:none;padding:0}
+  .rank-table td:first-child{font-size:15px;font-weight:800;display:inline}
+  .rank-table td:nth-child(2){display:inline;margin-left:8px}
+  .rank-table td:nth-child(3){font-size:13px;line-height:1.75;color:var(--muted);margin-top:6px}
+}
