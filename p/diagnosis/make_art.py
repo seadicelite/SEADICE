@@ -49,6 +49,7 @@ INFO = {
     "chronotype": ("朝型・夜型診断", "研究で使われている5問で、朝型か夜型かを判定", "b"),
     "self-compassion": ("セルフ・コンパッション診断", "自分にやさしくできているかを12問で点数に", "b"),
     "optimism": ("楽観性診断", "研究で使われている10問で、楽観的か悲観的かを点数に", "b"),
+    "conscientiousness": ("誠実性診断", "やり抜く力・きちんとさを、研究の10問で点数に", "b"),
     "profile": ("診断プロフィール帳", "結果が自動でたまり、1枚の画像にまとまる", None),
     "rank": ("信ぴょう性ランク", "その診断はどれくらい科学的？A〜Dで表示", None),
     "hub": ("無料診断まとめ", "研究にもとづく、自分の取扱説明書", None),
@@ -247,6 +248,12 @@ def m_optimism(P):
     P.d.polygon([P.p(.33, .5), P.p(.36, .82), P.p(.64, .82), P.p(.67, .5)], fill=B)
     P.line([(.33, .5), (.67, .5)], B2, .7)
 
+def m_conscientiousness(P):
+    P.rect(.22, .14, .78, .88, rad=.05)
+    for i, y in enumerate((.32, .5, .68)):
+        P.line([(.32, y), (.37, y + .05), (.46, y - .05)], B if i < 2 else DOT, .8)
+        P.line([(.54, y), (.68, y)], W if i < 2 else DOT, .7)
+
 def m_hub(P):
     for r in range(3):
         for c in range(3):
@@ -259,6 +266,7 @@ MOTIFS = {"attachment-style": m_attachment, "self-esteem": m_selfesteem, "bigfiv
           "hidden-personality": m_hidden, "renai-type": m_renai, "career-type": m_career, "stress-type": m_stress,
           "dark-tetrad": m_tetrad, "procrastination": m_procrastination, "smartphone": m_smartphone,
           "chronotype": m_chronotype, "self-compassion": m_selfcompassion, "optimism": m_optimism,
+          "conscientiousness": m_conscientiousness,
           "profile": m_profile, "rank": m_rank, "hub": m_hub}
 
 
