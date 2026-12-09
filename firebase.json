@@ -2143,6 +2143,11 @@
     ],
     "redirects": [
       {
+        "source": "/ja{,/**}",
+        "destination": "/",
+        "type": 301
+      },
+      {
         "source": "/diagnosis/bigfive-lite{,/**}",
         "destination": "/diagnosis/bigfive-tipi/",
         "type": 301
