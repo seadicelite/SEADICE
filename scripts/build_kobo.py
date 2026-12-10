@@ -23,6 +23,8 @@ NAME = "SEADICE CRAFT"
 TAGLINE = "作って、測って、書く。"
 LEAD = "3Dプリンターとアプリで物を作る、SEADICE の開発ブログ。印刷のたびに、時間・グラム・素材代と失敗をそのまま残します。"
 MACHINE = "Bambu Lab A1 mini Combo"
+# Bambu Lab の紹介リンク（2026-12-10 ユーザー: /kobo/ と動画の説明に載せる。載せる所には「紹介リンク」と必ず書く）
+REFERRAL = "https://jp.store.bambulab.com/referral/3dprinter?ref=EIQIYT01GJNU&skr=yes"
 PUB = {"@type": "Organization", "@id": "https://seadice.win/#organization", "name": "SEADICE", "url": "https://seadice.win/"}
 e = html.escape
 
@@ -41,6 +43,7 @@ h1{font-size:clamp(24px,6vw,34px);margin:10px 0 6px}.meta{font-size:13px;color:#
 .kb-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:20px 0}@media(min-width:600px){.kb-stats{grid-template-columns:repeat(4,1fr)}}
 .kb-stats div{border:1px solid #2a2a44;border-radius:8px;padding:12px}.kb-stats b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.kb-stats span{font-size:13px;color:#7c8aa0}
 .kb-rules{list-style:none;display:grid;gap:8px;margin:20px 0}@media(min-width:600px){.kb-rules{grid-template-columns:repeat(3,1fr)}}
+.kb-ref{font-size:13px;color:#7c8aa0;margin:10px 0 0}.kb-ref a{color:#7dd3fc}
 .kb-rules li{display:flex;gap:10px;align-items:flex-start;border:1px solid #2a2a44;border-radius:8px;padding:12px;font-size:14px}
 .kb-rules svg{width:22px;height:22px;flex:none;fill:none;stroke:#2F7BFF;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 h2.sec{font-size:13px;letter-spacing:.14em;color:#7c8aa0;margin:36px 0 12px}
@@ -360,18 +363,19 @@ def build_index(posts, rows, items):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "SEADICE", "item": "https://seadice.win/"},
             {"@type": "ListItem", "position": 2, "name": NAME, "item": URL}]}]}
-    rules = [("ad", "広告・アフィリエイトなし"), ("x", "失敗も消さずに残す")]
+    rules = [("ad", "広告なし・紹介リンクは明記"), ("x", "失敗も消さずに残す")]
     rules_html = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[i]}</svg>{t}</li>' for i, t in rules)
     lst = "".join(card(p) for p in posts) or '<p class="empty">最初の記事を準備中です。</p>'
     out = (head(f"{NAME} | 3Dプリンターとアプリの開発ブログ", LEAD, URL, ld, "website") + '<body>\n' + NAV +
            f'<main>\n  <p class="breadcrumb"><a href="/">HOME</a> / SEADICE CRAFT</p>\n  <h1>{NAME}</h1>\n  <p class="lead">{TAGLINE} {LEAD}</p>\n'
-           '  <a class="buy-btn" style="margin:20px 0 0;max-width:420px" href="/made/">MADE IN SEADICE：自分の店のグッズを作る（準備中）→</a>\n'
+           '  <a class="buy-btn" style="margin:20px 0 0;max-width:420px" href="/made/">オーダーメイド：自分の店のグッズを作る →</a>\n'
            f'  <ul class="kb-rules">{rules_html}</ul>\n'
            f'  <h2 class="sec">設計図（STL 無料）</h2>\n  <div class="kb-items">{"".join(item_card(it, rows) for it in items)}</div>\n'
            f'  <a class="more" href="/kobo/nfc-message/">かざすとメッセージが出るNFCタグを作る →</a>\n'
            f'  <h2 class="sec">これまでの実測（{e(MACHINE)}）</h2>\n'
            f'  <div class="kb-stats"><div><b>{s["n"]}</b><span>印刷した回数</span></div><div><b>{s["rate"]}</b><span>成功した割合</span></div>'
            f'<div><b>{s["min"]}</b><span>1回の平均時間</span></div><div><b>{s["yen"]}</b><span>1回の平均素材代</span></div></div>\n'
+           f'  <p class="kb-ref">使っている機械: <a href="{e(REFERRAL, quote=True)}" rel="sponsored noopener">{e(MACHINE)}（Bambu Lab 日本公式ストア）</a>。紹介リンクです。ここから買うと Bambu Lab の紹介プログラムで特典が付きます（内容はリンク先に出ます）。順位や評価とは関係ありません。</p>\n'
            f'  <a class="more" href="/kobo/data/">実測の表をすべて見る →</a>\n'
            f'  <h2 class="sec">記事</h2>\n  <div class="kb-list">{lst}</div>\n</main>\n' + FOOT)
     return write(OUT / "index.html", out)
@@ -407,7 +411,7 @@ def build_data(posts, rows):
     return write(OUT / "data" / "index.html", out)
 
 
-# 注文は MADE IN SEADICE（scripts/build_made.py・seadice.win/made/）に移した（2026-12-04）
+# 注文は SEADICE CRAFT（scripts/build_made.py・seadice.win/made/）に移した（2026-12-04）
 
 def main():
     posts = json.loads(SRC.read_text())

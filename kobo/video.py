@@ -135,7 +135,9 @@ def make(src, name, slug, oneline, name_ja, oneline_ja):
     desc = "\n".join(([oneline] if oneline else []) + [
         f"A {minutes}-minute print on a Bambu Lab A1 mini, sped up {speed}x.",
         "",
-        "Designs and STL files:",
+        "🔴 Watch the 3D printer at work, live every day on this channel.",
+        "",
+        "SEADICE CRAFT:",
         kobo,
         "",
         "SEADICE is a one-person studio making apps and websites in Japan.",
@@ -143,8 +145,12 @@ def make(src, name, slug, oneline, name_ja, oneline_ja):
     ])
     desc_ja = "\n".join(([oneline_ja] if oneline_ja else []) + [
         f"Bambu Lab A1 mini で {minutes}分かかった印刷を、{speed}倍の早送りにしました。",
+        "使っているプリンター（紹介リンク）:",
+        "https://jp.store.bambulab.com/referral/3dprinter?ref=EIQIYT01GJNU&skr=yes",
         "",
-        "設計と STL はサイトで公開しています。",
+        "🔴 毎日のライブ配信で、3Dプリンターの作業風景が見られます。",
+        "",
+        "SEADICE CRAFT:",
         kobo,
         "",
         "SEADICE（シーダイス）は、個人でアプリとサイトを作っているスタジオです。",
