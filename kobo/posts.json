@@ -8,6 +8,52 @@
     "body": "<p>一言で: 「SEADICE 工房」は今日から「SEADICE CRAFT」になりました。中身とURL（/kobo/）は同じです。あわせて、作る物を「途中で止めずに刷り切れる形」にそろえました。</p>\n<h2>名前を変えた理由</h2>\n<p>SEADICE は、日本の中だけでなく世界とつながれる場所にしていきます。トップページは英語を軸にし、印刷のタイムラプスを上げる YouTube も英語を基本にした SEADICE CRAFT という名前で始めます。サイト・動画・SNSで呼び名が違うと、同じ場所だと伝わりません。そこで呼び名を1つにしました。</p>\n<p>URL は /kobo/ のまま残しています。すでに刷った NFC タグや QR がこの URL を開くので、変えるとそれが切れてしまうためです。</p>\n<h2>途中で止めない形にした</h2>\n<div class=\"tbl\"><table><thead><tr><th></th><th>前</th><th>今</th></tr></thead><tbody>\n<tr><td>NFCシール</td><td>印刷の途中で一時停止して、中に埋める</td><td>刷り上がってから、裏のくぼみ（深さ0.6mm）に貼る</td></tr>\n<tr><td>磁石</td><td>同じく途中で止めて埋める</td><td>刷った後に裏へ貼る</td></tr>\n<tr><td>印刷中</td><td>止める層の時刻にプリンターの前にいる必要がある</td><td>最後まで放っておける</td></tr>\n</tbody></table></div>\n<p>途中で止める作り方は、止めるのを忘れると刷り直しになります。付きっきりにならずに済む形のほうが失敗が少なく、作り方を真似する人にも易しいと考えました。中に閉じこめる版は、選びたい人のために設計の設定として残しています。</p>\n<h2>増えた物</h2>\n<div class=\"tbl\"><table><thead><tr><th>物</th><th>中身</th></tr></thead><tbody>\n<tr><td><a href=\"/kobo/mono/bookmark/\">しおり</a></td><td>SEADICE のマークのしおり</td></tr>\n<tr><td><a href=\"/kobo/mono/magnet/\">マグネット</a></td><td>マークのマグネット。磁石は刷った後に貼る</td></tr>\n<tr><td><a href=\"/kobo/mono/badge/\">バッジ</a></td><td>マークのバッジ</td></tr>\n<tr><td><a href=\"/kobo/mono/mark-block/\">マークの置物</a></td><td>上と下の2つに分かれる、ロゴの形の置物</td></tr>\n</tbody></table></div>\n<p>これで設計図（STL・無料）は21点になりました。新しいロゴに合わせて、ほかの物の STL と画像も作り直しています。</p>\n<h2>まだできていないこと</h2>\n<ul>\n<li>新しく足した4点は、まだ試し刷りの記録がありません。刷ったら、かかった時間と使った量を実測の表に足します</li>\n<li>YouTube の SEADICE CRAFT は、録画から動画を作る道具ができた段階です。最初の1本はこれから上げます</li>\n</ul>"
   },
   {
+    "slug": "tall-prints-timelapse",
+    "date": "2026-12-02",
+    "tag": "開発",
+    "title": "タイムラプスで映えるように、背の高い物を設計する。名刺立ては約475層",
+    "summary": "YouTube にタイムラプスを上げるなら、層が多い物のほうが見ていて楽しい。横に寝かせて刷る名刺立てを作りました。",
+    "body": "<p>一言で: 印刷のタイムラプスを YouTube に上げるため、背の高い物を設計しています。1つ目は名刺立て（ショップカード立て）で、横に寝かせて刷ると約475層。サポートなしで刷れます。まだ刷っていません。</p>\n<p><img src=\"/kobo/img/card-stand.webp\" alt=\"横から見た名刺立ての設計図\" width=\"480\" height=\"423\" loading=\"lazy\" style=\"width:100%;max-width:360px;height:auto;border-radius:8px;background:#fff\"></p>\n<h2>なぜ背の高い物か</h2>\n<p>バッジのような平たい物は数十層で終わり、動画にすると一瞬です。層が多いほど、積み上がっていく様子が見られます。</p>\n<div class=\"tbl\"><table><tbody><tr><th>名刺立て</th><td style=\"white-space:normal\">42 × 38 × 幅95mm・約475層</td></tr><tr><th>刷り方</th><td style=\"white-space:normal\">横から見た形を床につける（サポートなし）</td></tr><tr><th>飾り</th><td style=\"white-space:normal\">前の受けにマークを0.6mm彫る</td></tr><tr><th>状態</th><td style=\"white-space:normal\">設計だけ・未印刷</td></tr></tbody></table></div>\n<p>同じ考えで縦型のサインも作りましたが、板は立てずに寝かせて刷ります。17cmの板を立てて刷ると、層の向きに沿って折れやすいからです。</p>\n<h2>タイムラプスの撮り方</h2>\n<ul>\n<li>microSD（32〜64GB）を挿す</li>\n<li>Bambu Studio のプロセス「その他→タイムラプス→スムーズ」</li>\n<li>動画は「デバイス」タブから Mac へ（同じ Wi-Fi）</li>\n</ul>\n<h2>次にやること</h2>\n<p>名刺立てを刷って、最初のショート動画を作ります。</p>"
+  },
+  {
+    "slug": "bookmark-badge-plate",
+    "date": "2026-12-01",
+    "tag": "開発",
+    "title": "途中で止めない設計で、しおりとバッジを1枚に。34分・約10g",
+    "summary": "NFCシールも磁石も、刷った後に裏へ貼る形に変えて初めての印刷。しおりとバッジを1枚のプレートで刷りました。",
+    "body": "<p>一言で: 「途中で一時停止しない」決まりにしてから最初の印刷です。<a href=\"/kobo/mono/bookmark/\">しおり</a>と<a href=\"/kobo/mono/badge/\">バッジ</a>を1枚にまとめ、白・黒・青で34分、約10gでした。仕上がりは「まあまあ」ですが、最初から最後まで放っておけました。</p>\n<p><img src=\"/kobo/img/bookmark.webp\" alt=\"SEADICEのマークのしおり\" width=\"480\" height=\"480\" loading=\"lazy\" style=\"width:100%;max-width:360px;height:auto;border-radius:8px;background:#fff\"></p>\n<h2>刷った物</h2>\n<div class=\"tbl\"><table><tbody><tr><th>中身</th><td style=\"white-space:normal\">しおり1・バッジ1</td></tr><tr><th>色</th><td style=\"white-space:normal\">白・黒・青（色替えは AMS lite）</td></tr><tr><th>時間</th><td style=\"white-space:normal\">34分</td></tr><tr><th>使った量</th><td style=\"white-space:normal\">約10g</td></tr><tr><th>一時停止</th><td style=\"white-space:normal\">なし</td></tr></tbody></table></div>\n<h2>途中で止めない理由</h2>\n<p>NFCや磁石を中に埋める作り方は、決まった層で止めて入れる必要があり、その時刻にプリンターの前にいなければなりません。裏にくぼみを開けておき、刷り上がってから貼る形なら、付きっきりにならず失敗も減ります。</p>\n<h2>もう一度作るとき</h2>\n<p>開いて「印刷」を押すだけのファイル（plate-badge-bookmark.3mf）を用意しました。いちばん早いのは、Bambu Handy の印刷履歴から同じ印刷を送り直すことです。</p>\n<h2>次にやること</h2>\n<p>ほかの物も、裏のくぼみに貼る形へそろえます。</p>"
+  },
+  {
+    "slug": "ijin-card-light",
+    "date": "2026-12-01",
+    "tag": "開発",
+    "title": "IJIN の名刺は、光にかざすと肖像が浮かぶ白1色のカード",
+    "summary": "白1色・一時停止なしで刷れて、窓にかざすと肖像が出てくる。No.01〜26 の通し番号で、並べて集める楽しさもあるカードです。",
+    "body": "<p>一言で: アプリ IJIN の<a href=\"/kobo/mono/ijin-card/\">名刺（コレクションカード）</a>です。見た目はただの白い板ですが、窓や明かりにかざすと、アーチ形の窓の中に偉人の肖像が浮かびます。これまででいちばん気に入っている型です。</p>\n<p><img src=\"/kobo/img/ijin-card-g01.webp\" alt=\"IJINの名刺の見本\" width=\"240\" height=\"397\" loading=\"lazy\" style=\"width:100%;max-width:240px;height:auto;border-radius:8px\"></p>\n<h2>しくみ</h2>\n<p>厚い所ほど光を通さず暗く、薄い所ほど明るく見えます。厚さを0.8〜1.6mmの間で変えて、肖像を描いています。</p>\n<div class=\"tbl\"><table><tbody><tr><th>大きさ</th><td style=\"white-space:normal\">縦 55 × 91mm</td></tr><tr><th>色</th><td style=\"white-space:normal\">白1色</td></tr><tr><th>設定</th><td style=\"white-space:normal\">寝かせて0.08mmピッチ・中身100%</td></tr><tr><th>一時停止</th><td style=\"white-space:normal\">なし</td></tr><tr><th>シリーズ</th><td style=\"white-space:normal\">No.01〜26、全員同じ枠</td></tr></tbody></table></div>\n<h2>気に入った理由</h2>\n<ul>\n<li>1色で、途中で止めずに刷れる</li>\n<li>光にかざしたときに絵が出る驚きがある</li>\n<li>通し番号つきで、集めて並べたくなる</li>\n</ul>\n<p>肖像の出典は物のページに書いています。画像の権利を確かめられていない2人は外しました。</p>\n<h2>次にやること</h2>\n<p>「薄い1色の板×透かし×通し番号」の型を、ほかのアプリの物にも広げます。</p>"
+  },
+  {
+    "slug": "first-print-character",
+    "date": "2026-11-28",
+    "tag": "開発",
+    "title": "初めての印刷はシーダイスの立体キーホルダー。感想は「まあまあ」",
+    "summary": "プリンターが届いて最初に刷ったのは、キャラクターのシーダイスのキーホルダー。白と黒の2色で刷りました。",
+    "body": "<p>一言で: 最初の1個は、シーダイスの立体キーホルダーでした。白と黒で刷り、仕上がりは「まあまあ」。形にはなったけれど、人に渡せるところまではまだ、という出来です。</p>\n<p><img src=\"/kobo/img/character-cube.webp\" alt=\"シーダイスの立体キーホルダーの設計図\" width=\"480\" height=\"453\" loading=\"lazy\" style=\"width:100%;max-width:360px;height:auto;border-radius:8px;background:#fff\"></p>\n<h2>刷った物</h2>\n<div class=\"tbl\"><table><tbody><tr><th>大きさ</th><td style=\"white-space:normal\">体 24 × 19 × 奥行き20mm＋水しぶきの輪</td></tr><tr><th>色</th><td style=\"white-space:normal\">白・黒（設計は紺と水色も使える）</td></tr><tr><th>向き</th><td style=\"white-space:normal\">顔を上にして寝かせる</td></tr><tr><th>色替え</th><td style=\"white-space:normal\">3回ほど（AMS lite が自動で）</td></tr></tbody></table></div>\n<p>水しぶきの輪（内側約4mm）に丸カンかひもを通して使います。</p>\n<h2>わかったこと</h2>\n<ul>\n<li>時間と使った量を書き留めていなかった。次からは、同じ物をもう一度作るのに要る数字だけ残す</li>\n<li>最初は平らで色の境目がはっきりした物のほうが、出来を見比べやすい</li>\n</ul>\n<h2>次にやること</h2>\n<p>平らで小さい物（しおり・バッジ）を刷って、色の出方を確かめます。</p>"
+  },
+  {
+    "slug": "spacing-box-tilt",
+    "date": "2026-11-28",
+    "tag": "開発",
+    "title": "分散学習Boxを右へ12°傾けた。低くするとカードが倒れる問題を、形で解く",
+    "summary": "ゆうパケットに入るよう高さを25mmにしたら、カードが倒れるように。箱ごと右へ傾けて、倒れないうえに「覚えたら右へ」が形でわかるようにしました。",
+    "body": "<p>一言で: <a href=\"/kobo/mono/spacing-box/\">分散学習Box</a>を、箱ごと右へ12°傾けた形にしました。郵便に入る低さにしてもカードが倒れず、「覚えたら右の部屋へ進む」が形で伝わります。まだ刷っていません。</p>\n<p><img src=\"/kobo/img/spacing-box.webp\" alt=\"右へ傾いた分散学習Box\" width=\"540\" height=\"540\" loading=\"lazy\" style=\"width:100%;max-width:360px;height:auto;border-radius:8px;background:#fff\"></p>\n<h2>なぜ低くしたか</h2>\n<p>最初の案は高さ40mmでした。箱と名刺サイズのカードの束を並べて、厚さ3cmまでのゆうパケットに入れたいので、25mmまで下げました。</p>\n<h2>低くしたら起きたこと</h2>\n<p>壁が低いと、カードが寝てしまいます。そこで箱と仕切りをまとめて右へ12°傾けました。カードがもたれて立ち、サポートなしで刷れます。</p>\n<div class=\"tbl\"><table><tbody><tr><th>外寸</th><td style=\"white-space:normal\">166 × 97 × 25mm</td></tr><tr><th>カード</th><td style=\"white-space:normal\">名刺サイズ 91 × 55mm（市販の名刺カードも入る）</td></tr><tr><th>傾き</th><td style=\"white-space:normal\">12°（設計の TILT で変えられる。0でまっすぐ）</td></tr><tr><th>状態</th><td style=\"white-space:normal\">設計だけ・未印刷</td></tr></tbody></table></div>\n<h2>研究について</h2>\n<p>間をあけて復習する分散学習は、研究の裏づけが強い方法です（Cepeda ほか 2006、Psychological Bulletin、839件の評価をまとめた分析）。ただ、この箱（ライトナー箱）そのものの効果を比べた研究は見つかりませんでした。なので「分散学習を続けやすくする道具」と書き、効果は言い切りません。</p>\n<h2>次にやること</h2>\n<p>刷ってみて、12°でカードが本当に立つかを確かめます。</p>",
+    "sources": [
+      {
+        "title": "Cepeda et al. (2006) Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin 132(3)",
+        "url": "https://doi.org/10.1037/0033-2909.132.3.354"
+      }
+    ]
+  },
+  {
     "slug": "start-a1-mini-combo",
     "date": "2026-11-22",
     "tag": "開発",
